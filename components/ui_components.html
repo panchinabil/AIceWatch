@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Buttons, menus, modals, tables, cards and form fields used on every AIceWatch page.">
+
+<title>Shared UI Components – AIceWatch</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Shared UI Components – AIceWatch">
+<meta property="og:description" content="Buttons, menus, modals, tables, cards and form fields used on every AIceWatch page.">
+<meta property="og:site_name" content="AIceWatch">
+<meta name="twitter:title" content="Shared UI Components – AIceWatch">
+<meta name="twitter:description" content="Buttons, menus, modals, tables, cards and form fields used on every AIceWatch page.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">AIceWatch</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../components/ui_components.html">components</a></li><li class="breadcrumb-item"><a href="../components/ui_components.html">Shared UI Components</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing and running</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How AIceWatch works</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Core Data Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../graph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and deletion checks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ontology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ontology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../image_processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image Processing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sensors_td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Camera Sensors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ice_concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ice Concentration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../icewatch_params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IceWatch Parameters</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annotation_tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../rectification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rectification</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../annotation_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../history_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">History UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../map_view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map View</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Web Application</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../versioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Git Versioning</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../uam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">User Access Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mcp_server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MCP Server</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">components</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../components/ui_components.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Shared UI Components</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#action-groups" id="toc-action-groups" class="nav-link active" data-scroll-target="#action-groups">Action groups</a></li>
+  <li><a href="#modals" id="toc-modals" class="nav-link" data-scroll-target="#modals">Modals</a></li>
+  <li><a href="#switches-panels-and-fields" id="toc-switches-panels-and-fields" class="nav-link" data-scroll-target="#switches-panels-and-fields">Switches, panels and fields</a></li>
+  <li><a href="#nested-cards" id="toc-nested-cards" class="nav-link" data-scroll-target="#nested-cards">Nested cards</a></li>
+  <li><a href="#choices-in-forms" id="toc-choices-in-forms" class="nav-link" data-scroll-target="#choices-in-forms">Choices in forms</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="ui_components.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../components/ui_components.html">components</a></li><li class="breadcrumb-item"><a href="../components/ui_components.html">Shared UI Components</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Shared UI Components</h1>
+</div>
+
+<div>
+  <div class="description">
+    Buttons, menus, modals, tables, cards and form fields used on every AIceWatch page.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<p>Every page builds its buttons, modals, switches, panels and dropdowns from these functions, so they look and behave the same everywhere. Edit them here in <code>nbs/components/</code>; the Python file is generated from this notebook.</p>
+<section id="action-groups" class="level2">
+<h2 class="anchored" data-anchor-id="action-groups">Action groups</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#actiongroup"><code>ActionGroup</code></a> puts related buttons in a row. Use <code>stacked=True</code> only in narrow panel footers. Delete buttons use <a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#destructiveaction"><code>DestructiveAction</code></a>, which marks them in red.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#recordactions"><code>RecordActions</code></a> is the ⋯ menu on an item such as a source or a cruise, with <em>Edit</em> and <em>Remove</em>. If something still uses the item, the page passes <code>in_use</code>, for example “Used by cruise kph-2024”. <em>Remove</em> is then disabled, and hovering over it shows that text.</p>
+<div id="150551be" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.906820+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.917458+00:00&quot;,&quot;total&quot;:0.01064274899999873}}" data-execution_count="3">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L138" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordtreeview" class="level3">
+<h3 class="anchored" data-anchor-id="recordtreeview">RecordTreeView</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordTreeView(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    node, render_record, depth:<span class="bu">int</span><span class="op">=</span><span class="dv">0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A tree of items, indented by depth; <code>render_record</code> draws each one.</em></p>
+</section>
+</div>
+<div id="e23eccce" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.917587+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.921734+00:00&quot;,&quot;total&quot;:0.004149955000002592}}" data-execution_count="4">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L134" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordcollectionview" class="level3">
+<h3 class="anchored" data-anchor-id="recordcollectionview">RecordCollectionView</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordCollectionView(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    root, render_records, <span class="op">*</span>, action_for:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, label_for:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Items grouped into headed sections and cards, such as users by role.</em></p>
+</section>
+</div>
+<div id="7f86b5dd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.921842+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.926415+00:00&quot;,&quot;total&quot;:0.0045774099999675855}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L122" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordgroupcard" class="level3">
+<h3 class="anchored" data-anchor-id="recordgroupcard">RecordGroupCard</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordGroupCard(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    node, render_records, <span class="op">*</span>, action_for:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, label_for:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, path:<span class="bu">tuple</span><span class="op">=</span>(),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    top:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A card for one group of items, holding its subgroups or its items.</em></p>
+</section>
+</div>
+<div id="64a781fe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.926522+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.931550+00:00&quot;,&quot;total&quot;:0.005030422999993789}}" data-execution_count="6">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L105" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordview" class="level3">
+<h3 class="anchored" data-anchor-id="recordview">RecordView</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordView(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    records, fields, <span class="op">*</span>, mode:<span class="bu">str</span><span class="op">=</span><span class="st">'table'</span>, title:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, subtitle:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, details:<span class="bu">tuple</span><span class="op">=</span>(), actions<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    row_attrs:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, cls:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Items as a table with editable cells, or as read-only cards.</em></p>
+</section>
+</div>
+<div id="75b2f6ef" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.931647+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.935409+00:00&quot;,&quot;total&quot;:0.003765237999971305}}" data-execution_count="7">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L101" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordrenderer" class="level3">
+<h3 class="anchored" data-anchor-id="recordrenderer">RecordRenderer</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordRenderer(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    mode:<span class="bu">str</span><span class="op">=</span><span class="st">'table'</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The function that draws items as a table, cards or a tree.</em></p>
+</section>
+</div>
+<div id="af7f2dc8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.935505+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.939589+00:00&quot;,&quot;total&quot;:0.0040877580000255875}}" data-execution_count="8">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L95" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordcard" class="level3">
+<h3 class="anchored" data-anchor-id="recordcard">RecordCard</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordCard(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    record, <span class="op">*</span>, title, details:<span class="bu">tuple</span><span class="op">=</span>(), subtitle:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, actions<span class="op">=</span><span class="va">None</span>, cls:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A card for one item, with a title, details and actions.</em></p>
+</section>
+</div>
+<div id="75edba89" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.939694+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.944200+00:00&quot;,&quot;total&quot;:0.004508932000021559}}" data-execution_count="9">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L84" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordtable" class="level3">
+<h3 class="anchored" data-anchor-id="recordtable">RecordTable</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordTable(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    records, columns, <span class="op">*</span>, actions<span class="op">=</span><span class="va">None</span>, row_attrs:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A sortable table; columns are <code>(label, display)</code> or <code>(label, display, sort_value)</code>.</em></p>
+</section>
+</div>
+<div id="f1d29b1b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.944317+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.947892+00:00&quot;,&quot;total&quot;:0.0035784210000429084}}" data-execution_count="10">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L76" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordfield" class="level3">
+<h3 class="anchored" data-anchor-id="recordfield">RecordField</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordField(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    label:<span class="bu">str</span>, value:<span class="bu">object</span>, display:<span class="bu">object</span><span class="op">=</span><span class="va">None</span>, editor:<span class="bu">object</span><span class="op">=</span><span class="va">None</span>, inline:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, sort:<span class="bu">object</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>RecordField(label: str, value: object, display: object = None, editor: object = None, inline: bool = False, sort: object = None)</em></p>
+</section>
+</div>
+<div id="52c6c60d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.947993+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.952103+00:00&quot;,&quot;total&quot;:0.0041131560000167156}}" data-execution_count="11">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L65" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordactions" class="level3">
+<h3 class="anchored" data-anchor-id="recordactions">RecordActions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordActions(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    label, <span class="op">*</span>extra, edit_url:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, edit_js:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, remove_url:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, in_use:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The ⋯ menu with Edit and Remove for an item. If <code>in_use</code> says what uses the item, Remove is disabled and shows that text.</em></p>
+</section>
+</div>
+<div id="f076c586" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.952196+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.956218+00:00&quot;,&quot;total&quot;:0.004025913000020864}}" data-execution_count="12">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L58" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="removebutton" class="level3">
+<h3 class="anchored" data-anchor-id="removebutton">RemoveButton</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RemoveButton(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    label, remove_url, in_use:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, confirm:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Remove <code>label</code>; when <code>in_use</code> says what uses it, a disabled button that says so on hover instead.</em></p>
+</section>
+</div>
+<div id="2003c13b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.956335+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.960176+00:00&quot;,&quot;total&quot;:0.0038432339999872056}}" data-execution_count="13">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L51" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="overflowmenu" class="level3">
+<h3 class="anchored" data-anchor-id="overflowmenu">OverflowMenu</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> OverflowMenu(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>children, label:<span class="bu">str</span><span class="op">=</span><span class="st">'More actions'</span>, icon:<span class="bu">str</span><span class="op">=</span><span class="st">'ellipsis'</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A ⋯ button that opens a menu of further actions.</em></p>
+</section>
+</div>
+<div id="e44289bc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.960269+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.963918+00:00&quot;,&quot;total&quot;:0.0036517570000000887}}" data-execution_count="14">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L47" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="destructiveaction" class="level3">
+<h3 class="anchored" data-anchor-id="destructiveaction">DestructiveAction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DestructiveAction(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    label, <span class="op">*</span>children, <span class="op">**</span>attrs</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A red button for deleting something.</em></p>
+</section>
+</div>
+<div id="60373a7c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.964016+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.967851+00:00&quot;,&quot;total&quot;:0.0038380640000355015}}" data-execution_count="15">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L41" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="addaction" class="level3">
+<h3 class="anchored" data-anchor-id="addaction">AddAction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AddAction(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    label, <span class="op">*</span>, show_label:<span class="bu">bool</span><span class="op">=</span><span class="va">True</span>, primary:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, <span class="op">**</span>attrs</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A button with a + icon, with or without its label.</em></p>
+</section>
+</div>
+<div id="f865d857" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.967955+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.971710+00:00&quot;,&quot;total&quot;:0.003757763999999497}}" data-execution_count="16">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L36" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="iconaction" class="level3">
+<h3 class="anchored" data-anchor-id="iconaction">IconAction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> IconAction(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    icon, label, <span class="op">**</span>attrs</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A small button showing only an icon; <code>label</code> is its tooltip and screen-reader name.</em></p>
+</section>
+</div>
+<div id="5799c567" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.971811+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.975581+00:00&quot;,&quot;total&quot;:0.0037734640000053332}}" data-execution_count="17">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L32" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="secondaryaction" class="level3">
+<h3 class="anchored" data-anchor-id="secondaryaction">SecondaryAction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SecondaryAction(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    label, <span class="op">*</span>children, <span class="op">**</span>attrs</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A secondary button, such as Cancel.</em></p>
+</section>
+</div>
+<div id="2d500abc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.975678+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.979351+00:00&quot;,&quot;total&quot;:0.0036757720000082372}}" data-execution_count="18">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L28" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="primaryaction" class="level3">
+<h3 class="anchored" data-anchor-id="primaryaction">PrimaryAction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> PrimaryAction(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    label, <span class="op">*</span>children, <span class="op">**</span>attrs</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The main button of a form or card, such as Save.</em></p>
+</section>
+</div>
+<div id="9437769b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.979431+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.983142+00:00&quot;,&quot;total&quot;:0.0037147040000036213}}" data-execution_count="19">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L22" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="actiongroup" class="level3">
+<h3 class="anchored" data-anchor-id="actiongroup">ActionGroup</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ActionGroup(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>children, align:<span class="bu">str</span><span class="op">=</span><span class="st">'end'</span>, stacked:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A row of related buttons.</em></p>
+</section>
+</div>
+</section>
+<section id="modals" class="level2">
+<h2 class="anchored" data-anchor-id="modals">Modals</h2>
+<p>A modal with a form has one footer: <em>Cancel</em> on the left, the main button (such as <em>Save changes</em>) on the right. A modal that only shows information can have a close button (×) in its header instead.</p>
+<div id="3a166de0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.986330+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.990368+00:00&quot;,&quot;total&quot;:0.004040260000010676}}" data-execution_count="22">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L164" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="sourcestatuspill" class="level3">
+<h3 class="anchored" data-anchor-id="sourcestatuspill">SourceStatusPill</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SourceStatusPill(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    status, <span class="op">*</span>, sensor:<span class="bu">bool</span><span class="op">=</span><span class="va">True</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A badge saying whether a source is available; hovering shows when it was checked and why.</em></p>
+</section>
+</div>
+<div id="39a2ccc7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.990467+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.994163+00:00&quot;,&quot;total&quot;:0.003698314000018854}}" data-execution_count="23">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L159" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordeditormodal" class="level3">
+<h3 class="anchored" data-anchor-id="recordeditormodal">RecordEditorModal</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordEditorModal(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    record_label, <span class="op">*</span>, <span class="bu">id</span>, body_id, form_id</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An empty modal that loads an item’s edit form when opened.</em></p>
+</section>
+</div>
+<div id="23990359" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.994255+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:25.998215+00:00&quot;,&quot;total&quot;:0.003964048000000275}}" data-execution_count="24">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L151" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="appmodal" class="level3">
+<h3 class="anchored" data-anchor-id="appmodal">AppModal</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AppModal(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    title, <span class="op">*</span>content, <span class="bu">id</span>, header_close:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, actions<span class="op">=</span><span class="va">None</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A modal with a title, content, and either a footer or a close (×) button.</em></p>
+</section>
+</div>
+<div id="4bf26174" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:25.998333+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.002045+00:00&quot;,&quot;total&quot;:0.0037148650000062844}}" data-execution_count="25">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L146" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="modalactions" class="level3">
+<h3 class="anchored" data-anchor-id="modalactions">ModalActions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ModalActions(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    cancel_label:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, cancel_target:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, primary<span class="op">=</span><span class="va">None</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Footer of a form modal: Cancel on the left, the main button on the right.</em></p>
+</section>
+</div>
+</section>
+<section id="switches-panels-and-fields" class="level2">
+<h2 class="anchored" data-anchor-id="switches-panels-and-fields">Switches, panels and fields</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#segmentedcontrol"><code>SegmentedControl</code></a> is a row of buttons where one is chosen. <a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#panel"><code>Panel</code></a> is a card with a heading. The stylesheet styles them in every theme. With <code>switch=True</code>, a segmented control is drawn as a track whose thumb slides to the chosen item, without a border around the others; the observation page uses it to switch between its Annotate and IceWatch views and between the images of an observation.</p>
+<div id="0f752f7e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.006142+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.010217+00:00&quot;,&quot;total&quot;:0.00407934300000079}}" data-execution_count="27">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L220" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="selectfield" class="level3">
+<h3 class="anchored" data-anchor-id="selectfield">SelectField</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SelectField(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    label, options, <span class="op">*</span>, <span class="bu">id</span>, name:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, value:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="op">**</span>attrs</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A form field with a dropdown; <code>options</code> are <code>(value, text)</code> pairs.</em></p>
+</section>
+</div>
+<div id="80039a1c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.010355+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.014335+00:00&quot;,&quot;total&quot;:0.003982312000005095}}" data-execution_count="28">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L215" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="formsection" class="level3">
+<h3 class="anchored" data-anchor-id="formsection">FormSection</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> FormSection(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    title, <span class="op">*</span>children, columns:<span class="bu">int</span><span class="op">=</span><span class="dv">1</span>, <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>One labelled section of a wide form; columns collapse to one on phones.</em></p>
+</section>
+</div>
+<div id="5671962c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.014432+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.018404+00:00&quot;,&quot;total&quot;:0.003975469000010889}}" data-execution_count="29">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L208" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="field" class="level3">
+<h3 class="anchored" data-anchor-id="field">Field</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Field(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    label, control, <span class="op">*</span>, <span class="bu">id</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, error:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, cls:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A form field with its label, help text and error message.</em></p>
+</section>
+</div>
+<div id="9b6c882e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.018499+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.022546+00:00&quot;,&quot;total&quot;:0.004049527000006492}}" data-execution_count="30">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L200" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="themedselect" class="level3">
+<h3 class="anchored" data-anchor-id="themedselect">ThemedSelect</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ThemedSelect(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>options, <span class="bu">id</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, name:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, aria_label:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, cls:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="op">**</span>attrs</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A styled dropdown. A hidden native select holds the value the form sends.</em></p>
+</section>
+</div>
+<div id="2819073c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.022634+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.026671+00:00&quot;,&quot;total&quot;:0.004040390000000116}}" data-execution_count="31">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L189" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="imageviewportcontrols" class="level3">
+<h3 class="anchored" data-anchor-id="imageviewportcontrols">ImageViewportControls</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ImageViewportControls(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    target:<span class="bu">str</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Zoom in, zoom out, pan and reset buttons for one image.</em></p>
+</section>
+</div>
+<div id="9efce4f2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.026763+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.030437+00:00&quot;,&quot;total&quot;:0.0036767130000043835}}" data-execution_count="32">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L185" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="panel" class="level3">
+<h3 class="anchored" data-anchor-id="panel">Panel</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Panel(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    title, <span class="op">*</span>children, <span class="bu">id</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, cls:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A card with a heading.</em></p>
+</section>
+</div>
+<div id="76e1e7e3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.030515+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.034787+00:00&quot;,&quot;total&quot;:0.004275608000000375}}" data-execution_count="33">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L172" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="segmentedcontrol" class="level3">
+<h3 class="anchored" data-anchor-id="segmentedcontrol">SegmentedControl</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SegmentedControl(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>items, active:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, aria_label:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, compact:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, switch:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A keyboard-friendly segmented selector built from tuple items; <code>switch</code> draws it as a track whose thumb slides to the chosen item.</em></p>
+</section>
+</div>
+</section>
+<section id="nested-cards" class="level2">
+<h2 class="anchored" data-anchor-id="nested-cards">Nested cards</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#recordaccordiontree"><code>RecordAccordionTree</code></a> draws a tree, such as the class tree on the ontology page, as cards inside cards. Each item is a row. An item with children opens, like an accordion, to show them in an inner card.</p>
+<p>The page decides what each row shows (<code>render_row(record, depth, node)</code>), which branches start open, and whether a row gets an actions menu or extra classes (for example to mark the classes you can edit).</p>
+<p><code>section_of</code> can give items a heading. Neighbouring items with the same heading are listed under it, the way the classes under <em>Sea ice</em> sit under Stage of development, Form, Surface and Melt. Items without a heading sit directly in the list.</p>
+<p>The actions menu sits beside the row, outside the <code>summary</code>, so opening the menu does not open or close the branch.</p>
+<p><code>detail</code> adds more to show when an item is opened, above its children, such as the terms a class matches in other vocabularies. An item with a detail can be opened even when it has no children.</p>
+<div id="1a841b67" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.037497+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.042616+00:00&quot;,&quot;total&quot;:0.0051221639999994295}}" data-execution_count="35">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L227" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="recordaccordiontree" class="level3">
+<h3 class="anchored" data-anchor-id="recordaccordiontree">RecordAccordionTree</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RecordAccordionTree(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    node, render_row, <span class="op">*</span>, actions:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, open_if:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, row_cls:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    section_of:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, detail:function<span class="op">=&lt;</span><span class="kw">lambda</span><span class="op">&gt;</span>, depth:<span class="bu">int</span><span class="op">=</span><span class="dv">0</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A tree of items as nested cards. An item with children or a <code>detail</code> opens to show them.</em></p>
+</section>
+</div>
+</section>
+<section id="choices-in-forms" class="level2">
+<h2 class="anchored" data-anchor-id="choices-in-forms">Choices in forms</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#choicechips"><code>ChoiceChips</code></a> is a group of checkboxes shown as chips, for choosing any number of options.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#checkdropdown"><code>CheckDropdown</code></a> offers the same choice as a dropdown, for longer lists. It can show an extra field for each chosen option, such as the name of a view.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#radiosegments"><code>RadioSegments</code></a> picks exactly one option. It looks like <a href="https://panchinabil.github.io/AIceWatch/components/ui_components.html#segmentedcontrol"><code>SegmentedControl</code></a> but is made of radio buttons, so it is sent with its form and works without JavaScript.</p>
+<p>All three take <code>(value, text)</code> pairs.</p>
+<div id="c46607ac" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.051999+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.056226+00:00&quot;,&quot;total&quot;:0.0042304639999883875}}" data-execution_count="38">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L275" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="radiosegments" class="level3">
+<h3 class="anchored" data-anchor-id="radiosegments">RadioSegments</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> RadioSegments(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    label, options, <span class="op">*</span>, name, value:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, <span class="op">**</span>attrs</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A labelled choice of one option, as a segmented control of radio buttons; <code>options</code> are <code>(value, text)</code> pairs.</em></p>
+</section>
+</div>
+<div id="7691bbc4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.056333+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.061156+00:00&quot;,&quot;total&quot;:0.004825862000018333}}" data-execution_count="39">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L262" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="checkdropdown" class="level3">
+<h3 class="anchored" data-anchor-id="checkdropdown">CheckDropdown</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> CheckDropdown(</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    label, options, <span class="op">*</span>, name, checked:<span class="bu">tuple</span><span class="op">=</span>(), <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, placeholder:<span class="bu">str</span><span class="op">=</span><span class="st">'None'</span>, extra<span class="op">=</span><span class="va">None</span>, all_label:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">id</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A labelled dropdown of checkboxes for choosing any number of options; <code>all_label</code> adds a first box that chooses them all, and <code>extra(value)</code> a control shown while that option is chosen.</em></p>
+</section>
+</div>
+<div id="20b3acb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:26.061241+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:26.065206+00:00&quot;,&quot;total&quot;:0.003967974999966373}}" data-execution_count="40">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/ui_components.py#L248" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="choicechips" class="level3">
+<h3 class="anchored" data-anchor-id="choicechips">ChoiceChips</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ChoiceChips(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    label, options, <span class="op">*</span>, name, checked:<span class="bu">tuple</span><span class="op">=</span>(), <span class="bu">help</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A labelled group of checkboxes shown as chips; <code>options</code> are <code>(value, text)</code> pairs.</em></p>
+</section>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/panchinabil\.github\.io\/AIceWatch");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

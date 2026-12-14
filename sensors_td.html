@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Shipborne cameras described as W3C Web of Things Thing Descriptions, and image capture into cruises.">
+
+<title>Camera Sensors – AIceWatch</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Camera Sensors – AIceWatch">
+<meta property="og:description" content="Shipborne cameras described as W3C Web of Things Thing Descriptions, and image capture into cruises.">
+<meta property="og:site_name" content="AIceWatch">
+<meta name="twitter:title" content="Camera Sensors – AIceWatch">
+<meta name="twitter:description" content="Shipborne cameras described as W3C Web of Things Thing Descriptions, and image capture into cruises.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AIceWatch</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sensors_td.html">Camera Sensors</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing and running</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How AIceWatch works</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Core Data Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and deletion checks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ontology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ontology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./image_processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image Processing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sensors_td.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Camera Sensors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ice_concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ice Concentration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./icewatch_params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IceWatch Parameters</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rectification</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./history_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">History UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map_view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map View</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Web Application</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./versioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Git Versioning</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">User Access Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp_server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MCP Server</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">components</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./components/ui_components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shared UI Components</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#thing-descriptions" id="toc-thing-descriptions" class="nav-link active" data-scroll-target="#thing-descriptions">Thing Descriptions</a></li>
+  <li><a href="#camera-registry" id="toc-camera-registry" class="nav-link" data-scroll-target="#camera-registry">Camera registry</a></li>
+  <li><a href="#capturing-an-image-into-a-cruise" id="toc-capturing-an-image-into-a-cruise" class="nav-link" data-scroll-target="#capturing-an-image-into-a-cruise">Capturing an image into a cruise</a></li>
+  <li><a href="#acquisitions" id="toc-acquisitions" class="nav-link" data-scroll-target="#acquisitions">Acquisitions</a></li>
+  <li><a href="#views-homographies-and-labels" id="toc-views-homographies-and-labels" class="nav-link" data-scroll-target="#views-homographies-and-labels">Views, homographies and labels</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="sensors_td.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Camera Sensors</h1>
+</div>
+
+<div>
+  <div class="description">
+    Shipborne cameras described as W3C Web of Things Thing Descriptions, and image capture into cruises.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<p>A cruise gets its images from a camera. AIceWatch describes each camera with a W3C Web of Things (WoT) Thing Description (TD): a JSON-LD document listing what the device offers and how to reach it. A camera exposes one property, <code>image</code>, whose form points at the latest frame.</p>
+<p>Two kinds of <code>base</code> address are supported:</p>
+<ul>
+<li>an <code>http://</code> or <code>https://</code> address of a networked camera, and</li>
+<li>a <code>file://</code> address of a local folder, which is replayed one image per capture. This stands in for a camera when testing or when re-processing an archive.</li>
+</ul>
+<p>Position and heading are not part of the camera. They come from the cruise’s telemetry CSV (AIS or GPS log) and are matched to each image by timestamp when the cruise is indexed (see <a href="https://panchinabil.github.io/AIceWatch/core.html#index_cruise"><code>index_cruise</code></a>). The same goes for the other inputs an acquisition can combine with its images: views, homographies and label images come from sources of their own.</p>
+<section id="thing-descriptions" class="level2">
+<h2 class="anchored" data-anchor-id="thing-descriptions">Thing Descriptions</h2>
+<p>The fields of the LinkML class <code>Camera</code> have the names a TD uses. A camera’s TD is therefore its saved record plus the <code>@context</code> and security fields that every TD must have. One field is AIceWatch’s own and is named in the <code>@context</code>: <code>height_above_sea_m</code>, the camera’s height above the sea, which rectification uses when a reference marker lies above the water (see <code>AIceWatch.rectification</code>).</p>
+<div id="abb56cf0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:18.964606+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:18.988764+00:00&quot;,&quot;total&quot;:0.02416447299998481}}" data-execution_count="4">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L63" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="camera_from_td" class="level3">
+<h3 class="anchored" data-anchor-id="camera_from_td">camera_from_td</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> camera_from_td(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    td:<span class="bu">dict</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HTTPCamera:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Read an HTTP camera from a Thing Description.</em></p>
+</section>
+</div>
+<div id="85bbed3f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:18.988890+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:18.993076+00:00&quot;,&quot;total&quot;:0.004188283000019055}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L55" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="thing_description" class="level3">
+<h3 class="anchored" data-anchor-id="thing_description">thing_description</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> thing_description(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    cam:HTTPCamera</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The camera as a W3C WoT Thing Description (JSON-LD).</em></p>
+</section>
+</div>
+<div id="b819de8d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:18.993155+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:18.997075+00:00&quot;,&quot;total&quot;:0.003922337999995307}}" data-execution_count="6">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L49" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_camera" class="level3">
+<h3 class="anchored" data-anchor-id="new_camera">new_camera</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_camera(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, url:<span class="bu">str</span>, image_href:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HTTPCamera:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An HTTP camera with one complete snapshot URL.</em></p>
+</section>
+</div>
+<div id="25a031b9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:18.997137+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:18.997644+00:00&quot;,&quot;total&quot;:0.0005097879999880206}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="8928be62" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>bow <span class="op">=</span> new_camera(<span class="st">'Bow camera'</span>, <span class="st">'http://192.168.1.20/'</span>, <span class="st">'snapshot.jpg'</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(thing_description(bow), indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{
+  "@context": [
+    "https://www.w3.org/2019/wot/td/v1",
+    {
+      "aicewatch": "https://w3id.org/aicewatch/schema/",
+      "height_above_sea_m": "aicewatch:heightAboveSea",
+      "homography": "aicewatch:homography"
+    }
+  ],
+  "securityDefinitions": {
+    "nosec_sc": {
+      "scheme": "nosec"
+    }
+  },
+  "security": "nosec_sc",
+  "id": "urn:aicewatch:camera:bow-camera",
+  "title": "Bow camera",
+  "base": "http://192.168.1.20/",
+  "properties": {
+    "image": {
+      "title": "Latest frame",
+      "readOnly": true,
+      "forms": [
+        {
+          "href": "snapshot.jpg",
+          "contentType": "image/jpeg",
+          "op": "readproperty"
+        }
+      ]
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</section>
+<section id="camera-registry" class="level2">
+<h2 class="anchored" data-anchor-id="camera-registry">Camera registry</h2>
+<p>The sources a user adds on the Sources page are saved in the workspace in one file, <code>sources.yaml</code>. It has one list per kind of source: networked cameras (<code>HTTPCamera</code>), HTTP position feeds (<code>HTTPTelemetrySource</code>), AIS receivers (<code>AISNMEASource</code>), image folders that are complete (<code>ImageArchive</code>) or still filling (<code>WatchedImageFolder</code>), and position CSVs that are complete (<code>TelemetryArchive</code>) or still growing (<code>WatchedTelemetryFile</code>).</p>
+<p>Cameras and telemetry feeds are read over the network with <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#open_http"><code>open_http</code></a>. It only accepts <code>http</code> and <code>https</code> URLs, so a source cannot be configured to read local files with a <code>file://</code> URL.</p>
+<div id="984f0788" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:18.999084+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.002836+00:00&quot;,&quot;total&quot;:0.003755297999987306}}" data-execution_count="10">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L71" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="open_http" class="level3">
+<h3 class="anchored" data-anchor-id="open_http">open_http</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> open_http(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    url:<span class="bu">str</span>, timeout:<span class="bu">float</span><span class="op">=</span><span class="dv">2</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em><code>urllib.request.urlopen</code> for <code>http</code> and <code>https</code> URLs only.</em></p>
+</section>
+</div>
+<div id="e64b6ab6" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>test_fail(<span class="kw">lambda</span>: open_http(<span class="st">'file:///etc/passwd'</span>), contains<span class="op">=</span><span class="st">'only http and https'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="470800bd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.166824+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.170899+00:00&quot;,&quot;total&quot;:0.004077967999990051}}" data-execution_count="12">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L351" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_online" class="level3">
+<h3 class="anchored" data-anchor-id="source_online">source_online</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_online(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="e6502ecc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.171001+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.176016+00:00&quot;,&quot;total&quot;:0.00501758900003324}}" data-execution_count="13">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L329" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_status" class="level3">
+<h3 class="anchored" data-anchor-id="source_status">source_status</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_status(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>SourceStatus:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Whether a source can be reached now, checked each time and not saved.</em></p>
+</section>
+</div>
+<div id="ed1eb5b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.176116+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.180628+00:00&quot;,&quot;total&quot;:0.004515634999961549}}" data-execution_count="14">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L317" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisition_capabilities" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition_capabilities">acquisition_capabilities</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisition_capabilities(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    image_source:SourceRecord <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, telemetry_source<span class="op">=</span><span class="va">None</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The ways the acquisition form offers to take images or positions from a source.</em></p>
+</section>
+</div>
+<div id="c70501ae" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.180719+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.184902+00:00&quot;,&quot;total&quot;:0.004185860999996294}}" data-execution_count="15">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L308" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation_source" class="level3">
+<h3 class="anchored" data-anchor-id="observation_source">observation_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> observation_source(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>SourceRecord <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The registered source the observation’s image came from: its camera, or a folder of the cruise’s acquisitions that holds an image of its name.</em></p>
+</section>
+</div>
+<div id="d95fabba" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.184986+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.188695+00:00&quot;,&quot;total&quot;:0.0037108870000110983}}" data-execution_count="16">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L303" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_of" class="level3">
+<h3 class="anchored" data-anchor-id="source_of">source_of</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_of(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    source_id:<span class="bu">str</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>SourceRecord:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="ad68ecad" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.188772+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.192809+00:00&quot;,&quot;total&quot;:0.004040530999986913}}" data-execution_count="17">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L294" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_sources" class="level3">
+<h3 class="anchored" data-anchor-id="load_sources">load_sources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_sources(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    artifact:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[SourceRecord]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Every source in <code>sources.yaml</code>.</em></p>
+</section>
+</div>
+<div id="0e16ff81" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.192897+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.196744+00:00&quot;,&quot;total&quot;:0.00385013599998274}}" data-execution_count="18">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L284" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_capabilities" class="level3">
+<h3 class="anchored" data-anchor-id="source_capabilities">source_capabilities</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_capabilities(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="1e3a3b09" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.196830+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.200410+00:00&quot;,&quot;total&quot;:0.003582909000044765}}" data-execution_count="19">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L279" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_address" class="level3">
+<h3 class="anchored" data-anchor-id="source_address">source_address</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_address(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="227c9c70" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.200493+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.204473+00:00&quot;,&quot;total&quot;:0.003982932999974764}}" data-execution_count="20">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L267" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_adapter" class="level3">
+<h3 class="anchored" data-anchor-id="source_adapter">source_adapter</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_adapter(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="91e308e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.204549+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.208335+00:00&quot;,&quot;total&quot;:0.0037896239999781756}}" data-execution_count="21">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L259" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="telemetry_online" class="level3">
+<h3 class="anchored" data-anchor-id="telemetry_online">telemetry_online</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> telemetry_online(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    source:HTTPTelemetrySource <span class="op">|</span> AISNMEASource</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="f89d0088" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.208425+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.212060+00:00&quot;,&quot;total&quot;:0.0036385920000157057}}" data-execution_count="22">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L252" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="camera_online" class="level3">
+<h3 class="anchored" data-anchor-id="camera_online">camera_online</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> camera_online(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    cam:HTTPCamera</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>‘Online’ when the camera answers at its URL, else ‘Offline’.</em></p>
+</section>
+</div>
+<div id="edf1bc4a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.212151+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.215833+00:00&quot;,&quot;total&quot;:0.003685118999953829}}" data-execution_count="23">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L248" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_filesystem_telemetry_source" class="level3">
+<h3 class="anchored" data-anchor-id="new_filesystem_telemetry_source">new_filesystem_telemetry_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_filesystem_telemetry_source(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, watched:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A telemetry CSV, either complete or watched for new rows.</em></p>
+</section>
+</div>
+<div id="4f8a72df" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.215923+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.219679+00:00&quot;,&quot;total&quot;:0.0037588460000392843}}" data-execution_count="24">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L245" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_filesystem_image_source" class="level3">
+<h3 class="anchored" data-anchor-id="new_filesystem_image_source">new_filesystem_image_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_filesystem_image_source(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, watched:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, crop:ImageCrop <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An image folder, either complete or watched for new images; <code>crop</code> says where its images were cut from the camera frame.</em></p>
+</section>
+</div>
+<div id="53f3b648" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.219765+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.223496+00:00&quot;,&quot;total&quot;:0.0037347610000324494}}" data-execution_count="25">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L241" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_watched_telemetry_file" class="level3">
+<h3 class="anchored" data-anchor-id="new_watched_telemetry_file">new_watched_telemetry_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_watched_telemetry_file(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>WatchedTelemetryFile:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="e71572a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.223579+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.227594+00:00&quot;,&quot;total&quot;:0.004017787999998745}}" data-execution_count="26">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L236" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_telemetry_archive" class="level3">
+<h3 class="anchored" data-anchor-id="new_telemetry_archive">new_telemetry_archive</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_telemetry_archive(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>TelemetryArchive:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="90ce4df7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.227676+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.231522+00:00&quot;,&quot;total&quot;:0.0038490939999746843}}" data-execution_count="27">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L232" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_watched_image_folder" class="level3">
+<h3 class="anchored" data-anchor-id="new_watched_image_folder">new_watched_image_folder</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_watched_image_folder(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, crop:ImageCrop <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>WatchedImageFolder:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="4809c98a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.231609+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.235705+00:00&quot;,&quot;total&quot;:0.00409937000000582}}" data-execution_count="28">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L226" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_image_archive" class="level3">
+<h3 class="anchored" data-anchor-id="new_image_archive">new_image_archive</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_image_archive(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, crop:ImageCrop <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>ImageArchive:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="db481703" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.235788+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.239568+00:00&quot;,&quot;total&quot;:0.0037825599999905535}}" data-execution_count="29">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L219" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_filesystem_sources" class="level3">
+<h3 class="anchored" data-anchor-id="save_filesystem_sources">save_filesystem_sources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_filesystem_sources(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    images, telemetry</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="68055b2d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.239650+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.243219+00:00&quot;,&quot;total&quot;:0.003571867999994538}}" data-execution_count="30">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L215" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_filesystem_sources" class="level3">
+<h3 class="anchored" data-anchor-id="load_filesystem_sources">load_filesystem_sources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_filesystem_sources()<span class="op">-&gt;</span>FilesystemSources:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="516c2bcb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.243335+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.246751+00:00&quot;,&quot;total&quot;:0.003417550999984087}}" data-execution_count="31">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L211" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="filesystemsources" class="level3">
+<h3 class="anchored" data-anchor-id="filesystemsources">FilesystemSources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> FilesystemSources(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    images:<span class="bu">list</span>[ImageArchive <span class="op">|</span> WatchedImageFolder], telemetry:<span class="bu">list</span>[TelemetryArchive <span class="op">|</span> WatchedTelemetryFile]</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>FilesystemSources(images: ‘list[ImageArchive | WatchedImageFolder]’, telemetry: ‘list[TelemetryArchive | WatchedTelemetryFile]’)</em></p>
+</section>
+</div>
+<div id="fef2d174" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.246820+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.250135+00:00&quot;,&quot;total&quot;:0.003317756000001282}}" data-execution_count="32">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L209" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="filesystem_sources_file" class="level3">
+<h3 class="anchored" data-anchor-id="filesystem_sources_file">filesystem_sources_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> filesystem_sources_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="5e1d5de3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.250218+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.254585+00:00&quot;,&quot;total&quot;:0.004369773999997051}}" data-execution_count="33">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L196" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="read_telemetry" class="level3">
+<h3 class="anchored" data-anchor-id="read_telemetry">read_telemetry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_telemetry(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord, at<span class="op">=</span><span class="va">None</span>, tolerance_s:<span class="bu">float</span><span class="op">=</span><span class="dv">60</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span> <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The reading of <code>source</code> closest to <code>at</code> (image stem or time), or <code>None</code> when none lies within <code>tolerance_s</code>.</em></p>
+</section>
+</div>
+<div id="b6aad0ea" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.254669+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.258978+00:00&quot;,&quot;total&quot;:0.004314120000003641}}" data-execution_count="34">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L189" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="latest_telemetry" class="level3">
+<h3 class="anchored" data-anchor-id="latest_telemetry">latest_telemetry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> latest_telemetry(</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    source_id:<span class="bu">str</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span> <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The latest reading a source received.</em></p>
+</section>
+</div>
+<div id="3ebac439" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.259081+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.264503+00:00&quot;,&quot;total&quot;:0.005425118000005114}}" data-execution_count="35">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L171" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="ingest_telemetry" class="level3">
+<h3 class="anchored" data-anchor-id="ingest_telemetry">ingest_telemetry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ingest_telemetry(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    source:HTTPTelemetrySource <span class="op">|</span> AISNMEASource, body</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Read a position sent as JSON or NMEA and keep it as the source’s latest reading.</em></p>
+</section>
+</div>
+<div id="48f206c4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.264595+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.269691+00:00&quot;,&quot;total&quot;:0.005099011000027076}}" data-execution_count="36">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L143" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="decode_nmea" class="level3">
+<h3 class="anchored" data-anchor-id="decode_nmea">decode_nmea</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decode_nmea(</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    text:<span class="bu">str</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Decode a complete AIS position report (types 1/2/3) from AIVDM/AIVDO sentences.</em></p>
+</section>
+</div>
+<div id="165a18df" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.269779+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.273569+00:00&quot;,&quot;total&quot;:0.0037926890000221647}}" data-execution_count="37">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L131" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_telemetry_source" class="level3">
+<h3 class="anchored" data-anchor-id="new_telemetry_source">new_telemetry_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_telemetry_source(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, kind:<span class="bu">str</span>, address:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An HTTP or AIS telemetry source, for older callers; new code calls <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#new_http_telemetry_source"><code>new_http_telemetry_source</code></a> or <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#new_ais_source"><code>new_ais_source</code></a>.</em></p>
+</section>
+</div>
+<div id="90a2c816" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.273652+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.277782+00:00&quot;,&quot;total&quot;:0.004132722999997895}}" data-execution_count="38">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L122" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_ais_source" class="level3">
+<h3 class="anchored" data-anchor-id="new_ais_source">new_ais_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_ais_source(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, address:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>AISNMEASource:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An AIS/NMEA receiver at <code>tcp://host:port</code>; an empty <code>address</code> makes a push-only source fed through <code>/api/telemetry/{id}</code>.</em></p>
+</section>
+</div>
+<div id="635c969b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.277868+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.281955+00:00&quot;,&quot;total&quot;:0.0040902729999743315}}" data-execution_count="39">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L115" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_http_telemetry_source" class="level3">
+<h3 class="anchored" data-anchor-id="new_http_telemetry_source">new_http_telemetry_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_http_telemetry_source(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, url:<span class="bu">str</span>, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HTTPTelemetrySource:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An HTTP telemetry source; an empty <code>url</code> makes a push-only source fed through <code>/api/telemetry/{id}</code>.</em></p>
+</section>
+</div>
+<div id="dd75ad12" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.282039+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.285648+00:00&quot;,&quot;total&quot;:0.00361208300000726}}" data-execution_count="40">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L111" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_telemetry_source" class="level3">
+<h3 class="anchored" data-anchor-id="get_telemetry_source">get_telemetry_source</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_telemetry_source(</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    source_id:<span class="bu">str</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HTTPTelemetrySource <span class="op">|</span> AISNMEASource:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="d90257cc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.285729+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.289440+00:00&quot;,&quot;total&quot;:0.0037137919999850055}}" data-execution_count="41">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L106" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_telemetry_sources" class="level3">
+<h3 class="anchored" data-anchor-id="save_telemetry_sources">save_telemetry_sources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_telemetry_sources(</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    sources:<span class="bu">list</span>[HTTPTelemetrySource <span class="op">|</span> AISNMEASource]</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="ebc989cf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.289520+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.292993+00:00&quot;,&quot;total&quot;:0.003475809000008212}}" data-execution_count="42">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L103" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_telemetry_sources" class="level3">
+<h3 class="anchored" data-anchor-id="load_telemetry_sources">load_telemetry_sources</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_telemetry_sources()<span class="op">-&gt;</span><span class="bu">list</span>[HTTPTelemetrySource <span class="op">|</span> AISNMEASource]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="1f7f99c7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.293072+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.296450+00:00&quot;,&quot;total&quot;:0.0033815240000194535}}" data-execution_count="43">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L102" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="telemetry_sources_file" class="level3">
+<h3 class="anchored" data-anchor-id="telemetry_sources_file">telemetry_sources_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> telemetry_sources_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="762d2801" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.296532+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.300140+00:00&quot;,&quot;total&quot;:0.0036104800000202886}}" data-execution_count="44">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L95" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_camera" class="level3">
+<h3 class="anchored" data-anchor-id="get_camera">get_camera</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_camera(</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    cam_id:<span class="bu">str</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HTTPCamera:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Registered camera by id.</em></p>
+</section>
+</div>
+<div id="a997386f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.300221+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.303738+00:00&quot;,&quot;total&quot;:0.0035191399999803252}}" data-execution_count="45">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L91" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_cameras" class="level3">
+<h3 class="anchored" data-anchor-id="save_cameras">save_cameras</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_cameras(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    cams:<span class="bu">list</span>[HTTPCamera]</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="4aa4e816" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.303817+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.307224+00:00&quot;,&quot;total&quot;:0.0034095359999923858}}" data-execution_count="46">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L90" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_cameras" class="level3">
+<h3 class="anchored" data-anchor-id="load_cameras">load_cameras</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_cameras()<span class="op">-&gt;</span><span class="bu">list</span>[HTTPCamera]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="efa0f0e3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.307341+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.310712+00:00&quot;,&quot;total&quot;:0.0033720170000037797}}" data-execution_count="47">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L89" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="cameras_file" class="level3">
+<h3 class="anchored" data-anchor-id="cameras_file">cameras_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cameras_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="45e2ee9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.310782+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.314586+00:00&quot;,&quot;total&quot;:0.0038074959999789826}}" data-execution_count="48">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L83" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_source_registry" class="level3">
+<h3 class="anchored" data-anchor-id="save_source_registry">save_source_registry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_source_registry(</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    registry:SourceRegistry</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Write <code>sources.yaml</code>.</em></p>
+</section>
+</div>
+<div id="b735c59b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.314672+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.318281+00:00&quot;,&quot;total&quot;:0.003612152999949103}}" data-execution_count="49">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L78" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_source_registry" class="level3">
+<h3 class="anchored" data-anchor-id="load_source_registry">load_source_registry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_source_registry()<span class="op">-&gt;</span>SourceRegistry:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Read <code>sources.yaml</code>, the list of every source in the workspace.</em></p>
+</section>
+</div>
+<div id="8aab8b2b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.318399+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.321754+00:00&quot;,&quot;total&quot;:0.0033570179999742322}}" data-execution_count="50">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L77" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="sources_file" class="level3">
+<h3 class="anchored" data-anchor-id="sources_file">sources_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sources_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+</section>
+<section id="capturing-an-image-into-a-cruise" class="level2">
+<h2 class="anchored" data-anchor-id="capturing-an-image-into-a-cruise">Capturing an image into a cruise</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#capture"><code>capture</code></a> takes the latest frame from a camera, writes it to the cruise’s <code>images/</code> folder, indexes it, and records the camera as the source of the observation. A folder camera returns the first image of its folder that the cruise does not have yet.</p>
+<div id="3d96fa26" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.336744+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.341841+00:00&quot;,&quot;total&quot;:0.00510050399998363}}" data-execution_count="52">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L549" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="execute_acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="execute_acquisition">execute_acquisition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> execute_acquisition(</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition, author:<span class="bu">tuple</span>[<span class="bu">str</span>, <span class="bu">str</span>]<span class="op">=</span>(<span class="st">'AIceWatch'</span>, <span class="st">'aicewatch@localhost'</span>)</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>AcquisitionResult:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Run one trigger: take images from the image source, give each a position from telemetry, add its views, homography and labels, then commit what it wrote as <code>author</code>.</em></p>
+</section>
+</div>
+<div id="94081b66" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.341935+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.346246+00:00&quot;,&quot;total&quot;:0.004314790999956131}}" data-execution_count="53">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L529" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="enrich_with_telemetry" class="level3">
+<h3 class="anchored" data-anchor-id="enrich_with_telemetry">enrich_with_telemetry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> enrich_with_telemetry(</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, stems, source:SourceRecord</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Attach the reading closest in time to each observation; returns the positioned count and the last error.</em></p>
+</section>
+</div>
+<div id="edd147b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.346377+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.349907+00:00&quot;,&quot;total&quot;:0.0035322150000069996}}" data-execution_count="54">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L521" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisitionresult" class="level3">
+<h3 class="anchored" data-anchor-id="acquisitionresult">AcquisitionResult</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AcquisitionResult(</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>    created:<span class="bu">list</span>, positioned:<span class="bu">int</span><span class="op">=</span><span class="dv">0</span>, telemetry_error:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, inputs:<span class="bu">dict</span><span class="op">=&lt;</span>factory<span class="op">&gt;</span>, problems:<span class="bu">dict</span><span class="op">=&lt;</span>factory<span class="op">&gt;</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Observations created by one acquisition trigger, how many received a telemetry position, and how many received each other input.</em></p>
+</section>
+</div>
+<div id="d758a514" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.349986+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.353766+00:00&quot;,&quot;total&quot;:0.0037819089999970856}}" data-execution_count="55">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L514" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="delete_cruise_acquisitions" class="level3">
+<h3 class="anchored" data-anchor-id="delete_cruise_acquisitions">delete_cruise_acquisitions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> delete_cruise_acquisitions(</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Remove every acquisition <code>cruise</code> owns; returns their ids.</em></p>
+</section>
+</div>
+<div id="b7a37e3b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.353839+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.357402+00:00&quot;,&quot;total&quot;:0.0035655870000255163}}" data-execution_count="56">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L512" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="delete_acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="delete_acquisition">delete_acquisition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> delete_acquisition(</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>    acquisition_id:<span class="bu">str</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="eaedea23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.357487+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.361340+00:00&quot;,&quot;total&quot;:0.0038557070000138083}}" data-execution_count="57">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L505" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="add_acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="add_acquisition">add_acquisition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_acquisition(</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Acquisition:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Store a new acquisition under an unused id; a duplicate of one the cruise already has is refused.</em></p>
+</section>
+</div>
+<div id="a1bdacb0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.361427+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.365177+00:00&quot;,&quot;total&quot;:0.003752064000025257}}" data-execution_count="58">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L500" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="save_acquisition">save_acquisition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_acquisition(</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Store <code>acquisition</code>, replacing the record with its id even when the acquisition class changed.</em></p>
+</section>
+</div>
+<div id="e5411a80" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.365246+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.369003+00:00&quot;,&quot;total&quot;:0.003759065999986433}}" data-execution_count="59">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L493" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="find_duplicate" class="level3">
+<h3 class="anchored" data-anchor-id="find_duplicate">find_duplicate</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_duplicate(</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition, <span class="op">*</span>, editing:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Acquisition <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Another acquisition of the same cruise that takes images the same way from the same source.</em></p>
+</section>
+</div>
+<div id="8c1e79d6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.369085+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.372900+00:00&quot;,&quot;total&quot;:0.0038179860000013832}}" data-execution_count="60">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L490" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="default_acquisitions" class="level3">
+<h3 class="anchored" data-anchor-id="default_acquisitions">default_acquisitions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> default_acquisitions(</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, image_source:SourceRecord, telemetry_source:SourceRecord <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[Acquisition]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>One acquisition for every way <code>image_source</code> delivers images; continuous ones start switched off.</em></p>
+</section>
+</div>
+<div id="7dfabf9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.372994+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.378475+00:00&quot;,&quot;total&quot;:0.0054847389999963525}}" data-execution_count="61">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L471" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_acquisition" class="level3">
+<h3 class="anchored" data-anchor-id="new_acquisition">new_acquisition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_acquisition(</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>    model:<span class="bu">type</span>, image_source:SourceRecord, telemetry_source:SourceRecord <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, <span class="op">*</span>, cruise:<span class="bu">str</span>, <span class="bu">id</span>:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>,</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>    start_at:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, interval_s:<span class="bu">int</span><span class="op">=</span><span class="dv">30</span>, enabled:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span>, view_sources:<span class="bu">tuple</span><span class="op">=</span>(),</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>    homography_source:SourceRecord <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, label_source:SourceRecord <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, split_label_masks:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Acquisition:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A new acquisition for <code>cruise</code>, after checking its sources fit; <code>view_sources</code> are sources, or (source, name) pairs.</em></p>
+</section>
+</div>
+<div id="aac2a8aa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.378569+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.382126+00:00&quot;,&quot;total&quot;:0.003560407000009036}}" data-execution_count="62">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L467" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="cruise_acquisitions" class="level3">
+<h3 class="anchored" data-anchor-id="cruise_acquisitions">cruise_acquisitions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cruise_acquisitions(</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[Acquisition]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The acquisitions a cruise owns, immediate ones before continuous ones.</em></p>
+</section>
+</div>
+<div id="b5c96cfe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.382213+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.385947+00:00&quot;,&quot;total&quot;:0.003736885000023449}}" data-execution_count="63">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L462" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisitions_by_cruise" class="level3">
+<h3 class="anchored" data-anchor-id="acquisitions_by_cruise">acquisitions_by_cruise</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisitions_by_cruise()<span class="op">-&gt;</span><span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">list</span>[Acquisition]]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Every cruise’s acquisitions, immediate ones before continuous ones, from one read of the registry.</em></p>
+</section>
+</div>
+<div id="6119b073" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.386031+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.389645+00:00&quot;,&quot;total&quot;:0.0036174030000211133}}" data-execution_count="64">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L457" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisition_modes_for" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition_modes_for">acquisition_modes_for</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisition_modes_for(</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">type</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="05a2a135" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.389727+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.393146+00:00&quot;,&quot;total&quot;:0.00342246000002433}}" data-execution_count="65">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L456" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisition_kind" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition_kind">acquisition_kind</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisition_kind(</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="57577a0c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.393228+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.396793+00:00&quot;,&quot;total&quot;:0.003567219999979443}}" data-execution_count="66">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L450" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisition_of" class="level3">
+<h3 class="anchored" data-anchor-id="acquisition_of">acquisition_of</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisition_of(</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    acquisition_id:<span class="bu">str</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Acquisition:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="b5a4a5a6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.396872+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.400487+00:00&quot;,&quot;total&quot;:0.003616981999982727}}" data-execution_count="67">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L446" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_acquisitions" class="level3">
+<h3 class="anchored" data-anchor-id="load_acquisitions">load_acquisitions</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_acquisitions()<span class="op">-&gt;</span><span class="bu">list</span>[Acquisition]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="d50e6784" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.400556+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.404272+00:00&quot;,&quot;total&quot;:0.0037197139999989304}}" data-execution_count="68">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L442" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_acquisition_registry" class="level3">
+<h3 class="anchored" data-anchor-id="save_acquisition_registry">save_acquisition_registry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_acquisition_registry(</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>    registry:AcquisitionRegistry</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="3a5dc353" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.404371+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.408115+00:00&quot;,&quot;total&quot;:0.003746643999988919}}" data-execution_count="69">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L434" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_acquisition_registry" class="level3">
+<h3 class="anchored" data-anchor-id="load_acquisition_registry">load_acquisition_registry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_acquisition_registry()<span class="op">-&gt;</span>AcquisitionRegistry:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="ecc8576c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.408197+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.411561+00:00&quot;,&quot;total&quot;:0.0033670270000243363}}" data-execution_count="70">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L424" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquisitions_file" class="level3">
+<h3 class="anchored" data-anchor-id="acquisitions_file">acquisitions_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquisitions_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="5b2a1298" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.411641+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.415665+00:00&quot;,&quot;total&quot;:0.004026585000019622}}" data-execution_count="71">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L416" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="acquire_image" class="level3">
+<h3 class="anchored" data-anchor-id="acquire_image">acquire_image</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acquire_image(</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>    source_id:<span class="bu">str</span>, cruise:<span class="bu">str</span>, mode:<span class="bu">str</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span>, Path <span class="op">|</span> <span class="bu">int</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Take images from a source in the given way, after checking the source supports it.</em></p>
+</section>
+</div>
+<div id="173b652a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.415747+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.419839+00:00&quot;,&quot;total&quot;:0.004094490999989375}}" data-execution_count="72">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L404" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="import_filesystem_images" class="level3">
+<h3 class="anchored" data-anchor-id="import_filesystem_images">import_filesystem_images</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> import_filesystem_images(</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    source:ImageArchive <span class="op">|</span> WatchedImageFolder, cruise:<span class="bu">str</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">int</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Copy every new JPEG from a filesystem image source into a cruise, unchanged where possible, and index it.</em></p>
+</section>
+</div>
+<div id="1c5a205f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.419908+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.424688+00:00&quot;,&quot;total&quot;:0.0047835029999987455}}" data-execution_count="73">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L378" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="capture" class="level3">
+<h3 class="anchored" data-anchor-id="capture">capture</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> capture(</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>    cam:HTTPCamera, cruise:<span class="bu">str</span>, timeout:<span class="bu">float</span><span class="op">=</span><span class="fl">10.0</span></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">str</span>, Path]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Capture one frame from an active <code>cam</code> into <code>cruise</code>. Returns the new stem and metadata path.</em></p>
+</section>
+</div>
+<p>An image archive imports all completed images into an empty cruise in one operation:</p>
+<div id="a661de57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.424761+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.425250+00:00&quot;,&quot;total&quot;:0.0004918059999567959}}" data-execution_count="74">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.core <span class="im">import</span> set_workspace, get_record</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="3c59bf9a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.425327+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.425795+00:00&quot;,&quot;total&quot;:0.00046870199997783857}}" data-execution_count="75">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.core <span class="im">import</span> demo_cruise</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> nbdev.config <span class="im">import</span> get_config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="95d493fb" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>set_workspace(tempfile.mkdtemp())</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>get_db(<span class="bu">str</span>(Path(tempfile.mkdtemp()) <span class="op">/</span> <span class="st">'idx.db'</span>))</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>archive <span class="op">=</span> demo_cruise(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'demo'</span> <span class="op">/</span> <span class="st">'demo-cruise.zip'</span>) <span class="op">/</span> <span class="st">'images'</span></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>archive_source <span class="op">=</span> new_image_archive(<span class="st">'Image archive'</span>, <span class="bu">str</span>(archive))</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>save_filesystem_sources([archive_source], [])</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>cruise_dir <span class="op">=</span> Path(tempfile.mkdtemp())</span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>acquisition <span class="op">=</span> add_acquisition(new_acquisition(ImportAll, archive_source, cruise<span class="op">=</span><span class="st">'replay-cruise'</span>))</span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>index_cruise(cruise_dir, name<span class="op">=</span><span class="st">'replay-cruise'</span>)</span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a>_, imported <span class="op">=</span> acquire_image(archive_source.<span class="bu">id</span>, <span class="st">'replay-cruise'</span>, <span class="st">'import_all'</span>)</span>
+<span id="cb72-10"><a href="#cb72-10" aria-hidden="true" tabindex="-1"></a>stems <span class="op">=</span> <span class="bu">sorted</span>(r.stem <span class="cf">for</span> r <span class="kw">in</span> get_db()[<span class="dv">2</span>]())</span>
+<span id="cb72-11"><a href="#cb72-11" aria-hidden="true" tabindex="-1"></a>stems, imported</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>(['2', '3'], 'urn:aicewatch:camera:archive-replay')</code></pre>
+</div>
+</div>
+<p>A networked camera is read over HTTP. Here a local test server stands in for the camera:</p>
+<div id="c6098fc7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.426065+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.435384+00:00&quot;,&quot;total&quot;:0.009323583000025337}}" data-execution_count="76">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> http.server <span class="im">import</span> BaseHTTPRequestHandler, HTTPServer</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> threading, io</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cf198bb3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>buf <span class="op">=</span> io.BytesIO()<span class="op">;</span> Image.new(<span class="st">'RGB'</span>, (<span class="dv">32</span>, <span class="dv">24</span>), (<span class="dv">200</span>, <span class="dv">215</span>, <span class="dv">230</span>)).save(buf, <span class="bu">format</span><span class="op">=</span><span class="st">'JPEG'</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _Camera(BaseHTTPRequestHandler):</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_response(<span class="dv">200</span>)<span class="op">;</span> <span class="va">self</span>.send_header(<span class="st">'Content-Type'</span>, <span class="st">'image/jpeg'</span>)<span class="op">;</span> <span class="va">self</span>.end_headers()</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.wfile.write(buf.getvalue())</span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> log_message(<span class="va">self</span>, <span class="op">*</span>args): <span class="cf">pass</span></span>
+<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a>srv <span class="op">=</span> HTTPServer((<span class="st">'127.0.0.1'</span>, <span class="dv">0</span>), _Camera)</span>
+<span id="cb75-10"><a href="#cb75-10" aria-hidden="true" tabindex="-1"></a>threading.Thread(target<span class="op">=</span>srv.serve_forever, daemon<span class="op">=</span><span class="va">True</span>).start()</span>
+<span id="cb75-11"><a href="#cb75-11" aria-hidden="true" tabindex="-1"></a>telemetry <span class="op">=</span> new_telemetry_source(<span class="st">'Bridge AIS'</span>, <span class="st">'http'</span>)</span>
+<span id="cb75-12"><a href="#cb75-12" aria-hidden="true" tabindex="-1"></a>save_telemetry_sources([telemetry])</span>
+<span id="cb75-13"><a href="#cb75-13" aria-hidden="true" tabindex="-1"></a>ingest_telemetry(telemetry, {<span class="st">'lat'</span>:<span class="fl">78.2</span>,<span class="st">'lon'</span>:<span class="fl">15.6</span>,<span class="st">'heading'</span>:<span class="dv">182</span>,<span class="st">'speed'</span>:<span class="fl">7.4</span>,<span class="st">'system'</span>:<span class="st">'AIS'</span>})</span>
+<span id="cb75-14"><a href="#cb75-14" aria-hidden="true" tabindex="-1"></a>http_cam <span class="op">=</span> new_camera(<span class="st">'Bridge camera'</span>, <span class="ss">f'http://127.0.0.1:</span><span class="sc">{</span>srv<span class="sc">.</span>server_port<span class="sc">}</span><span class="ss">/'</span>, <span class="st">'snapshot.jpg'</span>)</span>
+<span id="cb75-15"><a href="#cb75-15" aria-hidden="true" tabindex="-1"></a>save_cameras([http_cam])</span>
+<span id="cb75-16"><a href="#cb75-16" aria-hidden="true" tabindex="-1"></a>acquisition <span class="op">=</span> add_acquisition(new_acquisition(CreateNow, http_cam, telemetry, cruise<span class="op">=</span><span class="st">'replay-cruise'</span>))</span>
+<span id="cb75-17"><a href="#cb75-17" aria-hidden="true" tabindex="-1"></a>run <span class="op">=</span> execute_acquisition(acquisition)</span>
+<span id="cb75-18"><a href="#cb75-18" aria-hidden="true" tabindex="-1"></a>stem, meta_path <span class="op">=</span> run.created[<span class="dv">0</span>], Observation.load(<span class="st">'replay-cruise'</span>, run.created[<span class="dv">0</span>]).metadata_path</span>
+<span id="cb75-19"><a href="#cb75-19" aria-hidden="true" tabindex="-1"></a>srv.shutdown()<span class="op">;</span> srv.server_close()</span>
+<span id="cb75-20"><a href="#cb75-20" aria-hidden="true" tabindex="-1"></a>stem, meta_path.relative_to(get_workspace()).as_posix()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>('2026-11-18T135012',
+ 'cruises/replay-cruise/observations/2026-11-18T135012.yaml')</code></pre>
+</div>
+</div>
+<p>Cameras fail in ordinary ways: they are switched off, answer with an error page, or send PNG instead of JPEG. <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#capture"><code>capture</code></a> reports the first two in words a user can act on and stores other image formats as JPEG. Two captures within the same second get distinct names:</p>
+<div id="2a947999" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> _Odd(BaseHTTPRequestHandler):</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.path.endswith(<span class="st">'.png'</span>):</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>            png <span class="op">=</span> io.BytesIO()<span class="op">;</span> Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">6</span>), (<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)).save(png, <span class="bu">format</span><span class="op">=</span><span class="st">'PNG'</span>)</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>            body, kind <span class="op">=</span> png.getvalue(), <span class="st">'image/png'</span></span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>: body, kind <span class="op">=</span> <span class="st">b'&lt;html&gt;Login required&lt;/html&gt;'</span>, <span class="st">'text/html'</span></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_response(<span class="dv">200</span>)<span class="op">;</span> <span class="va">self</span>.send_header(<span class="st">'Content-Type'</span>, kind)<span class="op">;</span> <span class="va">self</span>.end_headers()<span class="op">;</span> <span class="va">self</span>.wfile.write(body)</span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> log_message(<span class="va">self</span>, <span class="op">*</span>args): <span class="cf">pass</span></span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a>srv <span class="op">=</span> HTTPServer((<span class="st">'127.0.0.1'</span>, <span class="dv">0</span>), _Odd)<span class="op">;</span> port <span class="op">=</span> srv.server_port</span>
+<span id="cb77-11"><a href="#cb77-11" aria-hidden="true" tabindex="-1"></a>threading.Thread(target<span class="op">=</span>srv.serve_forever, daemon<span class="op">=</span><span class="va">True</span>).start()</span>
+<span id="cb77-12"><a href="#cb77-12" aria-hidden="true" tabindex="-1"></a>png_stem, _ <span class="op">=</span> capture(new_camera(<span class="st">'PNG camera'</span>, <span class="ss">f'http://127.0.0.1:</span><span class="sc">{</span>port<span class="sc">}</span><span class="ss">/'</span>, <span class="st">'frame.png'</span>), <span class="st">'replay-cruise'</span>)</span>
+<span id="cb77-13"><a href="#cb77-13" aria-hidden="true" tabindex="-1"></a>png_stem2, _ <span class="op">=</span> capture(new_camera(<span class="st">'PNG camera'</span>, <span class="ss">f'http://127.0.0.1:</span><span class="sc">{</span>port<span class="sc">}</span><span class="ss">/'</span>, <span class="st">'frame.png'</span>), <span class="st">'replay-cruise'</span>)</span>
+<span id="cb77-14"><a href="#cb77-14" aria-hidden="true" tabindex="-1"></a>test_fail(<span class="kw">lambda</span>: capture(new_camera(<span class="st">'Web page'</span>, <span class="ss">f'http://127.0.0.1:</span><span class="sc">{</span>port<span class="sc">}</span><span class="ss">/'</span>, <span class="st">'index.html'</span>), <span class="st">'replay-cruise'</span>), contains<span class="op">=</span><span class="st">'Web page did not return an image'</span>)</span>
+<span id="cb77-15"><a href="#cb77-15" aria-hidden="true" tabindex="-1"></a>srv.shutdown()<span class="op">;</span> srv.server_close()</span>
+<span id="cb77-16"><a href="#cb77-16" aria-hidden="true" tabindex="-1"></a>test_fail(<span class="kw">lambda</span>: capture(new_camera(<span class="st">'Switched off'</span>, <span class="ss">f'http://127.0.0.1:</span><span class="sc">{</span>port<span class="sc">}</span><span class="ss">/'</span>, <span class="st">'snap.jpg'</span>), <span class="st">'replay-cruise'</span>), contains<span class="op">=</span><span class="st">'Could not reach Switched off'</span>)</span>
+<span id="cb77-17"><a href="#cb77-17" aria-hidden="true" tabindex="-1"></a>Image.<span class="bu">open</span>(cruise_dir <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="ss">f'</span><span class="sc">{</span>png_stem<span class="sc">}</span><span class="ss">.jpg'</span>).<span class="bu">format</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>'JPEG'</code></pre>
+</div>
+</div>
+</section>
+<section id="acquisitions" class="level2">
+<h2 class="anchored" data-anchor-id="acquisitions">Acquisitions</h2>
+<p>An acquisition says how a cruise gets its images: from which source, and how (Capture now, Capture every, Import all or Watch). Every kind of source is a subclass of <code>SourceRecord</code>, so they all have an id, a title, and what they deliver (images, positions, homographies or labels).</p>
+<p>An acquisition takes images from one source. It can also take positions from a telemetry source, and views, homographies and labels from other sources (see <em>Views, homographies and labels</em> below). Before a run starts, AIceWatch checks that the image source can deliver images in the chosen way.</p>
+</section>
+<section id="views-homographies-and-labels" class="level2">
+<h2 class="anchored" data-anchor-id="views-homographies-and-labels">Views, homographies and labels</h2>
+<p>An acquisition can combine its images with three more inputs: views, a homography and labels.</p>
+<p>A <strong>view</strong> is another image of the same moment that lines up with the image, such as the same photo with the water drops on the lens marked. The acquisition names each view it takes (<code>AcquisitionView</code>); the name is what the page shows above the image, and defaults to the source’s title. Views are copied into the cruise folder under <code>views/&lt;view source&gt;/</code> and listed in the observation’s <code>views</code>.</p>
+<p>Every input is matched to an image the same way (<a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#matching_file"><code>matching_file</code></a>): Import all and Watch take the file of the same name, and Capture now and Capture every take the file nearest in time (within <code>TELEMETRY_TOLERANCE_S</code>, using <a href="https://panchinabil.github.io/AIceWatch/core.html#image_time"><code>image_time</code></a>), or a snapshot when the view comes from a camera. Nothing else is read from the names: <code>GOPR0337_0.jpg</code> goes with <code>GOPR0337_0.png</code>, not with <code>GOPR0337.png</code>. Telemetry is a series of readings rather than a file per image, so a position is the reading nearest in time (<a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#read_telemetry"><code>read_telemetry</code></a>).</p>
+<p>A <strong>homography archive</strong> holds one homography file per image, named after the image, as made, for example, with a camera and lidar rig. Each maps camera-frame pixels to a top-down canvas; the archive records the frame size and <code>to_metres</code>, which takes canvas pixels to metres on the sea plane (<a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#to_metres_matrix"><code>to_metres_matrix</code></a> builds it from the canvas’s pixels per metre and where the camera sits on it). When the images were cut from the frame and scaled, their source records the cut (<code>ImageCrop</code>), and <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#crop_matrix"><code>crop_matrix</code></a> gives A, which takes image pixels to frame pixels. The homography of an image is then <code>to_metres · H · A</code> (<a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#archive_homography"><code>archive_homography</code></a>). An image whose size does not fit the archive’s frames, and whose source declares no crop, gets no homography: the archive’s numbers would be wrong for it.</p>
+<p>A <strong>label archive</strong> holds one greyscale PNG per image, named after the image, whose pixel values stand for classes; <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#split_labels"><code>split_labels</code></a> turns each mapped value into a layer of its class and leaves out the values with no class.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#observation_source"><code>observation_source</code></a> finds the source an observation’s image came from, which the page names when the pointer rests on the image’s button. <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#attach_inputs"><code>attach_inputs</code></a> gives each observation the inputs it does not have yet. It does not replace a rectification or annotations the observation already has. It returns how many observations received each input, the problems it met, counted by image, and the workspace files it wrote. <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#execute_acquisition"><code>execute_acquisition</code></a> commits those files, and the record of each captured image, in one commit: as the person who started the run, or as AIceWatch when the run was scheduled. In the acquisition form, <em>Split connected label regions with Watershed</em> (<code>split_label_masks</code>) runs the Watershed tool on each imported label mask before its regions are saved as layers. It is off unless the user ticks it. It is the same Watershed tool the annotation page and the MCP server offer.</p>
+<div id="1903f550" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.471522+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.476276+00:00&quot;,&quot;total&quot;:0.004756914000040524}}" data-execution_count="79">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L645" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="split_labels" class="level3">
+<h3 class="anchored" data-anchor-id="split_labels">split_labels</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> split_labels(</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>    values:np.ndarray, value_map, onto<span class="op">=</span><span class="va">None</span>, source:<span class="bu">str</span><span class="op">=</span><span class="st">'label archive'</span>, author:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[AnnotationMask]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>One layer for each mapped value present in the label image <code>values</code>, with the class it stands for; values with no class are left out.</em></p>
+</section>
+</div>
+<div id="cb7c234b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.476398+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.481368+00:00&quot;,&quot;total&quot;:0.004972405000046365}}" data-execution_count="80">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L630" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="archive_homography" class="level3">
+<h3 class="anchored" data-anchor-id="archive_homography">archive_homography</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> archive_homography(</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>    archive:HomographyArchive, image:Path, crop:ImageCrop <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, at<span class="op">=</span><span class="va">None</span>, by_name:<span class="bu">bool</span><span class="op">=</span><span class="va">True</span></span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">list</span>[<span class="bu">float</span>], <span class="bu">str</span>] <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The homography from <code>image</code>’s pixels to sea-plane metres, <code>to_metres · H · A</code>, and its file name; <code>None</code> when the archive has no file for the image (<a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#matching_file"><code>matching_file</code></a>).</em></p>
+</section>
+</div>
+<div id="d9c9ff7e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.481460+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.486181+00:00&quot;,&quot;total&quot;:0.004724132999967878}}" data-execution_count="81">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L614" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_label_archive" class="level3">
+<h3 class="anchored" data-anchor-id="new_label_archive">new_label_archive</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_label_archive(</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, value_map, description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>LabelArchive:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A label archive at <code>path</code> whose PNG values stand for classes; <code>value_map</code> maps each value to a class name, CURIE or IRI.</em></p>
+</section>
+</div>
+<div id="a182ac08" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.486268+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.490503+00:00&quot;,&quot;total&quot;:0.004237487000011697}}" data-execution_count="82">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L605" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="new_homography_archive" class="level3">
+<h3 class="anchored" data-anchor-id="new_homography_archive">new_homography_archive</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_homography_archive(</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>    title:<span class="bu">str</span>, path:<span class="bu">str</span>, frame_width:<span class="bu">int</span>, frame_height:<span class="bu">int</span>, px_per_m:<span class="bu">float</span>, camera_x:<span class="bu">float</span>, camera_y:<span class="bu">float</span>,</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>    description:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>HomographyArchive:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A homography archive at <code>path</code>, for frames of <code>frame_width</code> × <code>frame_height</code>, whose canvas has <code>px_per_m</code> and the camera at (<code>camera_x</code>, <code>camera_y</code>).</em></p>
+</section>
+</div>
+<div id="c898a0ba" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.490575+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.494470+00:00&quot;,&quot;total&quot;:0.003898026000001664}}" data-execution_count="83">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L599" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="crop_matrix" class="level3">
+<h3 class="anchored" data-anchor-id="crop_matrix">crop_matrix</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> crop_matrix(</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>    crop:ImageCrop <span class="op">|</span> <span class="va">None</span>, image_size:<span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">int</span>]</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>np.ndarray:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A: image pixels to camera-frame pixels, for an image of <code>image_size</code> cut from the frame by <code>crop</code> and scaled; the identity without a crop.</em></p>
+</section>
+</div>
+<div id="56711227" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.494554+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.498384+00:00&quot;,&quot;total&quot;:0.003832283000008374}}" data-execution_count="84">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L593" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="to_metres_matrix" class="level3">
+<h3 class="anchored" data-anchor-id="to_metres_matrix">to_metres_matrix</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_metres_matrix(</span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>    px_per_m:<span class="bu">float</span>, camera_x:<span class="bu">float</span>, camera_y:<span class="bu">float</span></span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Canvas pixels to sea-plane metres around the camera, for a canvas with <code>px_per_m</code> and the camera at (<code>camera_x</code>, <code>camera_y</code>), looking up the canvas.</em></p>
+</section>
+</div>
+<div id="8f76aeb5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.498469+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.502493+00:00&quot;,&quot;total&quot;:0.0040261940000050345}}" data-execution_count="85">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L585" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="matching_file" class="level3">
+<h3 class="anchored" data-anchor-id="matching_file">matching_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> matching_file(</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>    folder:Path, stem:<span class="bu">str</span>, at, by_name:<span class="bu">bool</span>, suffixes</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The file in <code>folder</code> that goes with image <code>stem</code>: the one of the same name (Import all, Watch), or else the one taken nearest in time to <code>at</code>, within <code>TELEMETRY_TOLERANCE_S</code>.</em></p>
+</section>
+</div>
+<p>The subset 1 homographies of the dataset map 1430 × 1063 frames to a 1000 × 1000 canvas at 5 pixels per metre, with the camera at the middle of the bottom edge. Its images are the bottom 800 rows of the frame, from row 263, saved at 715 × 531:</p>
+<div id="fd9f0cc8" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>crop <span class="op">=</span> ImageCrop(frame_width<span class="op">=</span><span class="dv">1430</span>, frame_height<span class="op">=</span><span class="dv">1063</span>, y<span class="op">=</span><span class="dv">263</span>, width<span class="op">=</span><span class="dv">1430</span>, height<span class="op">=</span><span class="dv">800</span>)</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>crop_matrix(crop, (<span class="dv">715</span>, <span class="dv">531</span>)), np.array(to_metres_matrix(<span class="dv">5</span>, <span class="dv">500</span>, <span class="dv">1000</span>)).reshape(<span class="dv">3</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>An archive of one homography, and a label archive whose value 0 is water and 4 is ice, for an 8 × 6 image cut from the left half of a 16 × 6 frame:</p>
+<div id="aa388f86" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> Path(tempfile.mkdtemp())</span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d <span class="kw">in</span> (<span class="st">'images'</span>, <span class="st">'homographies'</span>, <span class="st">'labels'</span>): (inputs <span class="op">/</span> d).mkdir()</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">6</span>)).save(inputs <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="st">'a.jpg'</span>)</span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a>(inputs <span class="op">/</span> <span class="st">'homographies'</span> <span class="op">/</span> <span class="st">'a.txt'</span>).write_text(<span class="st">'2 0 0</span><span class="ch">\n</span><span class="st">0 2 0</span><span class="ch">\n</span><span class="st">0 0 1</span><span class="ch">\n</span><span class="st">'</span>)   <span class="co"># frame pixels to canvas pixels, at twice the scale</span></span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> np.zeros((<span class="dv">6</span>, <span class="dv">8</span>), np.uint8)<span class="op">;</span> values[:<span class="dv">3</span>] <span class="op">=</span> <span class="dv">4</span><span class="op">;</span> values[<span class="dv">5</span>, <span class="dv">7</span>] <span class="op">=</span> <span class="dv">9</span>                 <span class="co"># ice above water, and one pixel of an unmapped value</span></span>
+<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>Image.fromarray(values, <span class="st">'L'</span>).save(inputs <span class="op">/</span> <span class="st">'labels'</span> <span class="op">/</span> <span class="st">'a.png'</span>)</span>
+<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a>archive <span class="op">=</span> new_homography_archive(<span class="st">'Rig'</span>, inputs <span class="op">/</span> <span class="st">'homographies'</span>, <span class="dv">16</span>, <span class="dv">6</span>, px_per_m<span class="op">=</span><span class="dv">2</span>, camera_x<span class="op">=</span><span class="dv">0</span>, camera_y<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> new_label_archive(<span class="st">'Masks'</span>, inputs <span class="op">/</span> <span class="st">'labels'</span>, {<span class="dv">0</span>: <span class="st">'Water'</span>, <span class="dv">4</span>: <span class="st">'aw:Ice'</span>})</span>
+<span id="cb87-9"><a href="#cb87-9" aria-hidden="true" tabindex="-1"></a>half <span class="op">=</span> ImageCrop(frame_width<span class="op">=</span><span class="dv">16</span>, frame_height<span class="op">=</span><span class="dv">6</span>, width<span class="op">=</span><span class="dv">8</span>, height<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb87-10"><a href="#cb87-10" aria-hidden="true" tabindex="-1"></a>matrix, name <span class="op">=</span> archive_homography(archive, inputs <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="st">'a.jpg'</span>, half)</span>
+<span id="cb87-11"><a href="#cb87-11" aria-hidden="true" tabindex="-1"></a>np.array(matrix).reshape(<span class="dv">3</span>, <span class="dv">3</span>), name, [(m.class_name, <span class="bu">int</span>((m.mask <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>())) <span class="cf">for</span> m <span class="kw">in</span> split_labels(values, labels.value_map)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="220ae4da" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.508936+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.516558+00:00&quot;,&quot;total&quot;:0.007624340999996093}}" data-execution_count="87">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L676" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="attach_inputs" class="level3">
+<h3 class="anchored" data-anchor-id="attach_inputs">attach_inputs</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attach_inputs(</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition, stems, by_name:<span class="bu">bool</span></span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">dict</span>, <span class="bu">dict</span>, <span class="bu">list</span>[Path]]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Give each observation in <code>stems</code> the views, homography and labels of <code>acquisition</code> it does not have yet; how many got each, the problems met, and the workspace files written.</em></p>
+</section>
+</div>
+<div id="ef00e3e0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.516645+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.520553+00:00&quot;,&quot;total&quot;:0.003910528000005797}}" data-execution_count="88">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L669" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="source_stems" class="level3">
+<h3 class="anchored" data-anchor-id="source_stems">source_stems</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> source_stems(</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>    acquisition:Acquisition</span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Stems of the cruise’s images that came from the acquisition’s image folder.</em></p>
+</section>
+</div>
+<div id="f6370c91" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.520636+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.524417+00:00&quot;,&quot;total&quot;:0.0037841739999748825}}" data-execution_count="89">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L664" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="find_view" class="level3">
+<h3 class="anchored" data-anchor-id="find_view">find_view</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_view(</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>    source:SourceRecord, stem:<span class="bu">str</span>, at, by_name:<span class="bu">bool</span></span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path <span class="op">|</span> <span class="bu">bytes</span> <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The image of view <code>source</code> for image <code>stem</code>: from a camera, a snapshot now; from a folder, its <a href="https://panchinabil.github.io/AIceWatch/sensors_td.html#matching_file"><code>matching_file</code></a>.</em></p>
+</section>
+</div>
+<div id="56a8d2e6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:19.524500+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:19.528682+00:00&quot;,&quot;total&quot;:0.004184387999998762}}" data-execution_count="90">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/sensors.py#L653" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="check_inputs" class="level3">
+<h3 class="anchored" data-anchor-id="check_inputs">check_inputs</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_inputs(</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>    model:<span class="bu">type</span>, image_source:SourceRecord, view_sources:<span class="bu">tuple</span><span class="op">=</span>(), homography_source<span class="op">=</span><span class="va">None</span>, label_source<span class="op">=</span><span class="va">None</span></span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Refuse inputs that cannot be matched with the images of a <code>model</code> acquisition from <code>image_source</code>.</em></p>
+</section>
+</div>
+<p>An Import all of two images cut from the left half of a frame, with a folder of the same photos with drops marked, shown as a view called <em>With drops</em>, the homography archive and the label archive from above. Only image <em>a</em> has a homography and labels so far:</p>
+<div id="7f5f3ca6" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>src <span class="op">=</span> Path(tempfile.mkdtemp())</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d <span class="kw">in</span> (<span class="st">'images'</span>, <span class="st">'drops'</span>, <span class="st">'homographies'</span>, <span class="st">'labels'</span>): (src <span class="op">/</span> d).mkdir()</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> stem <span class="kw">in</span> (<span class="st">'a'</span>, <span class="st">'b'</span>):</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">6</span>), (<span class="dv">90</span>, <span class="dv">120</span>, <span class="dv">160</span>)).save(src <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="ss">f'</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.jpg'</span>)</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>    Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">6</span>), (<span class="dv">200</span>, <span class="dv">40</span>, <span class="dv">40</span>)).save(src <span class="op">/</span> <span class="st">'drops'</span> <span class="op">/</span> <span class="ss">f'</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.jpg'</span>)</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>(src <span class="op">/</span> <span class="st">'homographies'</span> <span class="op">/</span> <span class="st">'a.txt'</span>).write_text(<span class="st">'2 0 0</span><span class="ch">\n</span><span class="st">0 2 0</span><span class="ch">\n</span><span class="st">0 0 1</span><span class="ch">\n</span><span class="st">'</span>)</span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>Image.fromarray(values, <span class="st">'L'</span>).save(src <span class="op">/</span> <span class="st">'labels'</span> <span class="op">/</span> <span class="st">'a.png'</span>)</span>
+<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a>set_workspace(tempfile.mkdtemp())<span class="op">;</span> get_db(<span class="bu">str</span>(Path(tempfile.mkdtemp()) <span class="op">/</span> <span class="st">'idx.db'</span>))</span>
+<span id="cb92-9"><a href="#cb92-9" aria-hidden="true" tabindex="-1"></a>images, drops <span class="op">=</span> new_image_archive(<span class="st">'Bow images'</span>, src <span class="op">/</span> <span class="st">'images'</span>, crop<span class="op">=</span>half), new_image_archive(<span class="st">'Drops'</span>, src <span class="op">/</span> <span class="st">'drops'</span>)</span>
+<span id="cb92-10"><a href="#cb92-10" aria-hidden="true" tabindex="-1"></a>rig <span class="op">=</span> new_homography_archive(<span class="st">'Rig'</span>, src <span class="op">/</span> <span class="st">'homographies'</span>, <span class="dv">16</span>, <span class="dv">6</span>, px_per_m<span class="op">=</span><span class="dv">2</span>, camera_x<span class="op">=</span><span class="dv">0</span>, camera_y<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb92-11"><a href="#cb92-11" aria-hidden="true" tabindex="-1"></a>masks <span class="op">=</span> new_label_archive(<span class="st">'Masks'</span>, src <span class="op">/</span> <span class="st">'labels'</span>, {<span class="dv">0</span>: <span class="st">'Water'</span>, <span class="dv">4</span>: <span class="st">'Ice'</span>})</span>
+<span id="cb92-12"><a href="#cb92-12" aria-hidden="true" tabindex="-1"></a>registry <span class="op">=</span> load_source_registry()</span>
+<span id="cb92-13"><a href="#cb92-13" aria-hidden="true" tabindex="-1"></a>registry.image_archives, registry.homography_archives, registry.label_archives <span class="op">=</span> [images, drops], [rig], [masks]</span>
+<span id="cb92-14"><a href="#cb92-14" aria-hidden="true" tabindex="-1"></a>save_source_registry(registry)</span>
+<span id="cb92-15"><a href="#cb92-15" aria-hidden="true" tabindex="-1"></a>index_cruise(Path(tempfile.mkdtemp()), name<span class="op">=</span><span class="st">'inputs'</span>)</span>
+<span id="cb92-16"><a href="#cb92-16" aria-hidden="true" tabindex="-1"></a>run <span class="op">=</span> add_acquisition(new_acquisition(ImportAll, images, cruise<span class="op">=</span><span class="st">'inputs'</span>, view_sources<span class="op">=</span>[(drops, <span class="st">'With drops'</span>)], homography_source<span class="op">=</span>rig, label_source<span class="op">=</span>masks))</span>
+<span id="cb92-17"><a href="#cb92-17" aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> execute_acquisition(run)</span>
+<span id="cb92-18"><a href="#cb92-18" aria-hidden="true" tabindex="-1"></a>first.created, first.inputs, first.problems</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Image <em>a</em> now has its view, its homography, adjusted for the crop, and two layers. When <em>b</em>’s files arrive later, running Import all again gives it the same, and leaves <em>a</em> as it is:</p>
+<div id="16ceb941" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> Observation.load(<span class="st">'inputs'</span>, <span class="st">'a'</span>)</span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>(src <span class="op">/</span> <span class="st">'homographies'</span> <span class="op">/</span> <span class="st">'b.txt'</span>).write_text(<span class="st">'1 0 0</span><span class="ch">\n</span><span class="st">0 1 0</span><span class="ch">\n</span><span class="st">0 0 1</span><span class="ch">\n</span><span class="st">'</span>)<span class="op">;</span> Image.fromarray(values, <span class="st">'L'</span>).save(src <span class="op">/</span> <span class="st">'labels'</span> <span class="op">/</span> <span class="st">'b.png'</span>)</span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>again <span class="op">=</span> execute_acquisition(run)</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>[(v.name, v.path) <span class="cf">for</span> v <span class="kw">in</span> a.meta.views], a.meta.frame.width, (a.meta.rectification.source, a.meta.rectification.file_name), [m.class_name <span class="cf">for</span> m <span class="kw">in</span> a.masks], again.inputs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Views are matched by file name for Import all and Watch, and by time for cameras: a folder view is the image nearest in time, within <code>TELEMETRY_TOLERANCE_S</code>:</p>
+<div id="c91136e9" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>timed <span class="op">=</span> Path(tempfile.mkdtemp())</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> (<span class="st">'2026-01-01T10-00-00'</span>, <span class="st">'2026-01-01T10-00-40'</span>): Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">6</span>)).save(timed <span class="op">/</span> <span class="ss">f'</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.jpg'</span>)</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>timed_view <span class="op">=</span> new_image_archive(<span class="st">'Timed'</span>, timed)</span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>at <span class="op">=</span> datetime(<span class="dv">2026</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">30</span>, tzinfo<span class="op">=</span>timezone.utc)</span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>find_view(timed_view, <span class="st">'x'</span>, at, by_name<span class="op">=</span><span class="va">False</span>).name, find_view(timed_view, <span class="st">'x'</span>, datetime(<span class="dv">2026</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">5</span>, tzinfo<span class="op">=</span>timezone.utc), by_name<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Import all copies the images as they are, so a camera’s EXIF stays with them. A photo whose name holds no time still gets the time it was taken, and with it the position from a navigation log:</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/panchinabil\.github\.io\/AIceWatch");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

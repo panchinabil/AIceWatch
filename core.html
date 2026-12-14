@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Cruise and observation records, the annotation workspace, and the SQLite index.">
+
+<title>Core Data Models – AIceWatch</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Core Data Models – AIceWatch">
+<meta property="og:description" content="Cruise and observation records, the annotation workspace, and the SQLite index.">
+<meta property="og:site_name" content="AIceWatch">
+<meta name="twitter:title" content="Core Data Models – AIceWatch">
+<meta name="twitter:description" content="Cruise and observation records, the annotation workspace, and the SQLite index.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AIceWatch</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./core.html">Core Data Models</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing and running</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How AIceWatch works</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Core Data Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and deletion checks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ontology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ontology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./image_processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image Processing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sensors_td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Camera Sensors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ice_concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ice Concentration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./icewatch_params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IceWatch Parameters</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rectification</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./history_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">History UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map_view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map View</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Web Application</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./versioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Git Versioning</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">User Access Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp_server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MCP Server</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">components</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./components/ui_components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shared UI Components</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#index-records" id="toc-index-records" class="nav-link active" data-scroll-target="#index-records">Index records</a></li>
+  <li><a href="#workspace" id="toc-workspace" class="nav-link" data-scroll-target="#workspace">Workspace</a></li>
+  <li><a href="#database" id="toc-database" class="nav-link" data-scroll-target="#database">Database</a></li>
+  <li><a href="#annotation-mask" id="toc-annotation-mask" class="nav-link" data-scroll-target="#annotation-mask">Annotation mask</a></li>
+  <li><a href="#linkml-records" id="toc-linkml-records" class="nav-link" data-scroll-target="#linkml-records">LinkML records</a>
+  <ul class="collapse">
+  <li><a href="#icewatch-coding-scheme" id="toc-icewatch-coding-scheme" class="nav-link" data-scroll-target="#icewatch-coding-scheme">IceWatch coding scheme</a></li>
+  </ul></li>
+  <li><a href="#mask-files" id="toc-mask-files" class="nav-link" data-scroll-target="#mask-files">Mask files</a></li>
+  <li><a href="#observation" id="toc-observation" class="nav-link" data-scroll-target="#observation">Observation</a></li>
+  <li><a href="#indexing-a-cruise" id="toc-indexing-a-cruise" class="nav-link" data-scroll-target="#indexing-a-cruise">Indexing a cruise</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="core.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Core Data Models</h1>
+</div>
+
+<div>
+  <div class="description">
+    Cruise and observation records, the annotation workspace, and the SQLite index.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<p>AIceWatch keeps three kinds of data apart:</p>
+<ul>
+<li><strong>Raw imagery</strong> stays in each cruise folder (<code>&lt;folder&gt;/images/*.jpg</code>). AIceWatch only reads it.</li>
+<li><strong>Annotations</strong> (mask PNGs and one LinkML record per observation with IceWatch parameters, ice concentration, and who made each mask and how) are written to a workspace directory that is a local git repository, so every change has an author and can be undone.</li>
+<li><strong>The SQLite index</strong> (<code>aicewatch.db</code>) lists cruises and observations for fast browsing. It can be rebuilt from the two locations above at any time.</li>
+</ul>
+<p>This notebook defines the records for all three and the functions that move data between them.</p>
+<section id="index-records" class="level2">
+<h2 class="anchored" data-anchor-id="index-records">Index records</h2>
+<p><code>Cruise</code> and <code>ObservationRecord</code> are rows of the SQLite index. An observation is identified by its cruise <em>and</em> its image stem, because two cruises can contain images with the same file name. Besides the time, position and source of an observation, the index keeps what its saved record gives: <code>has_mask</code>, and <code>concentration</code>, the ice concentration in tenths (<a href="https://panchinabil.github.io/AIceWatch/core.html#record_concentration"><code>record_concentration</code></a>: the IceWatch total if there is one, else the concentration computed from the layers), so pages such as the map need not open every record.</p>
+<div id="9b7b214e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:13.970841+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.134119+00:00&quot;,&quot;total&quot;:0.16328390200004606}}" data-execution_count="4">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L60" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="record_concentration" class="level3">
+<h3 class="anchored" data-anchor-id="record_concentration">record_concentration</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> record_concentration(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    meta</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">float</span> <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The ice concentration in tenths that an observation record gives: its IceWatch total, else the one computed from its layers; <code>None</code> without either.</em></p>
+</section>
+</div>
+<div id="dda3126e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.134256+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.138260+00:00&quot;,&quot;total&quot;:0.004007697000020016}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L56" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="record_has_icewatch" class="level3">
+<h3 class="anchored" data-anchor-id="record_has_icewatch">record_has_icewatch</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> record_has_icewatch(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    meta</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">bool</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Whether the saved record contains an IceWatch parameter object.</em></p>
+</section>
+</div>
+</section>
+<section id="workspace" class="level2">
+<h2 class="anchored" data-anchor-id="workspace">Workspace</h2>
+<p>The workspace is the directory where annotations, the ontology and the camera registry are written. It defaults to <code>data/</code> in the working directory and can be set with the <code>AICEWATCH_DATA</code> environment variable. The path is always made absolute, so files keep resolving to the same place if the working directory changes. Annotations for a cruise live under <code>cruises/&lt;cruise&gt;/</code>.</p>
+<div id="69149702" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.139611+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.143186+00:00&quot;,&quot;total&quot;:0.0035784989999569916}}" data-execution_count="7">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L88" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="label_dir" class="level3">
+<h3 class="anchored" data-anchor-id="label_dir">label_dir</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> label_dir(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Workspace directory for one cruise’s annotations.</em></p>
+</section>
+</div>
+<div id="18dca157" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.143328+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.146895+00:00&quot;,&quot;total&quot;:0.0035679780000350547}}" data-execution_count="8">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L82" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="set_workspace" class="level3">
+<h3 class="anchored" data-anchor-id="set_workspace">set_workspace</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> set_workspace(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    path:Path <span class="op">|</span> <span class="bu">str</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Point AIceWatch at a different workspace directory.</em></p>
+</section>
+</div>
+<div id="c90ee965" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.146975+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.150628+00:00&quot;,&quot;total&quot;:0.003656062999993992}}" data-execution_count="9">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L75" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_workspace" class="level3">
+<h3 class="anchored" data-anchor-id="get_workspace">get_workspace</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_workspace()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The workspace directory, which holds the annotations, the ontologies and the list of sources.</em></p>
+</section>
+</div>
+<div id="af18ec93" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.150682+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.151165+00:00&quot;,&quot;total&quot;:0.0004844310000180485}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="293a532b" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>_ws <span class="op">=</span> set_workspace(tempfile.mkdtemp())</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>label_dir(<span class="st">'KPH-2024'</span>).relative_to(_ws)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>Path('cruises/KPH-2024')</code></pre>
+</div>
+</div>
+</section>
+<section id="database" class="level2">
+<h2 class="anchored" data-anchor-id="database">Database</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/core.html#get_db"><code>get_db</code></a> opens the index once per path.</p>
+<div id="5ab44383" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.154308+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.157965+00:00&quot;,&quot;total&quot;:0.0036591980000366675}}" data-execution_count="13">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L114" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="update_record" class="level3">
+<h3 class="anchored" data-anchor-id="update_record">update_record</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update_record(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, stem:<span class="bu">str</span>, <span class="op">**</span>fields</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Update index columns of one observation.</em></p>
+</section>
+</div>
+<div id="a5a3723e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.158055+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.161809+00:00&quot;,&quot;total&quot;:0.0037559189999569753}}" data-execution_count="14">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L107" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_record" class="level3">
+<h3 class="anchored" data-anchor-id="get_record">get_record</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_record(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, stem:<span class="bu">str</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>ObservationRecord:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Look up one observation by cruise and stem.</em></p>
+</section>
+</div>
+<div id="1a22fe0c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.161896+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.165743+00:00&quot;,&quot;total&quot;:0.003849341999966782}}" data-execution_count="15">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L96" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_db" class="level3">
+<h3 class="anchored" data-anchor-id="get_db">get_db</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_db(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    path:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Return <code>(db, cruises, observations)</code> for <code>path</code>; reuses the open index when the path is unchanged.</em></p>
+</section>
+</div>
+</section>
+<section id="annotation-mask" class="level2">
+<h2 class="anchored" data-anchor-id="annotation-mask">Annotation mask</h2>
+<p>One binary instance mask: one object, one class, one PNG file. Any non-zero pixel belongs to the instance; masks are stored as 0/255 whatever values they were created with.</p>
+<div id="f0fa99fd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.169224+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.173441+00:00&quot;,&quot;total&quot;:0.004218760000014754}}" data-execution_count="17">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L120" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="annotationmask" class="level3">
+<h3 class="anchored" data-anchor-id="annotationmask">AnnotationMask</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AnnotationMask(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>data:Any</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>One region of an image as a binary mask, with its class, name and IceWatch role.</em></p>
+</section>
+</div>
+<div id="37f77d9b" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mask_arr <span class="op">=</span> np.zeros((<span class="dv">100</span>, <span class="dv">100</span>), dtype<span class="op">=</span>np.uint8)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mask_arr[<span class="dv">20</span>:<span class="dv">60</span>, <span class="dv">30</span>:<span class="dv">70</span>] <span class="op">=</span> <span class="dv">255</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> AnnotationMask(mask<span class="op">=</span>mask_arr, class_name<span class="op">=</span><span class="st">'Grey ice'</span>, qualifiers<span class="op">=</span>[<span class="st">'Small floe'</span>], source<span class="op">=</span><span class="st">'manual'</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>m.class_name, m.qualifiers, <span class="bu">int</span>((m.mask <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>('Grey ice', ['Small floe'], 1600)</code></pre>
+</div>
+</div>
+</section>
+<section id="linkml-records" class="level2">
+<h2 class="anchored" data-anchor-id="linkml-records">LinkML records</h2>
+<p>Everything AIceWatch writes besides mask pixels is an instance of a class in the LinkML schema <code>AIceWatch/aicewatch.yaml</code>; the Pydantic classes in <code>AIceWatch.schema</code> are generated from it. Instances are stored as YAML with LinkML’s dumper and loader, so workspace files are readable and give small git diffs. <a href="https://panchinabil.github.io/AIceWatch/core.html#to_turtle"><code>to_turtle</code></a> exports any of them as RDF/Turtle.</p>
+<div id="d01e0df9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.570467+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.574623+00:00&quot;,&quot;total&quot;:0.0041589689999455}}" data-execution_count="20">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L188" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="to_turtle" class="level3">
+<h3 class="anchored" data-anchor-id="to_turtle">to_turtle</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_turtle(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    obj</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Export a LinkML model instance as RDF/Turtle with absolute IRIs.</em></p>
+</section>
+</div>
+<div id="db36ea6b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.574733+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.578355+00:00&quot;,&quot;total&quot;:0.003624945000012758}}" data-execution_count="21">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L184" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_yaml" class="level3">
+<h3 class="anchored" data-anchor-id="load_yaml">load_yaml</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_yaml(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    path:Path <span class="op">|</span> <span class="bu">str</span>, cls:<span class="bu">type</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Read a LinkML model instance of type <code>cls</code> from YAML.</em></p>
+</section>
+</div>
+<div id="c74dd60e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.578471+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.582248+00:00&quot;,&quot;total&quot;:0.0037803039999744215}}" data-execution_count="22">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L178" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_yaml" class="level3">
+<h3 class="anchored" data-anchor-id="save_yaml">save_yaml</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_yaml(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    obj, path:Path <span class="op">|</span> <span class="bu">str</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Write a LinkML model instance as YAML.</em></p>
+</section>
+</div>
+<div id="85e8b022" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.582391+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.585911+00:00&quot;,&quot;total&quot;:0.003521803000012369}}" data-execution_count="23">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L174" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_schemaview" class="level3">
+<h3 class="anchored" data-anchor-id="get_schemaview">get_schemaview</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_schemaview()<span class="op">-&gt;</span>SchemaView:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The AIceWatch LinkML schema.</em></p>
+</section>
+</div>
+<div id="deb74c13" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> ObservationMeta(stem<span class="op">=</span><span class="st">'demo-cruise/2'</span>, cruise<span class="op">=</span><span class="st">'demo-cruise'</span>, lat<span class="op">=</span><span class="fl">78.22</span>, lon<span class="op">=</span><span class="fl">15.65</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                       provenance<span class="op">=</span>Provenance(author<span class="op">=</span><span class="st">'Nabil Panchi'</span>, source_type<span class="op">=</span><span class="st">'human'</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tempfile.TemporaryDirectory() <span class="im">as</span> d:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    test_eq(load_yaml(save_yaml(meta, Path(d) <span class="op">/</span> <span class="st">'obs.yaml'</span>), ObservationMeta), meta)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(to_turtle(meta))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>@prefix aicewatch: &lt;https://w3id.org/aicewatch/schema/&gt; .
+@prefix geo: &lt;http://www.w3.org/2003/01/geo/wgs84_pos#&gt; .
+@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+&lt;https://w3id.org/aicewatch/data/demo-cruise/2&gt; a aicewatch:Observation ;
+    geo:lat "78.22"^^xsd:float ;
+    geo:long "15.65"^^xsd:float ;
+    aicewatch:cruise "demo-cruise" ;
+    aicewatch:provenance [ a prov:Activity ;
+            prov:wasAssociatedWith "Nabil Panchi" ;
+            aicewatch:source_type "human" ] .
+
+</code></pre>
+</div>
+</div>
+<section id="icewatch-coding-scheme" class="level3">
+<h3 class="anchored" data-anchor-id="icewatch-coding-scheme">IceWatch coding scheme</h3>
+<p>The ASSIST/IceWatch code lists are enums in the schema. The form in <code>AIceWatch.icewatch_params</code> uses them as lists of choices:</p>
+<div id="1494af06" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> IceWatchParams(total_ice_conc<span class="op">=</span><span class="dv">8</span>, open_water_char<span class="op">=</span>OPEN_WATER_CHAR[<span class="dv">2</span>],</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>                        layers<span class="op">=</span>[IceLayer(role<span class="op">=</span><span class="st">'primary'</span>, concentration<span class="op">=</span><span class="dv">7</span>, stage_of_dev<span class="op">=</span><span class="st">'70 :: First Year, 70-120cm'</span>)])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>params.layers[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>IceLayer(concentration=7, stage_of_dev='70 :: First Year, 70-120cm', thickness_cm=None, floe_size=None)</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="mask-files" class="level2">
+<h2 class="anchored" data-anchor-id="mask-files">Mask files</h2>
+<p>Mask pixels are stored as numbered PNG files in <code>masks/&lt;stem&gt;/</code>. Which class each file belongs to is recorded in the observation’s YAML record (next section), not in the folder. <a href="https://panchinabil.github.io/AIceWatch/core.html#read_masks"><code>read_masks</code></a> also reads the older layout with a <code>meta.json</code> in the folder, which the bundled test cruise still uses.</p>
+<div id="bc477c54" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.589180+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.593233+00:00&quot;,&quot;total&quot;:0.0040554149999820766}}" data-execution_count="27">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L215" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="read_masks" class="level3">
+<h3 class="anchored" data-anchor-id="read_masks">read_masks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_masks(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    folder:Path, annotations:<span class="bu">list</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[AnnotationMask]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Load masks described by <code>annotations</code>, or return an empty list.</em></p>
+</section>
+</div>
+<div id="1b2d6ebe" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.593361+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.597194+00:00&quot;,&quot;total&quot;:0.003834174000019175}}" data-execution_count="28">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L208" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="fit_masks" class="level3">
+<h3 class="anchored" data-anchor-id="fit_masks">fit_masks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit_masks(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    masks:<span class="bu">list</span>[AnnotationMask], size:<span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">int</span>]</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[AnnotationMask]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Scale masks that are not <code>size</code> (width, height) to it, with nearest-neighbour sampling.</em></p>
+</section>
+</div>
+<div id="96e8a7c9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.597267+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.600887+00:00&quot;,&quot;total&quot;:0.0036223600000084843}}" data-execution_count="29">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L201" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="mask_png" class="level3">
+<h3 class="anchored" data-anchor-id="mask_png">mask_png</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mask_png(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    mask:np.ndarray</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">bytes</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Encode a 2D uint8 mask as PNG bytes.</em></p>
+</section>
+</div>
+</section>
+<section id="observation" class="level2">
+<h2 class="anchored" data-anchor-id="observation">Observation</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/core.html#observation"><code>Observation</code></a> gathers everything AIceWatch knows about one image: the index record, the image paths, the masks and the LinkML record (<code>meta</code>) with IceWatch parameters, ice concentration and provenance. The annotation part of an observation is two things in the workspace:</p>
+<ul>
+<li><code>cruises/&lt;cruise&gt;/masks/&lt;stem&gt;/*.png</code>, the mask pixels, and</li>
+<li><code>cruises/&lt;cruise&gt;/observations/&lt;stem&gt;.yaml</code>, the LinkML <a href="https://panchinabil.github.io/AIceWatch/core.html#observation"><code>Observation</code></a> record.</li>
+</ul>
+<p><code>from_record</code> reads them. If the workspace has nothing for an image yet, masks shipped in the cruise folder are used. <code>save</code> writes both files and returns their paths so that the caller can commit them.</p>
+<div id="f4fb6ad3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.603380+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.606970+00:00&quot;,&quot;total&quot;:0.0035914329999968686}}" data-execution_count="31">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L230" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation-1" class="level3">
+<h3 class="anchored" data-anchor-id="observation-1">Observation</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Observation(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    record:ObservationRecord, image_path:Path, meta:ObservationMeta, rectified_path:Optional[Path]<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    rectification_params:Optional[<span class="bu">object</span>]<span class="op">=</span><span class="va">None</span>, masks:<span class="bu">list</span><span class="op">=&lt;</span>factory<span class="op">&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>All data for one image: index record, image paths, masks and LinkML record.</em></p>
+</section>
+</div>
+<p><code>from_record</code> builds an <a href="https://panchinabil.github.io/AIceWatch/core.html#observation"><code>Observation</code></a> from an index row; <code>load</code> looks the row up first. Once the workspace has a record for an image, masks shipped in the cruise folder are ignored, so deleting all masks sticks. Masks of a different size than the image (the bundled test mask is 50×50) are scaled to the image with <a href="https://panchinabil.github.io/AIceWatch/core.html#fit_masks"><code>fit_masks</code></a>.</p>
+<div id="2216b331" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.608997+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.612645+00:00&quot;,&quot;total&quot;:0.0036497010000289265}}" data-execution_count="33">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L288" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation.load" class="level3">
+<h3 class="anchored" data-anchor-id="observation.load">Observation.load</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, stem:<span class="bu">str</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Observation:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Load an observation by cruise and stem.</em></p>
+</section>
+</div>
+<div id="6dd2ad8a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.612720+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.617594+00:00&quot;,&quot;total&quot;:0.004876773999967554}}" data-execution_count="34">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L264" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation.from_record" class="level3">
+<h3 class="anchored" data-anchor-id="observation.from_record">Observation.from_record</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> from_record(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    record:ObservationRecord</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Observation:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Load an observation from its index record.</em></p>
+</section>
+</div>
+<p><code>snapshot</code> turns an observation into the files that represent it, keyed by their path in the workspace. <code>save</code> writes them, and removes mask files of deleted instances. Keeping the two apart lets the versioning module commit a snapshot to a proposal branch without writing to the working copy.</p>
+<p>Masks that already have an author keep it, so a mask proposed by an agent stays attributed to the agent after a human accepts it; new masks get the <code>author</code> passed in.</p>
+<div id="b1b60e5f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.620630+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.625039+00:00&quot;,&quot;total&quot;:0.004411808999975619}}" data-execution_count="36">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L315" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation.save" class="level3">
+<h3 class="anchored" data-anchor-id="observation.save">Observation.save</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    author:<span class="bu">str</span><span class="op">=</span><span class="st">'AIceWatch'</span>, source_type:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[Path]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Write masks and the LinkML record to the workspace and update the index. Returns the paths to commit.</em></p>
+</section>
+</div>
+<div id="0b5e6f96" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.625127+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.630172+00:00&quot;,&quot;total&quot;:0.005046800000002349}}" data-execution_count="37">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L294" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="observation.snapshot" class="level3">
+<h3 class="anchored" data-anchor-id="observation.snapshot">Observation.snapshot</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> snapshot(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    author:<span class="bu">str</span><span class="op">=</span><span class="st">'AIceWatch'</span>, source_type:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">bytes</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Workspace-relative path → file content for this observation’s masks and LinkML record; <code>source_type</code> says what made the change when it was not a person (<code>sensor</code> for an import).</em></p>
+</section>
+</div>
+</section>
+<section id="indexing-a-cruise" class="level2">
+<h2 class="anchored" data-anchor-id="indexing-a-cruise">Indexing a cruise</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/core.html#index_cruise"><code>index_cruise</code></a> registers a cruise and adds one index row per image. It is safe to run again after new images arrive. <code>has_mask</code> is derived from the annotation files. When an image stem starts with a timestamp (<code>2026-01-01T10-00-10</code>, <code>2026-01-01T100010</code>, …), that time becomes the observation time; otherwise the time comes from the image’s EXIF <code>DateTimeOriginal</code>, with its offset and sub-seconds when the camera wrote them, and as UTC when it wrote no offset (<a href="https://panchinabil.github.io/AIceWatch/core.html#image_time"><code>image_time</code></a>). Either way, the nearest telemetry row is attached only if it lies within <code>TELEMETRY_TOLERANCE_S</code> seconds of it.</p>
+<div id="ee448024" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.636103+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.640841+00:00&quot;,&quot;total&quot;:0.004740711000010833}}" data-execution_count="39">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L394" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="index_cruise" class="level3">
+<h3 class="anchored" data-anchor-id="index_cruise">index_cruise</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> index_cruise(</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    folder:Path <span class="op">|</span> <span class="bu">str</span>, name:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, notes:<span class="bu">str</span><span class="op">=</span><span class="st">''</span>, db_path:<span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Cruise:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Register a cruise and index its images. Safe to run again.</em></p>
+</section>
+</div>
+<div id="fbb22e0f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.640926+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.644445+00:00&quot;,&quot;total&quot;:0.003521532999968713}}" data-execution_count="40">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L364" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="image_time" class="level3">
+<h3 class="anchored" data-anchor-id="image_time">image_time</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> image_time(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    path</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>datetime <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>UTC time of an image: from its file name when the name starts with one, else from its EXIF.</em></p>
+</section>
+</div>
+<div id="a1797785" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.644526+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.648935+00:00&quot;,&quot;total&quot;:0.004411258000004636}}" data-execution_count="41">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L350" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="exif_time" class="level3">
+<h3 class="anchored" data-anchor-id="exif_time">exif_time</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> exif_time(</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    path</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>datetime <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>UTC time an image was taken, from its EXIF <code>DateTimeOriginal</code> with <code>OffsetTimeOriginal</code> and <code>SubSecTimeOriginal</code>, else <code>None</code>.</em></p>
+</section>
+</div>
+<div id="1c65f0b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.649022+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.652795+00:00&quot;,&quot;total&quot;:0.0037745230000041374}}" data-execution_count="42">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L342" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="parse_utc" class="level3">
+<h3 class="anchored" data-anchor-id="parse_utc">parse_utc</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_utc(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    value</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>datetime <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>An aware UTC datetime from a datetime, ISO string or timestamp-like stem; naive values are taken as UTC.</em></p>
+</section>
+</div>
+<div id="88093e57" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.652877+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.656674+00:00&quot;,&quot;total&quot;:0.003799599999979364}}" data-execution_count="43">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L334" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="stem_time" class="level3">
+<h3 class="anchored" data-anchor-id="stem_time">stem_time</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stem_time(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    stem:<span class="bu">str</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>datetime <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>UTC time encoded at the start of an image stem (<code>2026-01-01T10-00-10</code>, <code>20260101T100010</code>, …), else <code>None</code>.</em></p>
+</section>
+</div>
+<p>The bundled test cruise has two images, one of which ships with masks:</p>
+<p>The repository comes with a demo cruise, <code>assets/demo/demo-cruise.zip</code>: six ship-camera images, two each from a bridge camera, a bow camera at night and a GoPro. <a href="https://panchinabil.github.io/AIceWatch/core.html#demo_cruise"><code>demo_cruise</code></a> unpacks it into a folder and returns the cruise folder, which the examples below index like any other cruise.</p>
+<div id="b0990526" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.658510+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.662352+00:00&quot;,&quot;total&quot;:0.003844553000021733}}" data-execution_count="46">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/core.py#L413" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="demo_cruise" class="level3">
+<h3 class="anchored" data-anchor-id="demo_cruise">demo_cruise</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> demo_cruise(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    zip_path:Path <span class="op">|</span> <span class="bu">str</span>, <span class="co"># The demo cruise zip, `assets/demo/demo-cruise.zip` in the repository</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    dest:Path <span class="op">|</span> <span class="bu">str</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, <span class="co"># Where to unpack it; a new temporary folder by default</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path: <span class="co"># The cruise folder, with `images/`, `observations/` and `masks/`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Unpack the demo cruise zip and return its folder.</em></p>
+</section>
+</div>
+<div id="1fdea3cb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.662410+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.662927+00:00&quot;,&quot;total&quot;:0.0005200580000064292}}" data-execution_count="47">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> nbdev.config <span class="im">import</span> get_config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="306f4a54" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>test_cruise <span class="op">=</span> demo_cruise(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'demo'</span> <span class="op">/</span> <span class="st">'demo-cruise.zip'</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>_demo_db <span class="op">=</span> Path(tempfile.mkdtemp()) <span class="op">/</span> <span class="st">'demo.db'</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>cruise <span class="op">=</span> index_cruise(test_cruise, name<span class="op">=</span><span class="st">'demo-cruise'</span>, db_path<span class="op">=</span><span class="bu">str</span>(_demo_db))</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>_, _, _obs <span class="op">=</span> get_db()</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>[(r[<span class="st">'cruise'</span>], r[<span class="st">'stem'</span>], r[<span class="st">'has_mask'</span>]) <span class="cf">for</span> r <span class="kw">in</span> _obs.rows_where(<span class="st">'cruise=?'</span>, [<span class="st">'demo-cruise'</span>])]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>[('demo-cruise', '2', 1), ('demo-cruise', '3', 0)]</code></pre>
+</div>
+</div>
+<p>Loading an observation reads the masks shipped in the cruise folder. Saving writes them, with their author, to the workspace; later loads read the workspace copy:</p>
+<div id="6214cec0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.663324+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.663790+00:00&quot;,&quot;total&quot;:0.00046732000004112706}}" data-execution_count="48">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> nbdev.config <span class="im">import</span> get_config</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image <span class="im">as</span> _Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="533a402c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>test_cruise <span class="op">=</span> demo_cruise(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'demo'</span> <span class="op">/</span> <span class="st">'demo-cruise.zip'</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>_demo_db <span class="op">=</span> Path(tempfile.mkdtemp()) <span class="op">/</span> <span class="st">'demo.db'</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>index_cruise(test_cruise, name<span class="op">=</span><span class="st">'demo-cruise'</span>, db_path<span class="op">=</span><span class="bu">str</span>(_demo_db))</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>index_cruise(test_cruise, name<span class="op">=</span><span class="st">'other-cruise'</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-025'</span>)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> [mk.class_name <span class="cf">for</span> mk <span class="kw">in</span> obs.masks]</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> obs.masks:</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    width, height <span class="op">=</span> _Image.<span class="bu">open</span>(obs.image_path).size</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    obs.masks <span class="op">=</span> [AnnotationMask(mask<span class="op">=</span>np.zeros((height, width), np.uint8), class_name<span class="op">=</span><span class="st">'Ice'</span>, source<span class="op">=</span><span class="st">'manual'</span>)]  <span class="co"># programmatic fallback mask</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>: obs.masks <span class="op">=</span> obs.masks[:<span class="dv">1</span>]</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>obs.masks[<span class="dv">0</span>].qualifiers <span class="op">=</span> [<span class="st">'Pancake ice'</span>]</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>obs.icewatch_params <span class="op">=</span> IceWatchParams(total_ice_conc<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>written <span class="op">=</span> obs.save(author<span class="op">=</span><span class="st">'Nabil Panchi'</span>)</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>before, [p.relative_to(get_workspace()).as_posix() <span class="cf">for</span> p <span class="kw">in</span> written]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>(['Any stage'],
+ ['cruises/demo-cruise/masks/2',
+  'cruises/demo-cruise/masks/2/0001.png',
+  'cruises/demo-cruise/observations/2.yaml'])</code></pre>
+</div>
+</div>
+<div id="c6fb1192" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(obs.metadata_path.read_text())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>stem: demo-cruise/2
+cruise: demo-cruise
+annotations:
+- instance_id: 1
+  class_name: Any stage
+  qualifiers:
+  - Pancake ice
+  mask_path: masks/2/0001.png
+  source: disk
+  provenance:
+    author: Nabil Panchi
+    source_type: human
+    tool_name: disk
+icewatch_params:
+  total_ice_conc: 6
+provenance:
+  author: Nabil Panchi
+  source_type: human
+  timestamp: '2026-11-18T16:07:38Z'
+</code></pre>
+</div>
+</div>
+<p>A telemetry CSV attaches position and heading to images whose stems are timestamps:</p>
+<div id="c08e0d5b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:14.677950+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:14.678496+00:00&quot;,&quot;total&quot;:0.0005476590000057513}}" data-execution_count="50">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="3804a12c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tempfile.TemporaryDirectory() <span class="im">as</span> d:</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> Path(d)<span class="op">;</span> (d <span class="op">/</span> <span class="st">'images'</span>).mkdir()</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    Image.new(<span class="st">'RGB'</span>, (<span class="dv">8</span>, <span class="dv">8</span>)).save(d <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="st">'2026-03-15T120000.jpg'</span>)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    (d <span class="op">/</span> <span class="st">'gps.csv'</span>).write_text(<span class="st">'timestamp,lat,lon,heading,speed</span><span class="ch">\n</span><span class="st">2026-03-15T12:00:00Z,78.5,15.2,180,10.5</span><span class="ch">\n</span><span class="st">'</span>)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    index_cruise(d, name<span class="op">=</span><span class="st">'tel-cruise'</span>)</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    rec <span class="op">=</span> get_record(<span class="st">'tel-cruise'</span>, <span class="st">'2026-03-15T120000'</span>)</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>rec.lat, rec.lon, rec.heading, rec.speed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>(78.5, 15.2, 180.0, 10.5)</code></pre>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/panchinabil\.github\.io\/AIceWatch");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

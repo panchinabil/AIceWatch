@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="From an oblique ship camera image to a top-down view of the sea surface in metres, with a homography extracted from a reference marker or imported from a file.">
+
+<title>Rectification – AIceWatch</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Rectification – AIceWatch">
+<meta property="og:description" content="From an oblique ship camera image to a top-down view of the sea surface in metres, with a homography extracted from a reference marker or imported from a file.">
+<meta property="og:image" content="https://panchinabil.github.io/AIceWatch/05b_rectification_files/figure-html/cell-10-output-1.png">
+<meta property="og:site_name" content="AIceWatch">
+<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="1206">
+<meta name="twitter:title" content="Rectification – AIceWatch">
+<meta name="twitter:description" content="From an oblique ship camera image to a top-down view of the sea surface in metres, with a homography extracted from a reference marker or imported from a file.">
+<meta name="twitter:image" content="https://panchinabil.github.io/AIceWatch/05b_rectification_files/figure-html/cell-10-output-1.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AIceWatch</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./rectification.html">Rectification</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing and running</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How AIceWatch works</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Core Data Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and deletion checks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ontology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ontology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./image_processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image Processing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sensors_td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Camera Sensors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ice_concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ice Concentration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./icewatch_params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IceWatch Parameters</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectification.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Rectification</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./history_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">History UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map_view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map View</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Web Application</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./versioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Git Versioning</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">User Access Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp_server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MCP Server</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">components</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./components/ui_components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shared UI Components</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#markers-above-the-sea" id="toc-markers-above-the-sea" class="nav-link active" data-scroll-target="#markers-above-the-sea">Markers above the sea</a></li>
+  <li><a href="#homography-from-a-marker" id="toc-homography-from-a-marker" class="nav-link" data-scroll-target="#homography-from-a-marker">Homography from a marker</a></li>
+  <li><a href="#the-rectified-image" id="toc-the-rectified-image" class="nav-link" data-scroll-target="#the-rectified-image">The rectified image</a></li>
+  <li><a href="#the-rectification-of-an-observation" id="toc-the-rectification-of-an-observation" class="nav-link" data-scroll-target="#the-rectification-of-an-observation">The rectification of an observation</a></li>
+  <li><a href="#the-rectification-library" id="toc-the-rectification-library" class="nav-link" data-scroll-target="#the-rectification-library">The rectification library</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="rectification.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Rectification</h1>
+</div>
+
+<div>
+  <div class="description">
+    From an oblique ship camera image to a top-down view of the sea surface in metres, with a homography extracted from a reference marker or imported from a file.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<p>A ship camera looks at the sea at an angle, so near ice looks large and far ice small. <em>Rectifying</em> the image maps every pixel to its position on the sea surface, so areas and distances can be read in metres. Points on a plane (here, the sea surface) are related to their image positions by a homography: a 3×3 matrix <code>H</code> with <code>[X, Y, 1] ~ H [x, y, 1]</code>, where <code>x, y</code> are pixels and <code>X, Y</code> are metres on the sea.</p>
+<p>Every rectification is such a homography. There are two ways to get one:</p>
+<ul>
+<li><strong>Extract it from a reference marker</strong> in the image: a rectangle of known size, for example a mark painted on the deck or a frame held out over the side. The annotator clicks its four corners; with the marker’s width and length the homography follows from the four point pairs.</li>
+<li><strong>Import a homography file</strong>, for example from a camera calibration done elsewhere: a text file with the nine numbers of the matrix, or a JSON file with them.</li>
+</ul>
+<p>Either way the homography is saved in the workspace’s rectification library, linked to the camera the image came from, and other observations from that camera can use it.</p>
+<section id="markers-above-the-sea" class="level3">
+<h3 class="anchored" data-anchor-id="markers-above-the-sea">Markers above the sea</h3>
+<p>A marker is rarely on the water: a deck mark may be 10 m above the sea. Its four corners still define a homography, but onto the plane at the marker’s height, not the sea. Seen from a camera at height <span class="math inline">\(H_c\)</span>, a horizontal plane at height <span class="math inline">\(h\)</span> and the sea are related along each viewing ray by a scaling about the point below the camera: a distance <span class="math inline">\(d\)</span> in the marker’s plane corresponds to <span class="math inline">\(d \cdot k\)</span> on the sea with</p>
+<p><span class="math display">\[k = \frac{H_c}{H_c - h}.\]</span></p>
+<p>So the marker’s size is first projected to the sea plane (multiplied by <span class="math inline">\(k\)</span>), and the homography is found from the four corners and that projected rectangle. The result differs from the true sea-plane mapping only by a shift of the origin, which does not affect distances or areas. This needs the camera’s height above the sea, which is stored with the camera (<code>Camera.height_above_sea_m</code>) or entered for the marker.</p>
+</section>
+<section id="homography-from-a-marker" class="level2">
+<h2 class="anchored" data-anchor-id="homography-from-a-marker">Homography from a marker</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/rectification.html#projected_size"><code>projected_size</code></a> scales the marker to the sea plane; <a href="https://panchinabil.github.io/AIceWatch/rectification.html#marker_homography"><code>marker_homography</code></a> fits the homography from the four clicked corners to that rectangle. The corners are clicked in the order near-left, near-right, far-right, far-left (as seen from the camera), so the first corner becomes the origin, x runs to the right along the near edge and y runs away from the camera.</p>
+<div id="5ec6cb37" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.629202+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.638803+00:00&quot;,&quot;total&quot;:0.009604897000031087}}" data-execution_count="4">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L42" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="to_sea" class="level3">
+<h3 class="anchored" data-anchor-id="to_sea">to_sea</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_sea(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    H:np.ndarray, points</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>np.ndarray:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Sea-plane metres of image <code>points</code> (N × 2).</em></p>
+</section>
+</div>
+<div id="5d3a2f20" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.638907+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.643159+00:00&quot;,&quot;total&quot;:0.004255541000020457}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L34" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="marker_homography" class="level3">
+<h3 class="anchored" data-anchor-id="marker_homography">marker_homography</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> marker_homography(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    marker:ReferenceMarker</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>np.ndarray:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Homography from image pixels to sea-plane metres for <code>marker</code>.</em></p>
+</section>
+</div>
+<div id="bf9b5c3a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.643251+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.647283+00:00&quot;,&quot;total&quot;:0.004033738000032372}}" data-execution_count="6">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L26" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="projected_size" class="level3">
+<h3 class="anchored" data-anchor-id="projected_size">projected_size</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> projected_size(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    width_m:<span class="bu">float</span>, length_m:<span class="bu">float</span>, height_m:<span class="bu">float</span><span class="op">=</span><span class="fl">0.0</span>, camera_height_m:<span class="bu">float</span> <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Size on the sea plane of a <code>width_m</code> × <code>length_m</code> marker lying <code>height_m</code> above the sea.</em></p>
+</section>
+</div>
+<p>To check these against known geometry, <code>_camera</code> simulates a pinhole camera 20 m above the sea, tilted 25° below the horizon, and projects points given in metres (x across, y ahead, z up) to pixels of a 1600 × 1200 image.</p>
+<div id="c54d4a82" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> _camera(height<span class="op">=</span><span class="fl">20.0</span>, tilt_deg<span class="op">=</span><span class="fl">25.0</span>, f<span class="op">=</span><span class="fl">1400.0</span>, size<span class="op">=</span>(<span class="dv">1600</span>, <span class="dv">1200</span>)):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.radians(tilt_deg)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    R <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="op">-</span>np.sin(t), <span class="op">-</span>np.cos(t)], [<span class="dv">0</span>, np.cos(t), <span class="op">-</span>np.sin(t)]])  <span class="co"># world → camera axes</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> np.array([[f, <span class="dv">0</span>, size[<span class="dv">0</span>] <span class="op">/</span> <span class="dv">2</span>], [<span class="dv">0</span>, f, size[<span class="dv">1</span>] <span class="op">/</span> <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> project(xyz):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> (np.asarray(xyz, <span class="bu">float</span>) <span class="op">-</span> [<span class="dv">0</span>, <span class="dv">0</span>, height]) <span class="op">@</span> R.T</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        uv <span class="op">=</span> c <span class="op">@</span> K.T</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> uv[:, :<span class="dv">2</span>] <span class="op">/</span> uv[:, <span class="dv">2</span>:]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> project</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>project <span class="op">=</span> _camera()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>deck <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>, <span class="dv">30</span>, <span class="dv">10</span>], [<span class="dv">1</span>, <span class="dv">30</span>, <span class="dv">10</span>], [<span class="dv">1</span>, <span class="dv">32</span>, <span class="dv">10</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="dv">32</span>, <span class="dv">10</span>]])  <span class="co"># a 2 m × 2 m mark 10 m above the sea</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>on_sea <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">5</span>, <span class="dv">40</span>, <span class="dv">0</span>], [<span class="dv">5</span>, <span class="dv">40</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">60</span>, <span class="dv">0</span>]])                  <span class="co"># three points on the water</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>marker <span class="op">=</span> ReferenceMarker(corners<span class="op">=</span>project(deck).ravel().tolist(), width_m<span class="op">=</span><span class="dv">2</span>, length_m<span class="op">=</span><span class="dv">2</span>, height_m<span class="op">=</span><span class="dv">10</span>, camera_height_m<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>H <span class="op">=</span> marker_homography(marker)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>sea <span class="op">=</span> to_sea(H, project(on_sea))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>np.linalg.norm(sea[<span class="dv">1</span>] <span class="op">-</span> sea[<span class="dv">0</span>]), np.linalg.norm(sea[<span class="dv">2</span>] <span class="op">-</span> sea[<span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>(10.000046535581799, 20.615645448238634)</code></pre>
+</div>
+</div>
+<p>The two points 10 m apart and the point 20.6 m away are recovered at those distances, although the marker was 10 m above the water. Ignoring its height gives distances half as large, which is the error the projection step removes:</p>
+<div id="5454ea32" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>flat <span class="op">=</span> ReferenceMarker(corners<span class="op">=</span>marker.corners, width_m<span class="op">=</span><span class="dv">2</span>, length_m<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>np.linalg.norm(np.diff(to_sea(marker_homography(flat), project(on_sea[:<span class="dv">2</span>])), axis<span class="op">=</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>5.000023267790899</code></pre>
+</div>
+</div>
+</section>
+<section id="the-rectified-image" class="level2">
+<h2 class="anchored" data-anchor-id="the-rectified-image">The rectified image</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/rectification.html#rectify"><code>rectify</code></a> warps an image onto the sea plane. Pixels near the horizon map to points very far away, and pixels above it to no point on the sea at all, so the view is limited to <code>range_m</code> metres around the marker’s origin (or, for a camera homography, around the point the image centre maps to). It returns the image, drawn with the far side at the top, and its extent in metres, <code>(x_min, y_min, x_max, y_max)</code>, which the grid on the rectified view is drawn from. Pixels outside the camera’s view are left transparent.</p>
+<div id="5d2054b1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.651159+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.656170+00:00&quot;,&quot;total&quot;:0.005014173000006394}}" data-execution_count="8">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L67" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectify" class="level3">
+<h3 class="anchored" data-anchor-id="rectify">rectify</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectify(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    image:np.ndarray, H:np.ndarray, range_m:<span class="bu">float</span><span class="op">=</span><span class="fl">100.0</span>, max_px:<span class="bu">int</span><span class="op">=</span><span class="dv">1600</span>, ref<span class="op">=</span><span class="va">None</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[np.ndarray, <span class="bu">tuple</span>, <span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Top-down RGBA view of <code>image</code> on the sea plane: <code>(pixels, extent in metres, pixels per metre)</code>.</em></p>
+</section>
+</div>
+<div id="e060b850" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.656263+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.660992+00:00&quot;,&quot;total&quot;:0.004731966999997894}}" data-execution_count="9">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L53" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="sea_extent" class="level3">
+<h3 class="anchored" data-anchor-id="sea_extent">sea_extent</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sea_extent(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    H:np.ndarray, image_size:<span class="bu">tuple</span>[<span class="bu">int</span>, <span class="bu">int</span>], range_m:<span class="bu">float</span><span class="op">=</span><span class="fl">100.0</span>, ref<span class="op">=</span><span class="va">None</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>, <span class="bu">float</span>, <span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Extent in sea metres of the image area in front of the camera, within <code>range_m</code> of the reference point.</em></p>
+</section>
+</div>
+<p>A synthetic scene shows the effect: a sea with 5 m squares painted on it, photographed by the simulated camera. In the photograph the squares shrink towards the horizon; after rectification with the raised marker from above, they are squares again.</p>
+<div id="b263c9a8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.661070+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.661624+00:00&quot;,&quot;total&quot;:0.0005560640000226158}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a7911a84" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>S, ppm0 <span class="op">=</span> <span class="dv">600</span>, <span class="dv">4</span>                                              <span class="co"># top-down "truth": 150 m × 150 m at 4 px/m</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> np.full((S, S, <span class="dv">3</span>), (<span class="dv">40</span>, <span class="dv">90</span>, <span class="dv">140</span>), np.uint8)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, S, <span class="dv">5</span> <span class="op">*</span> ppm0):</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    truth[:, i:i <span class="op">+</span> <span class="dv">2</span>] <span class="op">=</span> truth[i:i <span class="op">+</span> <span class="dv">2</span>, :] <span class="op">=</span> <span class="dv">230</span>                  <span class="co"># grid lines every 5 m</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>world_to_px <span class="op">=</span> np.array([[ppm0, <span class="dv">0</span>, <span class="dv">75</span> <span class="op">*</span> ppm0], [<span class="dv">0</span>, <span class="op">-</span>ppm0, <span class="dv">110</span> <span class="op">*</span> ppm0], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]])   <span class="co"># x ∈ [-75, 75], y ∈ [-40, 110]</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>quad <span class="op">=</span> np.float32([[<span class="op">-</span><span class="dv">50</span>, <span class="dv">20</span>], [<span class="dv">50</span>, <span class="dv">20</span>], [<span class="dv">50</span>, <span class="dv">100</span>], [<span class="op">-</span><span class="dv">50</span>, <span class="dv">100</span>]])          <span class="co"># four sea points, metres</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> cv2.getPerspectiveTransform(cv2.perspectiveTransform(quad[<span class="va">None</span>], world_to_px)[<span class="dv">0</span>], project(np.c_[quad, np.zeros(<span class="dv">4</span>)]).astype(np.float32))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>photo <span class="op">=</span> cv2.warpPerspective(truth, G, (<span class="dv">1600</span>, <span class="dv">1200</span>))                        <span class="co"># what the camera sees</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>top, extent, ppm <span class="op">=</span> rectify(photo, H, range_m<span class="op">=</span><span class="dv">40</span>, max_px<span class="op">=</span><span class="dv">600</span>, ref<span class="op">=</span>marker.corners[:<span class="dv">2</span>])</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> <span class="kw">lambda</span> a: cv2.resize(a[..., :<span class="dv">3</span>], (<span class="bu">int</span>(<span class="dv">500</span> <span class="op">*</span> a.shape[<span class="dv">1</span>] <span class="op">/</span> a.shape[<span class="dv">0</span>]), <span class="dv">500</span>))</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>Image.fromarray(np.hstack([side(photo), np.full((<span class="dv">500</span>, <span class="dv">10</span>, <span class="dv">3</span>), <span class="dv">255</span>, np.uint8), side(top)]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="05b_rectification_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-rectification-of-an-observation" class="level2">
+<h2 class="anchored" data-anchor-id="the-rectification-of-an-observation">The rectification of an observation</h2>
+<p>An observation’s rectification is stored in its record (<code>ObservationMeta.rectification</code>). It is saved and committed with the masks. It records the homography, how it was obtained (<code>source</code>: <code>marker</code>, <code>file</code>, or <code>archive</code> for one read from a homography archive by an acquisition), the camera (<code>image_source_id</code>) and the size of the image it was made on.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/rectification.html#set_marker"><code>set_marker</code></a> extracts a homography from a marker and <a href="https://panchinabil.github.io/AIceWatch/rectification.html#set_homography"><code>set_homography</code></a> records one read from a file by <a href="https://panchinabil.github.io/AIceWatch/rectification.html#read_homography_file"><code>read_homography_file</code></a>. An observation without a rectification of its own uses the one of the latest earlier observation in its cruise that has one and fits it: the same camera and the same image size (<a href="https://panchinabil.github.io/AIceWatch/rectification.html#previous_rectification"><code>previous_rectification</code></a>). Otherwise it has none. <a href="https://panchinabil.github.io/AIceWatch/rectification.html#effective_rectification"><code>effective_rectification</code></a> applies this rule, and <a href="https://panchinabil.github.io/AIceWatch/rectification.html#homography_for"><code>homography_for</code></a> returns the matrix and a description of where it comes from.</p>
+<p><a href="https://panchinabil.github.io/AIceWatch/rectification.html#rectified_image"><code>rectified_image</code></a> projects the observation’s image onto the sea plane with its rectification, or one of its views (<a href="https://panchinabil.github.io/AIceWatch/rectification.html#view_path"><code>view_path</code></a>), which line up with the image and so share its homography. The observation page and the agents’ <code>get_rectified_image</code> both use it.</p>
+<div id="afdf6d97" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.668037+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.671938+00:00&quot;,&quot;total&quot;:0.0039036560000340614}}" data-execution_count="12">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L170" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="homography_for" class="level3">
+<h3 class="anchored" data-anchor-id="homography_for">homography_for</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> homography_for(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[np.ndarray <span class="op">|</span> <span class="va">None</span>, <span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The observation’s homography and where it comes from.</em></p>
+</section>
+</div>
+<div id="de6a7628" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.672028+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.676278+00:00&quot;,&quot;total&quot;:0.004252925999992385}}" data-execution_count="13">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L159" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectification_label" class="level3">
+<h3 class="anchored" data-anchor-id="rectification_label">rectification_label</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectification_label(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    spec:RectificationSpec, frame<span class="op">=</span><span class="va">None</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>How a rectification is named: its library title, else how it was made; <code>frame</code> is the crop of the image it is used on, if any.</em></p>
+</section>
+</div>
+<div id="522dfd52" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.676395+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.680231+00:00&quot;,&quot;total&quot;:0.0038377730000433985}}" data-execution_count="14">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L153" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="effective_rectification" class="level3">
+<h3 class="anchored" data-anchor-id="effective_rectification">effective_rectification</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> effective_rectification(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[RectificationSpec <span class="op">|</span> <span class="va">None</span>, <span class="bu">str</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The rectification <code>obs</code> uses and the observation it comes from: <code>''</code> for its own, the stem of an earlier one, or <code>(None, '')</code>.</em></p>
+</section>
+</div>
+<div id="19aa6c83" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.680326+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.684117+00:00&quot;,&quot;total&quot;:0.00379374099998131}}" data-execution_count="15">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L146" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="previous_rectification" class="level3">
+<h3 class="anchored" data-anchor-id="previous_rectification">previous_rectification</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> previous_rectification(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">str</span>, RectificationSpec] <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em><code>(stem, rectification)</code> of the latest earlier observation in the cruise that has its own rectification fitting <code>obs</code>.</em></p>
+</section>
+</div>
+<div id="de09c636" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.684209+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.688027+00:00&quot;,&quot;total&quot;:0.003821162999997796}}" data-execution_count="16">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L127" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="fits" class="level3">
+<h3 class="anchored" data-anchor-id="fits">fits</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fits(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    spec:RectificationSpec, obs:Observation</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">bool</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Whether a rectification made elsewhere fits <code>obs</code>: the same image size and, when both are known, the same camera.</em></p>
+</section>
+</div>
+<div id="3e6fe40e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.688104+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.691825+00:00&quot;,&quot;total&quot;:0.0037238410000099975}}" data-execution_count="17">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L123" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="set_homography" class="level3">
+<h3 class="anchored" data-anchor-id="set_homography">set_homography</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> set_homography(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, matrix, file_name:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>RectificationSpec:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Record a homography imported from a file in <code>obs</code> (not yet saved).</em></p>
+</section>
+</div>
+<div id="2e92a1b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.691916+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.696548+00:00&quot;,&quot;total&quot;:0.00463535800003001}}" data-execution_count="18">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L108" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="read_homography_file" class="level3">
+<h3 class="anchored" data-anchor-id="read_homography_file">read_homography_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_homography_file(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    data:<span class="bu">bytes</span> <span class="op">|</span> <span class="bu">str</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[<span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The nine numbers of a homography file: text with nine numbers (three rows of three, or separated by commas), or JSON with a 3×3 or flat list, alone or under <code>homography</code>, <code>matrix</code> or <code>H</code>.</em></p>
+</section>
+</div>
+<div id="a43efb60" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.696631+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.700370+00:00&quot;,&quot;total&quot;:0.003741364000006797}}" data-execution_count="19">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L104" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="set_marker" class="level3">
+<h3 class="anchored" data-anchor-id="set_marker">set_marker</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> set_marker(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, marker:ReferenceMarker</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>RectificationSpec:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Extract the homography of <code>marker</code> and record it in <code>obs</code> (not yet saved).</em></p>
+</section>
+</div>
+<div id="673bc2b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.700458+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.704212+00:00&quot;,&quot;total&quot;:0.0037569129999610595}}" data-execution_count="20">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L87" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="camera_of" class="level3">
+<h3 class="anchored" data-anchor-id="camera_of">camera_of</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> camera_of(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The registered camera an observation came from: its own <code>system</code>, else a camera its cruise captures from.</em></p>
+</section>
+</div>
+<div id="d164ddd5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.704325+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.708092+00:00&quot;,&quot;total&quot;:0.0037699869999983093}}" data-execution_count="21">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L82" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="spec_matrix" class="level3">
+<h3 class="anchored" data-anchor-id="spec_matrix">spec_matrix</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> spec_matrix(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    spec_or_list</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>np.ndarray:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A stored row-major homography as a 3×3 array.</em></p>
+</section>
+</div>
+<div id="3dab1e10" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.710793+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.715134+00:00&quot;,&quot;total&quot;:0.0043431140000507185}}" data-execution_count="23">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L198" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectified_masks" class="level3">
+<h3 class="anchored" data-anchor-id="rectified_masks">rectified_masks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectified_masks(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, range_m:<span class="bu">float</span><span class="op">=</span><span class="fl">100.0</span>, max_px:<span class="bu">int</span><span class="op">=</span><span class="dv">1600</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[AnnotationMask] <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Warp instance masks onto the sea plane of the observation’s rectification, or return None when it has none.</em></p>
+</section>
+</div>
+<div id="eb387e4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.715223+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.719726+00:00&quot;,&quot;total&quot;:0.0045077809999725105}}" data-execution_count="24">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L181" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="previous_marker" class="level3">
+<h3 class="anchored" data-anchor-id="previous_marker">previous_marker</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> previous_marker(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    cruise:<span class="bu">str</span>, stem:<span class="bu">str</span>, by:<span class="bu">str</span><span class="op">=</span><span class="st">'time'</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[<span class="bu">str</span>, ReferenceMarker] <span class="op">|</span> <span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em><code>(stem, marker)</code> of another observation in <code>cruise</code> to start a new marker from: the latest earlier one that fits (<code>by='time'</code>) or the last edited one (<code>by='edited'</code>).</em></p>
+</section>
+</div>
+<div id="be098b07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.721816+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.726385+00:00&quot;,&quot;total&quot;:0.004571688999988055}}" data-execution_count="26">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L222" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectified_image" class="level3">
+<h3 class="anchored" data-anchor-id="rectified_image">rectified_image</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectified_image(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, view<span class="op">=</span><span class="va">None</span>, H:np.ndarray <span class="op">|</span> <span class="va">None</span><span class="op">=</span><span class="va">None</span>, range_m:<span class="bu">float</span><span class="op">=</span><span class="fl">100.0</span>, max_px:<span class="bu">int</span><span class="op">=</span><span class="dv">1400</span>, ref<span class="op">=</span><span class="va">None</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[np.ndarray, <span class="bu">tuple</span>, <span class="bu">float</span>]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Top-down RGBA view of <code>obs</code>’s image, or of its view <code>view</code>, with homography <code>H</code> (else its rectification): <code>(pixels, extent in metres, pixels per metre)</code>.</em></p>
+</section>
+</div>
+<div id="b48f92ba" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.726473+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.730551+00:00&quot;,&quot;total&quot;:0.00408036499999298}}" data-execution_count="27">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L213" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="view_path" class="level3">
+<h3 class="anchored" data-anchor-id="view_path">view_path</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> view_path(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, view<span class="op">=</span><span class="va">None</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The image file of view <code>view</code> of <code>obs</code>, counted from 0 in its <code>views</code>; its own image for <code>None</code> or -1.</em></p>
+</section>
+</div>
+</section>
+<section id="the-rectification-library" class="level2">
+<h2 class="anchored" data-anchor-id="the-rectification-library">The rectification library</h2>
+<p>Every rectification is also saved in the workspace’s library (<code>rectifications.yaml</code>) under a name, with the observation it was made on. <a href="https://panchinabil.github.io/AIceWatch/rectification.html#register_rectification"><code>register_rectification</code></a> adds an observation’s own rectification to it; <a href="https://panchinabil.github.io/AIceWatch/rectification.html#rectifications_for"><code>rectifications_for</code></a> lists the ones that fit an observation, so they can be chosen there; <a href="https://panchinabil.github.io/AIceWatch/rectification.html#attach_rectification"><code>attach_rectification</code></a> gives an observation a copy of one, keeping its library id.</p>
+<div id="6fcc7e8a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.733129+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.737037+00:00&quot;,&quot;total&quot;:0.00391028799998594}}" data-execution_count="29">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L267" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="attach_rectification" class="level3">
+<h3 class="anchored" data-anchor-id="attach_rectification">attach_rectification</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attach_rectification(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, rectification_id:<span class="bu">str</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>SavedRectification:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Give <code>obs</code> a copy of a library rectification (not yet saved).</em></p>
+</section>
+</div>
+<div id="9a95ba9f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.737124+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.740663+00:00&quot;,&quot;total&quot;:0.0035416719999830093}}" data-execution_count="30">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L263" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectifications_for" class="level3">
+<h3 class="anchored" data-anchor-id="rectifications_for">rectifications_for</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectifications_for(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">list</span>[SavedRectification]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Library rectifications that fit <code>obs</code>, newest last.</em></p>
+</section>
+</div>
+<div id="bdbf5dd7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.740747+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.745006+00:00&quot;,&quot;total&quot;:0.0042616730000304415}}" data-execution_count="31">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L250" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="register_rectification" class="level3">
+<h3 class="anchored" data-anchor-id="register_rectification">register_rectification</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> register_rectification(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    obs:Observation, title:<span class="bu">str</span><span class="op">=</span><span class="st">''</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">tuple</span>[SavedRectification, Path]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Save the observation’s own rectification in the library under <code>title</code>.</em></p>
+</section>
+</div>
+<div id="f9e6ade9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.745091+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.748665+00:00&quot;,&quot;total&quot;:0.003577198000016324}}" data-execution_count="32">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L246" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="save_rectifications" class="level3">
+<h3 class="anchored" data-anchor-id="save_rectifications">save_rectifications</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_rectifications(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    entries:<span class="bu">list</span>[SavedRectification]</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Write the rectification library.</em></p>
+</section>
+</div>
+<div id="108ec411" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.748744+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.752390+00:00&quot;,&quot;total&quot;:0.0036488019999865173}}" data-execution_count="33">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L240" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="load_rectifications" class="level3">
+<h3 class="anchored" data-anchor-id="load_rectifications">load_rectifications</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_rectifications()<span class="op">-&gt;</span><span class="bu">list</span>[SavedRectification]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Saved rectifications in this workspace.</em></p>
+</section>
+</div>
+<div id="4956090c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.752478+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.756034+00:00&quot;,&quot;total&quot;:0.003559295000002294}}" data-execution_count="34">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/rectification.py#L236" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="rectifications_file" class="level3">
+<h3 class="anchored" data-anchor-id="rectifications_file">rectifications_file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rectifications_file()<span class="op">-&gt;</span>Path:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Workspace rectification library.</em></p>
+</section>
+</div>
+<p>With the bundled test cruise in a fresh workspace: a marker extracted on image <code>2</code> is used by image <code>3</code>, which has none of its own, and image <code>3</code> can then import a homography file instead:</p>
+<div id="3791a2f1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.756097+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.756867+00:00&quot;,&quot;total&quot;:0.0007729079999876376}}" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> nbdev.config <span class="im">import</span> get_config</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.core <span class="im">import</span> set_workspace, index_cruise, update_record</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.versioning <span class="im">import</span> DataRepo</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.schema <span class="im">import</span> ObservationView</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f7512cac" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.756923+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.757444+00:00&quot;,&quot;total&quot;:0.0005234049999671697}}" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.core <span class="im">import</span> demo_cruise</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="27d050e3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>set_workspace(tempfile.mkdtemp())<span class="op">;</span> get_db(<span class="bu">str</span>(Path(tempfile.mkdtemp()) <span class="op">/</span> <span class="st">'idx.db'</span>))</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>DataRepo(get_workspace()).init()</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>index_cruise(demo_cruise(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'demo'</span> <span class="op">/</span> <span class="st">'demo-cruise.zip'</span>), name<span class="op">=</span><span class="st">'demo-cruise'</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>update_record(<span class="st">'demo-cruise'</span>, <span class="st">'bow-025'</span>, timestamp<span class="op">=</span><span class="st">'2023-05-15T09:27:00'</span>)<span class="op">;</span> update_record(<span class="st">'demo-cruise'</span>, <span class="st">'bow-026'</span>, timestamp<span class="op">=</span><span class="st">'2023-05-15T09:28:00'</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>o2 <span class="op">=</span> Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-025'</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>set_marker(o2, ReferenceMarker(corners<span class="op">=</span>[<span class="dv">700</span>, <span class="dv">900</span>, <span class="dv">900</span>, <span class="dv">900</span>, <span class="dv">950</span>, <span class="dv">1000</span>, <span class="dv">650</span>, <span class="dv">1000</span>], width_m<span class="op">=</span><span class="dv">2</span>, length_m<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>saved, library <span class="op">=</span> register_rectification(o2, <span class="st">'Bow marker'</span>)</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>get_repo().commit(o2.save(<span class="st">'Nabil Panchi'</span>) <span class="op">+</span> [library], <span class="st">'Marker for demo-cruise/bow-025'</span>, (<span class="st">'Nabil Panchi'</span>, <span class="st">'n@x'</span>))</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>o3 <span class="op">=</span> Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-026'</span>)</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> homography_for(o3)[<span class="dv">1</span>]</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>set_homography(o3, read_homography_file(<span class="st">'1 0 0</span><span class="ch">\n</span><span class="st">0 1 0</span><span class="ch">\n</span><span class="st">0 0.001 1</span><span class="ch">\n</span><span class="st">'</span>), <span class="st">'bow.txt'</span>)</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>before, homography_for(o3)[<span class="dv">1</span>], [r.title <span class="cf">for</span> r <span class="kw">in</span> rectifications_for(o3)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>([('2', 2.0), ('2', 2.0)], 'reference marker in this image', (None, ''))</code></pre>
+</div>
+</div>
+<p>A rectification is linked to the camera of the image it was made on, so it is not offered for, or inherited by, images from another camera:</p>
+<div id="441af8b9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.758289+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.758771+00:00&quot;,&quot;total&quot;:0.00048413100000743725}}" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.sensors <span class="im">import</span> new_camera, save_cameras</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="10e7ec0c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>bow, stern <span class="op">=</span> new_camera(<span class="st">'Bow camera'</span>, <span class="st">'http://192.168.1.20/snapshot.jpg'</span>), new_camera(<span class="st">'Stern camera'</span>, <span class="st">'http://192.168.1.21/snapshot.jpg'</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>save_cameras([bow, stern])<span class="op">;</span> update_record(<span class="st">'demo-cruise'</span>, <span class="st">'bow-025'</span>, system<span class="op">=</span>bow.<span class="bu">id</span>)<span class="op">;</span> update_record(<span class="st">'demo-cruise'</span>, <span class="st">'bow-026'</span>, system<span class="op">=</span>stern.<span class="bu">id</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>o2 <span class="op">=</span> Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-025'</span>)<span class="op">;</span> set_marker(o2, o2.meta.rectification.marker)<span class="op">;</span> o2.save(<span class="st">'Nabil Panchi'</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>homography_for(Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-026'</span>))[<span class="dv">1</span>], rectifications_for(Observation.load(<span class="st">'demo-cruise'</span>, <span class="st">'bow-026'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/panchinabil\.github\.io\/AIceWatch");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

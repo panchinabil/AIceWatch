@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The server side of the canvas tools: what each tool offers, and the masks it computes from clicks, boxes and strokes.">
+
+<title>Annotation Tools – AIceWatch</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Annotation Tools – AIceWatch">
+<meta property="og:description" content="The server side of the canvas tools: what each tool offers, and the masks it computes from clicks, boxes and strokes.">
+<meta property="og:image" content="https://panchinabil.github.io/AIceWatch/05_annotation_tools_files/figure-html/cell-24-output-1.png">
+<meta property="og:site_name" content="AIceWatch">
+<meta property="og:image:height" content="270">
+<meta property="og:image:width" content="480">
+<meta name="twitter:title" content="Annotation Tools – AIceWatch">
+<meta name="twitter:description" content="The server side of the canvas tools: what each tool offers, and the masks it computes from clicks, boxes and strokes.">
+<meta name="twitter:image" content="https://panchinabil.github.io/AIceWatch/05_annotation_tools_files/figure-html/cell-24-output-1.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AIceWatch</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./annotation_tools.html">Annotation Tools</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing and running</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How AIceWatch works</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developing AIceWatch</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Core Data Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./graph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and deletion checks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ontology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ontology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./image_processing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Image Processing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sensors_td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Camera Sensors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./segmentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Segmentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ice_concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ice Concentration</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./icewatch_params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IceWatch Parameters</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_tools.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Annotation Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rectification</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./annotation_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Annotation UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./history_ui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">History UI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map_view.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Map View</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Web Application</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./versioning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Git Versioning</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">User Access Management</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp_server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MCP Server</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">components</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./components/ui_components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Shared UI Components</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#masks-on-the-wire" id="toc-masks-on-the-wire" class="nav-link active" data-scroll-target="#masks-on-the-wire">Masks on the wire</a></li>
+  <li><a href="#tool-descriptions" id="toc-tool-descriptions" class="nav-link" data-scroll-target="#tool-descriptions">Tool descriptions</a></li>
+  <li><a href="#segmentation-tools" id="toc-segmentation-tools" class="nav-link" data-scroll-target="#segmentation-tools">Segmentation tools</a></li>
+  <li><a href="#superpixel-brush" id="toc-superpixel-brush" class="nav-link" data-scroll-target="#superpixel-brush">Superpixel brush</a></li>
+  <li><a href="#watershed-brush-and-eraser" id="toc-watershed-brush-and-eraser" class="nav-link" data-scroll-target="#watershed-brush-and-eraser">Watershed, brush and eraser</a></li>
+  <li><a href="#the-tool-list-and-request-handler" id="toc-the-tool-list-and-request-handler" class="nav-link" data-scroll-target="#the-tool-list-and-request-handler">The tool list and request handler</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="annotation_tools.html.md"><i class="bi bi-file-code"></i>Markdown</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Annotation Tools</h1>
+</div>
+
+<div>
+  <div class="description">
+    The server side of the canvas tools: what each tool offers, and the masks it computes from clicks, boxes and strokes.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<p>The annotation page draws on a browser canvas (<code>static/canvas.js</code>). Tools that need the image’s pixels, such as SAM, thresholding and superpixels, send the user’s input to the server, which returns a mask. Brush and eraser paint in the browser. They are listed here with the others, and their server versions are for agents.</p>
+<p>A tool declares:</p>
+<ul>
+<li><strong>modes</strong>, each with an <code>interaction</code> the canvas understands: <code>point</code> (left/right clicks), <code>box</code> (drag a rectangle), <code>brush</code> (paint strokes) or <code>click_layer</code> (pick a layer);</li>
+<li><strong>options</strong>, rendered as sliders, selects or checkboxes, whose values are sent with each request.</li>
+</ul>
+<p><a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#default_tools"><code>default_tools</code></a> lists the tools of the annotation page; <a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#segment_request"><code>segment_request</code></a> is the handler behind <code>/api/segment</code>.</p>
+<section id="masks-on-the-wire" class="level2">
+<h2 class="anchored" data-anchor-id="masks-on-the-wire">Masks on the wire</h2>
+<p>Masks travel between browser and server as base64 PNG.</p>
+<div id="776566d7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.220671+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.231323+00:00&quot;,&quot;total&quot;:0.010656564999976581}}" data-execution_count="4">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L29" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="decode_mask" class="level3">
+<h3 class="anchored" data-anchor-id="decode_mask">decode_mask</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decode_mask(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    b64:<span class="bu">str</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span>np.ndarray:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>2D uint8 mask from a base64 PNG.</em></p>
+</section>
+</div>
+<div id="aa3b814a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.231438+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.235264+00:00&quot;,&quot;total&quot;:0.0038295169999855716}}" data-execution_count="5">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L25" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="encode_mask" class="level3">
+<h3 class="anchored" data-anchor-id="encode_mask">encode_mask</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> encode_mask(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    mask:np.ndarray</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">str</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Base64 PNG of a 2D uint8 mask.</em></p>
+</section>
+</div>
+</section>
+<section id="tool-descriptions" class="level2">
+<h2 class="anchored" data-anchor-id="tool-descriptions">Tool descriptions</h2>
+<p>Each tool tells the page how to draw it: its name and icon, its <em>modes</em> (for example MobileSAM by point or by box), and the <em>options</em> shown under it, such as a slider for the brush size. <a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#annotationtool"><code>AnnotationTool</code></a> is the base class; the page reads it through <code>to_dict</code>, and the server calls <code>segment</code> when a click or box needs the image’s pixels.</p>
+<div id="a94c7c03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.238516+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.242138+00:00&quot;,&quot;total&quot;:0.0036253680000299937}}" data-execution_count="7">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L46" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="tooloption" class="level3">
+<h3 class="anchored" data-anchor-id="tooloption">ToolOption</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ToolOption(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    name:<span class="bu">str</span>, label:<span class="bu">str</span>, <span class="bu">type</span>:<span class="bu">str</span>, default:<span class="bu">object</span><span class="op">=</span><span class="va">None</span>, <span class="bu">min</span>:<span class="bu">float</span><span class="op">=</span><span class="dv">0</span>, <span class="bu">max</span>:<span class="bu">float</span><span class="op">=</span><span class="dv">100</span>, step:<span class="bu">float</span><span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    choices:<span class="bu">list</span><span class="op">=&lt;</span>factory<span class="op">&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A setting shown under the selected tool.</em></p>
+</section>
+</div>
+<div id="e3e7ad02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.242237+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.245689+00:00&quot;,&quot;total&quot;:0.003455140999960804}}" data-execution_count="8">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L36" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="toolmode" class="level3">
+<h3 class="anchored" data-anchor-id="toolmode">ToolMode</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ToolMode(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    name:<span class="bu">str</span>, label:<span class="bu">str</span>, icon:<span class="bu">str</span>, interaction:<span class="bu">str</span>, hint:<span class="bu">str</span>, default:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="va">None</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>One way of using a tool, e.g.&nbsp;SAM by point or by box.</em></p>
+</section>
+</div>
+<div id="cb2b7e2b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.247041+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.250628+00:00&quot;,&quot;total&quot;:0.003590111999983492}}" data-execution_count="10">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L73" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="annotationtool" class="level3">
+<h3 class="anchored" data-anchor-id="annotationtool">AnnotationTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> AnnotationTool():</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A tool on the annotation page, with its modes and options.</em></p>
+</section>
+</div>
+</section>
+<section id="segmentation-tools" class="level2">
+<h2 class="anchored" data-anchor-id="segmentation-tools">Segmentation tools</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#segmenttool"><code>SegmentTool</code></a> turns a point or box interaction into a <a href="https://panchinabil.github.io/AIceWatch/segmentation.html#segmentationprompt"><code>SegmentationPrompt</code></a> and runs a segmenter from <code>AIceWatch.segmentation</code>. SAM accepts both; thresholding works on a box.</p>
+<div id="fed0dd1d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.253606+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.257271+00:00&quot;,&quot;total&quot;:0.0036673470000323505}}" data-execution_count="12">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L120" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="adaptive_tool" class="level3">
+<h3 class="anchored" data-anchor-id="adaptive_tool">adaptive_tool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> adaptive_tool()<span class="op">-&gt;</span>SegmentTool:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="419b34a5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.257383+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.260891+00:00&quot;,&quot;total&quot;:0.0035111860000256456}}" data-execution_count="13">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L116" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="otsu_tool" class="level3">
+<h3 class="anchored" data-anchor-id="otsu_tool">otsu_tool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> otsu_tool()<span class="op">-&gt;</span>SegmentTool:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="66019c63" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.260977+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.264530+00:00&quot;,&quot;total&quot;:0.003555457999993905}}" data-execution_count="14">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L111" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="sam_tool" class="level3">
+<h3 class="anchored" data-anchor-id="sam_tool">sam_tool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sam_tool()<span class="op">-&gt;</span>SegmentTool:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div id="84cbdeee" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.264614+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.268633+00:00&quot;,&quot;total&quot;:0.004025090000027376}}" data-execution_count="15">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L92" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="segmenttool" class="level3">
+<h3 class="anchored" data-anchor-id="segmenttool">SegmentTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SegmentTool(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    segmenter:<span class="bu">str</span>, name:<span class="bu">str</span>, label:<span class="bu">str</span>, icon:<span class="bu">str</span>, family:<span class="bu">str</span>, modes:<span class="bu">list</span>, options:<span class="bu">list</span><span class="op">=</span>()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>A tool backed by a segmenter from <a href="https://panchinabil.github.io/AIceWatch/segmentation.html#get_segmenter"><code>get_segmenter</code></a>.</em></p>
+</section>
+</div>
+</section>
+<section id="superpixel-brush" class="level2">
+<h2 class="anchored" data-anchor-id="superpixel-brush">Superpixel brush</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#slictool"><code>SlicTool</code></a> paints whole SLIC superpixels: every superpixel the stroke touches is added. SLIC takes a few seconds on a full-size image, so the superpixel map for each setting is computed once per image in a background thread, starting when the tool is selected. The browser fetches the map once for each setting (<code>label_png</code>), draws the superpixel boundaries, and adds the superpixels under the brush itself while it moves. <code>segment</code> does the same on the server, for agents and for a stroke drawn before the map arrives; the browser merges the mask it returns into the layer being drawn.</p>
+<div id="edbe8eae" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.272136+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.276165+00:00&quot;,&quot;total&quot;:0.004032466000012391}}" data-execution_count="17">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L126" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="slictool" class="level3">
+<h3 class="anchored" data-anchor-id="slictool">SlicTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> SlicTool():</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Brush that adds whole SLIC superpixels. Each image’s superpixel map is computed once and kept.</em></p>
+</section>
+</div>
+</section>
+<section id="watershed-brush-and-eraser" class="level2">
+<h2 class="anchored" data-anchor-id="watershed-brush-and-eraser">Watershed, brush and eraser</h2>
+<p>These tools work on a layer that already exists. The watershed tool splits the selected layer into separate floes. The brush adds pixels to a layer and the eraser removes them; the page paints the stroke straight away, and the server paints the same stroke on the saved mask.</p>
+<div id="27420a0c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.280231+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.283919+00:00&quot;,&quot;total&quot;:0.0036911900000404785}}" data-execution_count="19">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L173" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="watershedtool" class="level3">
+<h3 class="anchored" data-anchor-id="watershedtool">WatershedTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> WatershedTool():</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Split the selected layer into watershed regions, to preview and then apply.</em></p>
+</section>
+</div>
+<div id="00c00f68" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.505022+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.509148+00:00&quot;,&quot;total&quot;:0.004130827999972553}}" data-execution_count="21">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L236" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="erasertool" class="level3">
+<h3 class="anchored" data-anchor-id="erasertool">EraserTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> EraserTool():</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Erase pixels from the selected mask. The object eraser deletes a whole layer, and only in the browser.</em></p>
+</section>
+</div>
+<div id="bb7b8bcb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.509265+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.513071+00:00&quot;,&quot;total&quot;:0.0038105730000097537}}" data-execution_count="22">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L227" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="brushtool" class="level3">
+<h3 class="anchored" data-anchor-id="brushtool">BrushTool</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BrushTool():</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Freehand brush. The page paints in the browser; <code>segment</code> paints the same stroke on the server.</em></p>
+</section>
+</div>
+</section>
+<section id="the-tool-list-and-request-handler" class="level2">
+<h2 class="anchored" data-anchor-id="the-tool-list-and-request-handler">The tool list and request handler</h2>
+<p><a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#default_tools"><code>default_tools</code></a> offers SAM only when its weights are installed (see <a href="https://panchinabil.github.io/AIceWatch/segmentation.html#sam_available"><code>sam_available</code></a>).</p>
+<div id="70f48e2e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.518695+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.522716+00:00&quot;,&quot;total&quot;:0.004026033000002371}}" data-execution_count="24">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L309" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="activate_request" class="level3">
+<h3 class="anchored" data-anchor-id="activate_request">activate_request</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> activate_request(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    tools, name:<span class="bu">str</span>, image_path, image_key:<span class="bu">str</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Tell a tool it was selected, so it can prepare. Returns extra data for the caller.</em></p>
+</section>
+</div>
+<div id="96ce80b6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.522834+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.526732+00:00&quot;,&quot;total&quot;:0.003901652000024569}}" data-execution_count="25">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L305" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="superpixel_request" class="level3">
+<h3 class="anchored" data-anchor-id="superpixel_request">superpixel_request</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> superpixel_request(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    tools, image_path, image_key:<span class="bu">str</span>, n:<span class="bu">int</span><span class="op">=</span><span class="dv">300</span>, comp:<span class="bu">float</span><span class="op">=</span><span class="dv">25</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">bytes</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The superpixel map of the image for the browser (<a href="https://panchinabil.github.io/AIceWatch/annotation_tools.html#slictool.label_png"><code>SlicTool.label_png</code></a>).</em></p>
+</section>
+</div>
+<div id="0e5cf918" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.526849+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.530685+00:00&quot;,&quot;total&quot;:0.0038393769999629512}}" data-execution_count="26">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L300" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="segment_request" class="level3">
+<h3 class="anchored" data-anchor-id="segment_request">segment_request</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> segment_request(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    tools, image_path, image_key:<span class="bu">str</span>, body:<span class="bu">dict</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">-&gt;</span><span class="bu">dict</span>:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Run one tool request and return the mask as base64 PNG, with its size and pixel count.</em></p>
+</section>
+</div>
+<div id="6ba6d708" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.530776+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.534488+00:00&quot;,&quot;total&quot;:0.003715976999956183}}" data-execution_count="27">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L296" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="get_tool_registry" class="level3">
+<h3 class="anchored" data-anchor-id="get_tool_registry">get_tool_registry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_tool_registry()<span class="op">-&gt;</span>ToolRegistry:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The tools of the annotation page, which agents and acquisitions also use.</em></p>
+</section>
+</div>
+<div id="bd10b8b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.534599+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.538189+00:00&quot;,&quot;total&quot;:0.0035929979999878014}}" data-execution_count="28">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L260" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="toolregistry" class="level3">
+<h3 class="anchored" data-anchor-id="toolregistry">ToolRegistry</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ToolRegistry(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    tools</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>):</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>The tools by name, with <code>preview</code> to run one tool request and <code>activate</code> to prepare a selected tool.</em></p>
+</section>
+</div>
+<div id="6310d394" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.538282+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.541977+00:00&quot;,&quot;total&quot;:0.0036992349999991347}}" data-execution_count="29">
+<hr>
+<p><a href="https://github.com/panchinabil/AIceWatch/blob/main/AIceWatch/annotation/tools.py#L251" target="_blank" style="float:right; font-size:smaller">source</a></p>
+<section id="default_tools" class="level3">
+<h3 class="anchored" data-anchor-id="default_tools">default_tools</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> default_tools()<span class="op">-&gt;</span><span class="bu">list</span>[AnnotationTool]:</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Tools of the annotation page, in display order.</em></p>
+</section>
+</div>
+<p>On the bundled test image, an Otsu box over the upper middle picks out the floes in it, and one superpixel stroke selects the segments it crosses:</p>
+<div id="6f9d4ff5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.542060+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.542628+00:00&quot;,&quot;total&quot;:0.0005709730000376112}}" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> nbdev.config <span class="im">import</span> get_config</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f8172ebb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-14T05:00:22.542670+00:00&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-14T05:00:22.543149+00:00&quot;,&quot;total&quot;:0.0004819270000098186}}" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> AIceWatch.core <span class="im">import</span> demo_cruise</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cfe3daa0" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>os.environ[<span class="st">'AICEWATCH_SAM_WEIGHTS'</span>] <span class="op">=</span> <span class="bu">str</span>(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'weights'</span> <span class="op">/</span> <span class="st">'mobile_sam.pt'</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>img_path <span class="op">=</span> demo_cruise(get_config().config_path <span class="op">/</span> <span class="st">'assets'</span> <span class="op">/</span> <span class="st">'demo'</span> <span class="op">/</span> <span class="st">'demo-cruise.zip'</span>) <span class="op">/</span> <span class="st">'images'</span> <span class="op">/</span> <span class="st">'bow-025.jpg'</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>tools <span class="op">=</span> {t.name: t <span class="cf">for</span> t <span class="kw">in</span> default_tools()}</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>otsu <span class="op">=</span> decode_mask(segment_request(tools, img_path, <span class="st">'demo/2'</span>, {<span class="st">'tool'</span>: <span class="st">'otsu-threshold'</span>, <span class="st">'data'</span>: {<span class="st">'box'</span>: [<span class="dv">480</span>, <span class="dv">100</span>, <span class="dv">1440</span>, <span class="dv">600</span>]}})[<span class="st">'mask_b64'</span>])</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>slic <span class="op">=</span> decode_mask(segment_request(tools, img_path, <span class="st">'demo/2'</span>, {<span class="st">'tool'</span>: <span class="st">'slic'</span>, <span class="st">'data'</span>: {<span class="st">'points'</span>: [[<span class="dv">300</span>, <span class="dv">800</span>], [<span class="dv">600</span>, <span class="dv">820</span>]], <span class="st">'brush_size'</span>: <span class="dv">40</span>}})[<span class="st">'mask_b64'</span>])</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">list</span>(tools), <span class="bu">int</span>((otsu <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>()), <span class="bu">int</span>((slic <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<pre><code>(['sam', 'otsu-threshold', 'adaptive-threshold', 'slic', 'brush', 'eraser'],
+ 368523,
+ 16898)</code></pre>
+</div>
+</div>
+<div id="9d71a8c2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>Image.fromarray(np.stack([otsu, slic, np.zeros_like(otsu)], <span class="op">-</span><span class="dv">1</span>)).resize((<span class="dv">480</span>, <span class="dv">270</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="05_annotation_tools_files/figure-html/cell-24-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/panchinabil\.github\.io\/AIceWatch");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/panchinabil/AIceWatch/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
