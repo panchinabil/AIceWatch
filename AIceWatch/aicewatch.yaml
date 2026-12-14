@@ -1,0 +1,1126 @@
+id: https://w3id.org/aicewatch/schema
+name: aicewatch
+title: AIceWatch Domain Schema
+description: >-
+  The LinkML schema for everything AIceWatch saves: observations with their masks and IceWatch
+  parameters, ontology classes, cameras and other sources, acquisitions and users.
+license: https://www.gnu.org/licenses/gpl-3.0.html
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  aicewatch: https://w3id.org/aicewatch/schema/
+  skos: http://www.w3.org/2004/02/skos/core#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  dcterms: http://purl.org/dc/terms/
+  prov: http://www.w3.org/ns/prov#
+  td: https://www.w3.org/2019/wot/td#
+  hctl: https://www.w3.org/2019/wot/hypermedia#
+  geo: http://www.w3.org/2003/01/geo/wgs84_pos#
+  seaice_dev: http://purl.org/wmo/seaice/development#
+  seaice_form: http://purl.org/wmo/seaice/form#
+  aw: https://w3id.org/aicewatch/labels#
+  owl: http://www.w3.org/2002/07/owl#
+
+default_prefix: aicewatch
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  SourceAvailabilityEnum:
+    permissible_values:
+      available: {}
+      unavailable: {}
+      unknown: {}
+
+  AcquisitionStatusEnum:
+    permissible_values:
+      stopped: {}
+      waiting: {}
+      running: {}
+      error: {}
+
+  RoleEnum:
+    permissible_values:
+      viewer:
+        description: Can look at cruises, observations and masks, but not change them.
+      annotator:
+        description: Can create and edit observation masks and IceWatch parameters.
+      reviewer:
+        description: Can accept or reject changes that agents and annotators propose.
+      admin:
+        description: Can also edit ontologies, sources and users.
+      agent:
+        description: An automated agent. Its changes are only proposals until a reviewer accepts them.
+
+  ProvenanceSourceEnum:
+    permissible_values:
+      human:
+        description: Created or edited directly by a human observer.
+      agent:
+        description: Proposed by an AI agent or automated segmentation model.
+      sensor:
+        description: Imported from a camera or other source on board.
+
+  StageOfDevEnum:
+    description: >-
+      IceWatch (ASSIST) ice types. Each names the AIceWatch class it means (`meaning`) or the classes it is
+      close to (`close_mappings`); a class without a code takes the code of the nearest class above it.
+    permissible_values:
+      "10 :: Frazil":
+        meaning: aw:FrazilIce
+      "11 :: Shuga":
+        meaning: aw:Shuga
+      "12 :: Grease":
+        meaning: aw:GreaseIce
+      "13 :: Slush":
+        meaning: aw:Slush
+      "20 :: Nilas":
+        meaning: aw:Nilas
+      "30 :: Pancakes":
+        meaning: aw:PancakeIce
+      "40 :: Young Grey Ice, 10-15cm":
+        meaning: aw:GreyIce
+      "50 :: Young Grey Ice, 15-30cm":
+        meaning: aw:GreyWhiteIce
+      "60 :: First Year, < 70cm":
+        meaning: aw:ThinFirstYearIce
+      "70 :: First Year, 70-120cm":
+        meaning: aw:MediumFirstYearIce
+      "80 :: First Year, > 120cm":
+        meaning: aw:ThickFirstYearIce
+      "75 :: Second Year":
+        meaning: aw:SecondYearIce
+      "85 :: Multiyear":
+        meaning: aw:MultiYearIce
+      "90 :: Brash":
+        meaning: aw:BrashIce
+      "95 :: Fast Ice":
+        meaning: aw:FastIce
+
+  FloeSizeEnum:
+    description: IceWatch (ASSIST) floe sizes, with the AIceWatch classes they mean.
+    permissible_values:
+      "100 :: Pancakes":
+        meaning: aw:PancakeIce
+      "200 :: New sheet ice":
+        meaning: aw:NewSheetIce
+      "300 :: Brash/Broken ice":
+        close_mappings: [aw:BrashIce]
+      "400 :: Cake ice, < 20m":
+        meaning: aw:IceCake
+      "500 :: Small floes, 20-100m":
+        meaning: aw:SmallFloe
+      "600 :: Medium floes, 100-500m":
+        meaning: aw:MediumFloe
+      "700 :: Large floes, 500-2000m":
+        meaning: aw:BigFloe
+      "800 :: Vast floes, > 2000m":
+        close_mappings: [aw:VastFloe, aw:GiantFloe]
+      "900 :: Bergy floes":
+        close_mappings: [aw:Floeberg]
+
+  CountsEnum:
+    description: How a region counts in the ice concentration. Each top-level class sets it for the classes below it.
+    permissible_values:
+      ice:
+        description: Counted as ice.
+      water:
+        description: Counted as water.
+      mixed:
+        description: Ice and water too finely mixed to draw apart; not counted, and left for the observer to estimate.
+      none:
+        description: Not counted (sky, the ship, land, regions that cannot be classified).
+
+  HeadingEnum:
+    description: >-
+      The heading a class of sea ice is listed under in the class tree. Headings are not classes; a region
+      can carry labels from several of them, since they describe the same ice.
+    permissible_values:
+      stage:
+        description: Stage of development.
+      form:
+        description: Form, including floe size.
+      surface:
+        description: Surface features such as ridges, snow and dirt.
+      melt:
+        description: Stages of melting, such as melt ponds.
+
+  RectificationSourceEnum:
+    description: How a rectification's homography was obtained.
+    permissible_values:
+      marker:
+        description: Extracted from a reference marker placed in an image.
+      file:
+        description: Imported from a homography file.
+      archive:
+        description: Read from a homography archive, which holds one file per image.
+      feed:
+        description: Read from a live homography feed, such as a camera and lidar rig.
+
+  ReconcileRuleEnum:
+    description: How the stage and form of an IceWatch category are chosen when its layers have different ones.
+    permissible_values:
+      area:
+        description: The stage and the form that cover the largest area in the category.
+      first:
+        description: The stage and the form of the first layer in the layer list that has one.
+      agree:
+        description: Only a stage or form all the category's layers agree on; otherwise it is left for the observer.
+
+  OpenWaterCharEnum:
+    description: IceWatch (ASSIST) open water types, with the AIceWatch classes that suggest them.
+    permissible_values:
+      "0 :: No openings": {}
+      "1 :: Small cracks":
+        meaning: aw:Crack
+      "2 :: Very narrow breaks, <50m":
+        close_mappings: [aw:Fracture]
+      "3 :: Narrow breaks, 50-200m":
+        close_mappings: [aw:Fracture]
+      "4 :: Wide breaks, 200-500m":
+        close_mappings: [aw:Fracture]
+      "5 :: Very wide breaks >500m":
+        close_mappings: [aw:Fracture]
+      "6 :: Leads":
+        meaning: aw:Lead
+      "7 :: Polynya":
+        meaning: aw:Polynya
+      "8 :: Water broken only by scattered floes": {}
+      "9 :: Open sea": {}
+      "10 :: Strips and patches":
+        meaning: aw:StripsAndPatches
+
+classes:
+  Record:
+    abstract: true
+    description: Anything AIceWatch saves with an id, such as a cruise, a user or a source.
+    attributes:
+      id:
+        range: string
+
+  NamedRecord:
+    is_a: Record
+    abstract: true
+    description: Something with a name and an optional description, such as a source or an ontology.
+    attributes:
+      title:
+        range: string
+        required: true
+      description:
+        range: string
+
+  TreeRecord:
+    is_a: Record
+    abstract: true
+    description: Something placed in a tree, such as an ontology class.
+    attributes:
+      parent_id:
+        range: string
+        description: Identifier of the item above it in the tree.
+      order:
+        range: integer
+        description: Position among the items under the same parent.
+
+  Edge:
+    is_a: Record
+    description: A link from one saved item to another, such as a cruise to the source it uses.
+    attributes:
+      subject_id:
+        range: string
+        required: true
+      predicate:
+        range: string
+        required: true
+      object_id:
+        range: string
+        required: true
+      order:
+        range: integer
+      metadata:
+        range: Any
+
+  RecordCollection:
+    abstract: true
+    description: A file that lists items of one kind, such as `sources.yaml` or the user list.
+
+  SourceRecord:
+    is_a: NamedRecord
+    abstract: true
+    description: Where images, positions, homographies or label images come from, such as a camera, a receiver or a folder.
+    attributes:
+      origin:
+        range: string
+        required: true
+        description: sensor or filesystem
+      artifact:
+        range: string
+        required: true
+        description: image, telemetry, homography or labels
+      capabilities:
+        range: string
+        multivalued: true
+    slot_usage:
+      id:
+        identifier: true
+        required: true
+
+  SourceStatus:
+    description: Whether a source can be reached right now. It is checked when needed and not saved.
+    attributes:
+      value:
+        range: SourceAvailabilityEnum
+        required: true
+      checked_at:
+        range: string
+        required: true
+      reason:
+        range: string
+
+  SensorSource:
+    is_a: SourceRecord
+    abstract: true
+    description: A device on the network, such as a camera or an AIS receiver.
+    slot_usage:
+      origin:
+        ifabsent: string(sensor)
+
+  FilesystemSource:
+    is_a: SourceRecord
+    abstract: true
+    description: A folder or file on this computer.
+    attributes:
+      path:
+        range: string
+        required: true
+    slot_usage:
+      origin:
+        ifabsent: string(filesystem)
+
+  OntologyNode:
+    is_a: TreeRecord
+    class_uri: skos:Concept
+    description: One class that annotators can give a region.
+    attributes:
+      label:
+        slot_uri: skos:prefLabel
+        range: string
+        required: true
+      definition:
+        slot_uri: skos:definition
+        range: string
+      color_hex:
+        slot_uri: aicewatch:labelColor
+        range: string
+        pattern: "^#[0-9A-Fa-f]{6}$"
+        ifabsent: string(#808080)
+      counts:
+        range: CountsEnum
+        required: true
+        description: How a region with this class counts in the ice concentration, from the top-level class above it.
+      listed_under:
+        range: HeadingEnum
+        description: The heading a class of sea ice is listed under, from the nearest class above it that has one.
+      same_as_id:
+        slot_uri: skos:exactMatch
+        description: A class with the same meaning. A class has a parent or a same-as class, not both.
+      ontology_id:
+        description: Identifier of the ontology that defines the class.
+    slot_usage:
+      id:
+        identifier: true
+        required: true
+        description: Unique slug or IRI fragment for the class.
+      parent_id:
+        slot_uri: skos:broader
+
+  Ontology:
+    is_a: NamedRecord
+    class_uri: owl:Ontology
+    description: A set of annotation classes. Read-only ontologies ship with AIceWatch; workspace ontologies are created and edited in the app.
+    attributes:
+      iri:
+        required: true
+        description: The ontology IRI, as written in its file.
+      label:
+        required: true
+        description: Short name shown on the pills next to its classes.
+      imports:
+        slot_uri: owl:imports
+        multivalued: true
+        description: Identifiers of the ontologies whose classes this one builds on.
+      read_only:
+        range: boolean
+        ifabsent: "false"
+    slot_usage:
+      id:
+        identifier: true
+        required: true
+        description: URL-safe identifier, also the file name of a workspace ontology.
+      title:
+        slot_uri: rdfs:label
+      description:
+        slot_uri: rdfs:comment
+
+  Provenance:
+    class_uri: prov:Activity
+    description: Attribution metadata for an observation, mask, or ontology edit.
+    attributes:
+      author:
+        slot_uri: prov:wasAssociatedWith
+        range: string
+        required: true
+      source_type:
+        range: ProvenanceSourceEnum
+        required: true
+      timestamp:
+        slot_uri: prov:endedAtTime
+        range: string
+      tool_name:
+        range: string
+
+  User:
+    is_a: Record
+    description: The account of an observer, reviewer, admin or agent.
+    attributes:
+      username:
+        identifier: true
+        range: string
+        required: true
+      display_name:
+        range: string
+        required: true
+      email:
+        range: string
+        required: true
+      role:
+        range: RoleEnum
+        required: true
+      is_agent:
+        range: boolean
+        ifabsent: boolean(false)
+      delegated_by:
+        range: string
+      password_hash:
+        range: string
+      api_tokens:
+        description: Agent tokens issued by this user; only digests are stored.
+        range: ApiToken
+        multivalued: true
+        inlined_as_list: true
+
+  ApiToken:
+    description: A bearer token that lets an agent act for its owner.
+    attributes:
+      label:
+        range: string
+        required: true
+      digest:
+        description: SHA-256 hex digest of the token.
+        range: string
+        required: true
+      created:
+        range: string
+
+  Form:
+    class_uri: hctl:Form
+    description: >-
+      How to read a property of a W3C Web of Things device: its URL and content type. The field names
+      are those of a Thing Description, so a saved form is also valid in one.
+    attributes:
+      href:
+        slot_uri: hctl:hasTarget
+        range: string
+        required: true
+      contentType:
+        slot_uri: hctl:forContentType
+        range: string
+        ifabsent: string(image/jpeg)
+      op:
+        slot_uri: hctl:hasOperationType
+        range: string
+        ifabsent: string(readproperty)
+
+  PropertyAffordance:
+    class_uri: td:PropertyAffordance
+    description: A readable property of a Thing, such as the latest camera frame.
+    attributes:
+      name:
+        key: true
+        range: string
+        required: true
+      title:
+        slot_uri: td:title
+        range: string
+      readOnly:
+        range: boolean
+        ifabsent: true
+      forms:
+        slot_uri: td:hasForm
+        range: Form
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  HTTPCamera:
+    is_a: SensorSource
+    class_uri: td:Thing
+    description: A camera exposing its latest image through one HTTP snapshot URL.
+    attributes:
+      url:
+        range: string
+        required: true
+      crop:
+        range: ImageCrop
+        inlined: true
+        description: Where its images were cut from the camera frame, when they are not the full frame.
+      height_above_sea_m:
+        slot_uri: aicewatch:heightAboveSea
+        range: float
+        minimum_value: 0
+        description: Height of the camera above the sea surface, in metres.
+    slot_usage:
+      title:
+        slot_uri: td:title
+      description:
+        slot_uri: td:description
+      artifact:
+        ifabsent: string(image)
+
+  HTTPTelemetrySource:
+    is_a: SensorSource
+    description: A telemetry endpoint exposing the latest JSON reading over HTTP.
+    attributes:
+      url:
+        range: string
+        required: true
+    slot_usage:
+      artifact:
+        ifabsent: string(telemetry)
+
+  AISNMEASource:
+    is_a: SensorSource
+    description: An AIS NMEA 0183 receiver stream.
+    attributes:
+      address:
+        range: string
+        required: true
+    slot_usage:
+      artifact:
+        ifabsent: string(telemetry)
+
+  ImageArchive:
+    is_a: FilesystemSource
+    description: A folder of images that is complete, imported in one go.
+    attributes:
+      crop:
+        range: ImageCrop
+        inlined: true
+        description: Where its images were cut from the camera frame, when they are not the full frame.
+    slot_usage:
+      artifact:
+        ifabsent: string(image)
+
+  WatchedImageFolder:
+    is_a: FilesystemSource
+    description: A folder that AIceWatch checks for new images.
+    attributes:
+      crop:
+        range: ImageCrop
+        inlined: true
+        description: Where its images were cut from the camera frame, when they are not the full frame.
+    slot_usage:
+      artifact:
+        ifabsent: string(image)
+
+  TelemetryArchive:
+    is_a: FilesystemSource
+    description: A CSV file of timestamped positions that is complete.
+    slot_usage:
+      artifact:
+        ifabsent: string(telemetry)
+
+  WatchedTelemetryFile:
+    is_a: FilesystemSource
+    description: A CSV file of timestamped positions that AIceWatch checks for new rows.
+    slot_usage:
+      artifact:
+        ifabsent: string(telemetry)
+
+  ImageCrop:
+    description: >-
+      The part of the camera frame an image was cut from. The image can be smaller than the cut, scaled;
+      a homography made for the full frame is used on the image through this cut.
+    attributes:
+      frame_width:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Width of the full camera frame, in pixels.
+      frame_height:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Height of the full camera frame, in pixels.
+      x:
+        range: integer
+        ifabsent: int(0)
+        minimum_value: 0
+        description: Left edge of the cut, in frame pixels.
+      y:
+        range: integer
+        ifabsent: int(0)
+        minimum_value: 0
+        description: Top edge of the cut, in frame pixels.
+      width:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Width of the cut, in frame pixels.
+      height:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Height of the cut, in frame pixels.
+
+  HomographyArchive:
+    is_a: FilesystemSource
+    description: >-
+      A folder with one homography file per image, named after the image. Each maps camera-frame pixels
+      to a top-down canvas, such as one made with a camera and lidar rig.
+    attributes:
+      frame_width:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Width of the camera frame the homographies are for, in pixels.
+      frame_height:
+        range: integer
+        required: true
+        minimum_value: 1
+        description: Height of the camera frame the homographies are for, in pixels.
+      to_metres:
+        range: float
+        multivalued: true
+        minimum_cardinality: 9
+        maximum_cardinality: 9
+        required: true
+        description: >-
+          Row-major 3x3 matrix from the homographies' output (canvas pixels) to sea-plane metres, with x to
+          the right and y pointing away from the camera.
+    slot_usage:
+      artifact:
+        ifabsent: string(homography)
+
+  LabelValue:
+    description: One pixel value of a label image and the class it stands for.
+    attributes:
+      value:
+        range: integer
+        required: true
+        minimum_value: 0
+        maximum_value: 255
+      class_iri:
+        range: string
+        required: true
+
+  LabelArchive:
+    is_a: FilesystemSource
+    description: >-
+      A folder with one greyscale PNG per image, named after the image, whose pixel values stand for classes.
+      Values with no class are left out.
+    attributes:
+      value_map:
+        range: LabelValue
+        multivalued: true
+        inlined_as_list: true
+        required: true
+    slot_usage:
+      artifact:
+        ifabsent: string(labels)
+
+  SourceRegistry:
+    is_a: RecordCollection
+    tree_root: true
+    attributes:
+      http_cameras:
+        range: HTTPCamera
+        multivalued: true
+        inlined_as_list: true
+      http_telemetry:
+        range: HTTPTelemetrySource
+        multivalued: true
+        inlined_as_list: true
+      ais_nmea:
+        range: AISNMEASource
+        multivalued: true
+        inlined_as_list: true
+      image_archives:
+        range: ImageArchive
+        multivalued: true
+        inlined_as_list: true
+      watched_image_folders:
+        range: WatchedImageFolder
+        multivalued: true
+        inlined_as_list: true
+      telemetry_archives:
+        range: TelemetryArchive
+        multivalued: true
+        inlined_as_list: true
+      watched_telemetry_files:
+        range: WatchedTelemetryFile
+        multivalued: true
+        inlined_as_list: true
+      homography_archives:
+        range: HomographyArchive
+        multivalued: true
+        inlined_as_list: true
+      label_archives:
+        range: LabelArchive
+        multivalued: true
+        inlined_as_list: true
+
+  Acquisition:
+    is_a: Record
+    abstract: true
+    description: >-
+      One way a cruise obtains observations: an image source, an optional telemetry
+      source, and how images are taken from the source. A cruise can own several.
+    attributes:
+      cruise:
+        range: string
+        required: true
+        description: Name of the cruise that owns this acquisition.
+      image_source_id:
+        range: string
+        required: true
+      telemetry_source_id:
+        range: string
+      views:
+        range: AcquisitionView
+        multivalued: true
+        inlined_as_list: true
+        description: Image sources whose images line up with the main ones, shown as views of each observation under the names given here.
+      homography_source_id:
+        range: string
+        description: The source of a homography for each image.
+      label_source_id:
+        range: string
+        description: The source of a label image for each image, split into layers.
+      split_label_masks:
+        range: boolean
+        ifabsent: boolean(false)
+        description: Split each imported label mask into separate regions with the Watershed tool before saving them as layers.
+
+  AcquisitionView:
+    description: >-
+      An image source an acquisition takes views from, and the name the view goes by above the image. The name is the
+      acquisition's choice; the source keeps its own title.
+    attributes:
+      source_id:
+        range: string
+        required: true
+      name:
+        range: string
+        required: true
+
+  ImmediateAcquisition:
+    is_a: Acquisition
+    abstract: true
+
+  ContinuousAcquisition:
+    is_a: Acquisition
+    abstract: true
+    attributes:
+      start_at:
+        range: string
+        required: true
+      interval_s:
+        range: integer
+        required: true
+        minimum_value: 2
+      enabled:
+        range: boolean
+        ifabsent: boolean(false)
+
+  CreateNow:
+    is_a: ImmediateAcquisition
+    description: Create one observation from the latest camera image.
+
+  ImportAll:
+    is_a: ImmediateAcquisition
+    description: Create observations for every image in an archive.
+
+  CreateEvery:
+    is_a: ContinuousAcquisition
+    description: Create one observation from the latest camera image at every interval.
+
+  Watch:
+    is_a: ContinuousAcquisition
+    description: Create observations for new images in a folder, checking it at every interval.
+
+  AcquisitionRegistry:
+    is_a: RecordCollection
+    tree_root: true
+    attributes:
+      create_now:
+        range: CreateNow
+        multivalued: true
+        inlined_as_list: true
+      import_all:
+        range: ImportAll
+        multivalued: true
+        inlined_as_list: true
+      create_every:
+        range: CreateEvery
+        multivalued: true
+        inlined_as_list: true
+      watch:
+        range: Watch
+        multivalued: true
+        inlined_as_list: true
+
+  UserRegistry:
+    is_a: RecordCollection
+    description: The user accounts of a workspace.
+    attributes:
+      users:
+        range: User
+        multivalued: true
+        inlined_as_list: true
+
+  OntologyNodeCollection:
+    is_a: RecordCollection
+    description: The classes of a workspace, as a tree.
+    attributes:
+      nodes:
+        range: OntologyNode
+        multivalued: true
+        inlined_as_list: true
+
+  Cruise:
+    is_a: Record
+    description: A ship voyage or campaign, and the folder that holds its images.
+    attributes:
+      name:
+        identifier: true
+        range: string
+        required: true
+      folder:
+        range: string
+        required: true
+      notes:
+        range: string
+
+  AnnotationInstance:
+    is_a: Record
+    description: One labelled region of an image, with its classes, its role and the PNG file of its mask.
+    attributes:
+      instance_id:
+        range: integer
+        required: true
+      class_name:
+        range: string
+        required: true
+        description: >-
+          The region's first label: the class that gives the region its colour.
+      class_iri:
+        range: uriorcurie
+        description: IRI of the class in `class_name`.
+      qualifiers:
+        range: string
+        multivalued: true
+        description: >-
+          Further labels for the same region, by class name, such as a form for a region labelled with a stage
+          of development, or a surface feature.
+      name:
+        range: string
+        description: The layer's name, which the annotator can change.
+      role:
+        range: string
+        description: >-
+          The IceWatch category of the layer's ice: primary, secondary or tertiary, or other for ice outside the
+          three categories (under 1/10, or a fourth type), which can give the TH and OT types.
+        ifabsent: string(primary)
+      mask_path:
+        range: string
+        required: true
+      source:
+        range: string
+        ifabsent: string(manual)
+      provenance:
+        range: Provenance
+
+  ReferenceMarker:
+    description: >-
+      A rectangle of known size seen in an image, used to find the image-to-sea homography.
+      Corners are given in image pixels, in order around the rectangle; the first corner
+      becomes the origin and the edge from corner 1 to 2 the x axis.
+    attributes:
+      corners:
+        range: float
+        multivalued: true
+        minimum_cardinality: 8
+        maximum_cardinality: 8
+        required: true
+        description: x1, y1, x2, y2, x3, y3, x4, y4 in image pixels.
+      width_m:
+        range: float
+        required: true
+        minimum_value: 0.01
+        description: Length of the edge from corner 1 to corner 2, in metres.
+      length_m:
+        range: float
+        required: true
+        minimum_value: 0.01
+        description: Length of the edge from corner 2 to corner 3, in metres.
+      height_m:
+        range: float
+        ifabsent: float(0.0)
+        minimum_value: 0
+        description: Height of the marker above the sea surface, in metres (0 when it lies on the water or ice).
+      camera_height_m:
+        range: float
+        minimum_value: 0
+        description: Height of the camera above the sea surface, in metres. Needed when height_m is above 0.
+
+  RectificationSpec:
+    description: >-
+      Homography from image pixels to metres on the sea plane, and where it came from:
+      extracted from a reference marker in an image, or imported from a homography file.
+    attributes:
+      source:
+        range: RectificationSourceEnum
+        required: true
+      matrix:
+        range: float
+        multivalued: true
+        minimum_cardinality: 9
+        maximum_cardinality: 9
+        required: true
+        description: Row-major 3x3 homography, image pixels to sea-plane metres.
+      marker:
+        range: ReferenceMarker
+      reference_observation:
+        range: string
+        description: Observation whose image was used to establish the rectification.
+      registry_id:
+        range: string
+        description: ID of the reusable rectification library entry, when attached from the registry.
+      reference_image_width:
+        range: integer
+        description: Reference image width in pixels at calibration time.
+      reference_image_height:
+        range: integer
+        description: Reference image height in pixels at calibration time.
+        inlined: true
+      image_source_id:
+        range: string
+        description: The image source (camera) whose images the homography fits.
+      file_name:
+        range: string
+        description: Name of the homography file it was imported from.
+      source_id:
+        range: string
+        description: The homography source it was read from, for an archive or a feed.
+
+  SavedRectification:
+    is_a: NamedRecord
+    description: >-
+      A named rectification in the workspace library, with the observation it was made on.
+      Observations use it by keeping a copy of its spec with its id.
+    slot_usage:
+      id:
+        identifier: true
+        required: true
+    attributes:
+      reference_cruise:
+        range: string
+        required: true
+      reference_stem:
+        range: string
+        required: true
+      spec:
+        range: RectificationSpec
+        required: true
+        inlined: true
+
+  RectificationRegistry:
+    is_a: RecordCollection
+    tree_root: true
+    attributes:
+      rectifications:
+        range: SavedRectification
+        multivalued: true
+        inlined_as_list: true
+
+  LabelPixelCount:
+    description: Pixel count for one ontology class inside an observation.
+    attributes:
+      class_name:
+        range: string
+        required: true
+      pixel_count:
+        range: integer
+        minimum_value: 0
+        required: true
+
+  IceConcentrationResult:
+    description: Quantitative ice concentration computed from labelled masks.
+    attributes:
+      concentration:
+        range: float
+        minimum_value: 0.0
+        maximum_value: 1.0
+        required: true
+      ice_pixels:
+        range: integer
+        minimum_value: 0
+        required: true
+      water_pixels:
+        range: integer
+        minimum_value: 0
+        required: true
+      total_pixels:
+        range: integer
+        minimum_value: 0
+        required: true
+      label_breakdown:
+        range: LabelPixelCount
+        multivalued: true
+      source:
+        range: string
+        ifabsent: string(instance_masks)
+
+  IceLayer:
+    is_a: Record
+    description: One ice layer (primary, secondary, or tertiary) in IceWatch coding.
+    attributes:
+      role:
+        range: string
+        required: true
+      concentration:
+        range: integer
+        minimum_value: 0
+        maximum_value: 10
+      stage_of_dev:
+        range: StageOfDevEnum
+      thickness_cm:
+        range: integer
+        minimum_value: 0
+        maximum_value: 500
+      floe_size:
+        range: FloeSizeEnum
+
+  IceWatchParams:
+    description: IceWatch protocol observation parameters.
+    attributes:
+      total_ice_conc:
+        range: integer
+        minimum_value: 0
+        maximum_value: 10
+      open_water_char:
+        range: OpenWaterCharEnum
+      layers:
+        range: IceLayer
+        multivalued: true
+        inlined_as_list: true
+      thick_ice_type:
+        range: StageOfDevEnum
+        description: TH, the thickest ice type in the scene that covers less than 1/10.
+      thin_ice_type:
+        range: StageOfDevEnum
+        description: OT, one other thin ice type that covers less than 1/10.
+      reconcile_by:
+        range: ReconcileRuleEnum
+        description: >-
+          How a category's stage and form are chosen from the masks when its layers have different ones.
+          Unset means by largest area.
+      notes:
+        range: string
+
+  Observation:
+    is_a: Record
+    description: Everything saved about one image besides the mask pixels, such as its time, position, layers, IceWatch parameters and who made it.
+    attributes:
+      stem:
+        identifier: true
+        range: string
+        required: true
+      cruise:
+        range: string
+        required: true
+      timestamp:
+        slot_uri: dcterms:created
+        range: string
+      lat:
+        slot_uri: geo:lat
+        range: float
+      lon:
+        slot_uri: geo:long
+        range: float
+      heading:
+        range: float
+      speed:
+        range: float
+      system:
+        slot_uri: prov:wasGeneratedBy
+        range: string
+      image_path:
+        range: string
+      rectified_path:
+        range: string
+      rectification:
+        range: RectificationSpec
+      frame:
+        range: ImageCrop
+        inlined: true
+        description: Where the image was cut from the camera frame, copied from its source.
+      views:
+        range: ObservationView
+        multivalued: true
+        inlined_as_list: true
+        description: Other images of the same moment that line up with this one.
+      annotations:
+        range: AnnotationInstance
+        multivalued: true
+      ice_concentration:
+        range: IceConcentrationResult
+      icewatch_params:
+        range: IceWatchParams
+      provenance:
+        range: Provenance
+      ontologies:
+        range: OntologyVersion
+        multivalued: true
+        inlined_as_list: true
+        description: >-
+          The ontologies whose classes the annotations use, at the version they had when the annotations were saved,
+          so a class stays traceable after its ontology changes.
+
+  ObservationView:
+    description: Another image of the same moment that lines up with the observation's image, such as the photo with drops marked.
+    attributes:
+      name:
+        range: string
+        required: true
+      source_id:
+        range: string
+      path:
+        range: string
+        required: true
+        description: Path of the view's image file.
+
+  OntologyVersion:
+    description: One ontology, at the version an observation's annotations were saved with.
+    attributes:
+      ontology_id:
+        required: true
+        description: Identifier of the ontology.
+      iri:
+        description: The ontology IRI.
+      version:
+        description: >-
+          The commit that last changed a workspace ontology's file, or the AIceWatch version that ships a
+          read-only ontology.

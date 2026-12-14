@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "AIceWatch"
+dynamic = ["version"]
+description = "A human-in-the-loop AI system for ship-based in-situ sea ice observations."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = {text = "GPLv3"}
+authors = [{name = "panchinabil"}]
+keywords = ['nbdev']
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+]
+dependencies = [
+    "numpy==2.5.5",
+    "opencv-python-headless==5.1.0.95",
+    "fastcore==2.3.19",
+    "fastlite==0.2.4",
+    "fasttransform==0.0.5",
+    "fastai==2.8.12",
+    "rdflib==7.6.0",
+    "linkml-runtime==1.12.1",
+    "python-dotenv==1.2.2",
+    "pydantic==2.14.3",
+    "python-fasthtml==0.14.23",
+    "monsterui==1.0.48",
+    "mcp==2.3.0",
+    "pwdlib[argon2]==0.4.2",
+    "uvicorn==0.54.0",
+    "torch==2.13.0",
+    "torchvision==0.28.0",
+    "matplotlib==3.10.9",
+    "scikit-image==0.26.0",
+    "timm==1.0.27",
+    "mobile-sam @ git+https://github.com/ChaoningZhang/MobileSAM.git@f706ad9c4eb7f219c00d9050e46328518ffb65d2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "nbdev==3.3.38",
+    "linkml==1.12.1",
+    "ipykernel==7.4.0",
+    "pytest==9.2.0",
+    "playwright==1.65.3",
+]
+
+[project.urls]
+Repository = "https://github.com/panchinabil/AIceWatch"
+Documentation = "https://panchinabil.github.io/AIceWatch/"
+
+[project.scripts]
+aicewatch = "AIceWatch.web_ui:main"
+
+[project.entry-points.nbdev]
+AIceWatch = "AIceWatch._modidx:d"
+
+[tool.setuptools.dynamic]
+version = {attr = "AIceWatch.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["AIceWatch"]
+
+[tool.setuptools.package-data]
+AIceWatch = ["aicewatch.yaml", "land.json", "labels.ttl", "ssiii/*", "static/*", "static/vendor/*", "static/vendor/fonts/*", "static/vendor/licenses/*"]
+
+[tool.nbdev]
+
+[tool.uv]
+# Minimum versions of indirect dependencies that fix known vulnerabilities (checked with pip-audit).
+constraint-dependencies = [
+    "pyjwt>=2.15.0",
+    "cryptography>=50.0.0",
+    "urllib3>=2.8.0",
+    "pillow>=13.0.0",
+    "setuptools>=84.1.0",
+    "filelock>=4.3.0",
+    "fsspec>=2026.6.0",
+    "anyio>=4.14.2",
+    "opentelemetry-api>=1.45.2",
+    "wheel>=0.46.2",
+]

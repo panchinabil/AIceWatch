@@ -1,0 +1,28 @@
+website:
+  sidebar:
+    contents:
+      - index.ipynb
+      - install.ipynb
+      - overview.ipynb
+      - develop.ipynb
+      - contributing.ipynb
+      - 00_core.ipynb
+      - 00a_graph.ipynb
+      - 01_ontology.ipynb
+      - 02_image_processing.ipynb
+      - 02b_sensors_td.ipynb
+      - 03_segmentation.ipynb
+      - 03b_ice_concentration.ipynb
+      - 04_icewatch_params.ipynb
+      - 05_annotation_tools.ipynb
+      - 05b_rectification.ipynb
+      - 06_annotation_ui.ipynb
+      - 06c_history_ui.ipynb
+      - 06d_map_view.ipynb
+      - 07_system.ipynb
+      - 08_versioning.ipynb
+      - 09_uam.ipynb
+      - 10_mcp_server.ipynb
+      - section: components
+        contents:
+          - components/00_ui_components.ipynb

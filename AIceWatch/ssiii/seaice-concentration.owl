@@ -1,0 +1,761 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE Ontology [
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY xml "http://www.w3.org/XML/1998/namespace" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+]>
+
+
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://purl.org/wmo/seaice/concentration#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     ontologyIRI="http://purl.org/wmo/seaice/concentration#">
+    <Prefix name="daml" IRI="http://www.daml.org/2001/03/daml+oil#"/>
+    <Prefix name="wmo" IRI="http://purl.org/wmo/seaice#"/>
+    <Prefix name="muo" IRI="http://purl.oclc.org/NET/muo/muo#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="concentration" IRI="http://purl.org/wmo/seaice/concentration#"/>
+    <Prefix name="wmo-iolo" IRI="http://purl.org/wmo/seaice/iceOfLandOrigin#"/>
+    <Prefix name="cc" IRI="http://creativecommons.org/ns#"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="seaiceform" IRI="http://purl.org/wmo/seaice/form#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="" IRI="http://purl.org/wmo/seaice/concentration#"/>
+    <Prefix name="wmo-sif" IRI="http://purl.org/wmo/seaice/form#"/>
+    <Prefix name="sio" IRI="http://semanticscience.org/resource/"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="dc" IRI="http://purl.org/dc/elements/1.1/"/>
+    <Prefix name="xhv" IRI="http://www.w3.org/1999/xhtml/vocab#"/>
+    <Prefix name="geo" IRI="http://opengis.net/ont/OGC-GeoSPARQL/1.0/#"/>
+    <Import>http://purl.org/wmo/seaice/form#</Import>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:rights"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">To the extent possible under law, the SSIII Project Team has waived all copyright and related or neighboring rights to &quot;Terminology related to the concentration of ice in the ocean&quot;.  The SSIII Project Team expects that users will follow the Polar Information Commons Ethics and Norms of Data Sharing found at http://polarcommons.org/ethics-and-norms-of-data-sharing.php.  This work is published from the United States.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="owl:priorVersion"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">1.0</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:subject"/>
+        <IRI>http://dataportal.ucar.edu/schemas/gcmd.owl#cryosphere_sea_ice_pack_ice</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="xhv:license"/>
+        <IRI>http://creativecommons.org/publicdomain/zero/1.0/</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:title"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Terminology related to the concentration of ice in the ocean</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:date"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">February 18, 2013</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">A draft document prepared at AARI by Dr Andrey Bushuev (http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf) is used as the source for this ontology. Though this draft is based on the official WMO No. 259 publication, it has not been formally adopted by the WMO. The currently approved nomenclature can be found at http://www.aari.ru/gdsidb/xml/wmo_259.php.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:subject"/>
+        <IRI>http://dataportal.ucar.edu/schemas/gcmd.owl#oceans_sea_ice_sea_ice_concentration</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:publisher"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">National Snow and Ice Data Center</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:subject"/>
+        <IRI>http://dataportal.ucar.edu/schemas/gcmd.owl#oceans_sea_ice_pack_ice</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:creator"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Jim McCusker, Ruth Duerr, and the rest of the SSIII Project Team</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">2.0</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">This ontology describes terms that denote the concentration of ice in a region of ocean.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:language"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">english</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dc:subject"/>
+        <IRI>http://dataportal.ucar.edu/schemas/gcmd.owl#cryosphere_sea_ice_sea_ice_concentration</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Concentration</Literal>
+    </Annotation>
+    <Declaration>
+        <Class IRI="BergyWater"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="ClosePackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="CompactPackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="ConsolidatedIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="Ice-free"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="IceConcentration"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="IceWithConcentration"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="OpenPackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="OpenWater"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="PackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="VeryClosePackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="VeryOpenPackIce"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="wmo-sif:FastIce"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="wmo-sif:IceWithForm"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sio:SIO_000044"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sio:mean"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sio:standard-deviation"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="dc:hasPart"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:creator"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:date"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:language"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:publisher"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:rights"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:subject"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dc:title"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="xhv:license"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="owl:priorVersion"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="rdf:PlainLiteral"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="xsd:double"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="ClosePackIce"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.75</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.75</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="CompactPackIce"/>
+        <ObjectIntersectionOf>
+            <ObjectComplementOf>
+                <Class IRI="ConsolidatedIce"/>
+            </ObjectComplementOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">1.0</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.01</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">1.0</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="ConsolidatedIce"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">1.0</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.001</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">1.0</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="Ice-free"/>
+        <ObjectIntersectionOf>
+            <DataHasValue>
+                <DataProperty IRI="hasIceOfLandOrigin"/>
+                <Literal datatypeIRI="&xsd;boolean">false</Literal>
+            </DataHasValue>
+            <DataHasValue>
+                <DataProperty IRI="hasSeaIce"/>
+                <Literal datatypeIRI="&xsd;boolean">false</Literal>
+            </DataHasValue>
+            <DataMaxCardinality cardinality="0">
+                <DataProperty IRI="hasIceConcentration"/>
+                <Datatype abbreviatedIRI="xsd:decimal"/>
+            </DataMaxCardinality>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="OpenPackIce"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.5</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.075</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.5</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="VeryClosePackIce"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.95</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.95</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <EquivalentClasses>
+        <Class IRI="VeryOpenPackIce"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.2</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.075</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.2</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="BergyWater"/>
+        <Class IRI="IceWithConcentration"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="BergyWater"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.025</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="ClosePackIce"/>
+        <Class IRI="PackIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="CompactPackIce"/>
+        <Class IRI="PackIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="ConsolidatedIce"/>
+        <Class IRI="IceWithConcentration"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="Ice-free"/>
+        <Class IRI="IceWithConcentration"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="IceConcentration"/>
+        <Class abbreviatedIRI="sio:SIO_000044"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="IceWithConcentration"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="OpenPackIce"/>
+        <Class IRI="PackIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="OpenWater"/>
+        <Class IRI="IceWithConcentration"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="OpenWater"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                <ObjectIntersectionOf>
+                    <Class IRI="IceConcentration"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:mean"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty abbreviatedIRI="sio:has-attribute"/>
+                        <ObjectIntersectionOf>
+                            <Class abbreviatedIRI="sio:standard-deviation"/>
+                            <DataHasValue>
+                                <DataProperty abbreviatedIRI="sio:has-value"/>
+                                <Literal datatypeIRI="&xsd;double">0.025</Literal>
+                            </DataHasValue>
+                        </ObjectIntersectionOf>
+                    </ObjectSomeValuesFrom>
+                </ObjectIntersectionOf>
+            </ObjectSomeValuesFrom>
+            <DataHasValue>
+                <DataProperty IRI="hasIceConcentration"/>
+                <Literal datatypeIRI="&xsd;double">0.05</Literal>
+            </DataHasValue>
+        </ObjectIntersectionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="PackIce"/>
+        <Class IRI="IceWithConcentration"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="VeryClosePackIce"/>
+        <Class IRI="PackIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="VeryOpenPackIce"/>
+        <Class IRI="PackIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="wmo-sif:FastIce"/>
+        <Class IRI="ConsolidatedIce"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="wmo-sif:IceWithForm"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </SubClassOf>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>BergyWater</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section1.5</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>BergyWater</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">A large area of navigable water in which ice of land origin is present or possible at a total concentration less than 1/10. Such zones do not usually have a clearly expressed edge or boundary with ice-free water. A characterization of ice conditions in such areas can be made both on the basis of data from direct observations, data from previous observations or from climatic data.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>BergyWater</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Bergy water</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>ClosePackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.3</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>ClosePackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the concentration is 7/10 to 8/10, composed of floes mostly in contact</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>ClosePackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Close pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>CompactPackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.1</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>CompactPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the concentration is 10/10 and no water is visible</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>CompactPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Compact pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>ConsolidatedIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.1.1</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>ConsolidatedIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the concentration is 10/10 and the floes are frozen together.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>ConsolidatedIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Consolidated ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>Ice-free</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section1.6</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>Ice-free</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">No ice is present. If ice of any kind is present this term shall not be used.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>Ice-free</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Ice-free</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>IceConcentration</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">The value in percent of the ice concentration in a region.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>IceConcentration</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Ice Concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>IceWithConcentration</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>IceWithConcentration</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">The ratio of the area of ice features to the total area of a sea part (zone) delineated on the chart, expressed in tenths. The total concentration includes all stages of development and the partial concentration includes areas of ice of specific age or arrangement which comprise only part of the total concentration. Concentrations within 0-1/10 and 9/10 - 10/10 from instrumental observations can be expressed in hundredths.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>IceWithConcentration</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Ice with concentration</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>OpenPackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.4</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>OpenPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the ice concentration is 4/10 to 6/10, with many fractures, and floes that are generally not in contact with one another</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>OpenPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Open pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>OpenWater</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.6</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>OpenWater</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">A large area of freely navigable water in which sea ice is present in concentrations less than 1/10 and ice of land origin is absent.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>OpenWater</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Open water</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>PackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section1.4</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>PackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Any ice at the sea surface except for fast ice and stamukhas regardless of its age, form, origin and other characteristics that has a possibility of movement (drift) under the action of winds, currents and tides. As a result of the dynamic processes (drift, divergence, convergance), the total and partial concentrations of drifting ice constantly change.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>PackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>VeryClosePackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.2</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>VeryClosePackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the concentration is 9/10 and more, but less than 10/10</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>VeryClosePackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Very close pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dc:source"/>
+        <IRI>VeryOpenPackIce</IRI>
+        <IRI>http://www.aari.nw.ru/gdsidb/docs/wmo/nomenclature/WMO_Nomenclature_draft_version1-0.pdf#Section2.2.5</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>VeryOpenPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Floating ice in which the concentration is 1/10 to 3/10 and water preponderates over ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>VeryOpenPackIce</IRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">Very open pack ice</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sio:SIO_000044</AbbreviatedIRI>
+        <Literal datatypeIRI="&rdf;PlainLiteral">2D extent quantity</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 3.2.3.1824) http://owlapi.sourceforge.net -->
+

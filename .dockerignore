@@ -1,0 +1,10 @@
+.venv
+.git
+_docs
+_proc
+data
+archive_data
+*.db
+*.db-*
+*.zip
+!assets/demo/demo-cruise.zip

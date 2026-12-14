@@ -1,0 +1,2 @@
+timestamp,lat,lon,heading,speed,system
+2026-01-01T10:00:00Z,78.2232,15.6469,182,7.4,Mock CSV

@@ -1,0 +1,851 @@
+@prefix aw:   <https://w3id.org/aicewatch/labels#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# The AIceWatch label ontology: the classes annotators label regions of ship-based sea ice images with.
+#
+# Classes have their own IRIs and are linked to the matching terms elsewhere with SKOS mappings:
+# the SSIII sea ice ontologies (bundled in ssiii/, version 2) and ENVO. aw:wmoTerm gives the term
+# numbers of WMO-No. 259, Sea-Ice Nomenclature (2014); aw:eggCode and aw:sigrid3Code give the
+# codes of ice charts, for reference. The IceWatch (ASSIST) codes the record uses are in
+# aicewatch.yaml, where each code names the class it means.
+#
+# The four top-level classes decide how a region counts in the ice concentration (aw:counts).
+# Classes of sea ice are listed under four headings (aw:heading); headings are not classes.
+# Stage colours follow the WMO colour code for ice charts from memory and have not been checked
+# against JCOMM TR-24; the other colours are AIceWatch's own.
+
+<https://w3id.org/aicewatch/labels> a owl:Ontology ;
+    rdfs:label "AIceWatch" ;
+    rdfs:comment "Classes for labelling regions of ship-based sea ice images, linked to WMO-No. 259, the SSIII sea ice ontologies and ENVO, and to the codes of IceWatch, the egg code and SIGRID-3." ;
+    owl:versionInfo "2" .
+
+aw:color a owl:AnnotationProperty ; rdfs:comment "Display colour of a class as #rrggbb." .
+aw:order a owl:AnnotationProperty ; rdfs:comment "Position among sibling classes in the class tree." .
+aw:counts a owl:AnnotationProperty ;
+    rdfs:comment "How a region with this class or one of its subclasses counts in the ice concentration: ice, water, mixed (not counted; the observer estimates it) or none (not counted)." .
+aw:heading a owl:AnnotationProperty ;
+    rdfs:comment "The heading a class of sea ice and its subclasses are listed under: stage, form, surface or melt." .
+aw:wmoTerm a owl:AnnotationProperty ; rdfs:comment "Number of the matching term in WMO-No. 259, Sea-Ice Nomenclature (2014)." .
+aw:eggCode a owl:AnnotationProperty ; rdfs:comment "The matching code of the egg code (WMO-No. 259, Volume III), for reference." .
+aw:sigrid3Code a owl:AnnotationProperty ; rdfs:comment "The matching SIGRID-3 code (JCOMM TR-23), for reference." .
+aw:icewatchField a owl:AnnotationProperty ;
+    rdfs:comment "IceWatch (ASSIST) fields this class informs that the AIceWatch record does not hold yet." .
+
+# Ice: counted as ice
+aw:Ice a owl:Class ;
+    rdfs:label "Ice" ;
+    rdfs:comment "Ice of any kind seen on the water: sea ice, lake or river ice, or ice of land origin. Use it when nothing more can be said." ;
+    aw:color "#d9d9d9" ; aw:order 1 ;
+    aw:counts "ice" ;
+    aw:wmoTerm "1" ;
+    aw:sigrid3Code "POLY_TYPE I" ;
+    skos:closeMatch <http://purl.org/wmo/seaice/form#IceWithForm> ;
+    skos:closeMatch obo:ENVO_01000293 .
+
+aw:SeaIce a owl:Class ;
+    rdfs:label "Sea ice" ;
+    rdfs:subClassOf aw:Ice ;
+    rdfs:comment "Ice formed by the freezing of sea water. Use it when neither its stage of development nor its form can be told." ;
+    aw:color "#e9a15b" ; aw:order 1 ;
+    aw:wmoTerm "1.1" ;
+    aw:eggCode "S X, F X" ;
+    aw:sigrid3Code "SA 99, FA 99" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#SeaIce> ;
+    skos:closeMatch obo:ENVO_00002200 .
+
+# Sea ice, by stage of development
+aw:NewIce a owl:Class ;
+    rdfs:label "New ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "A general term for recently formed ice which includes frazil ice, grease ice, slush and shuga. These types of ice are composed of ice crystals which are only weakly frozen together (if at all) and have a definite form only while they are afloat." ;
+    aw:color "#f0d2fa" ; aw:order 1 ;
+    aw:heading "stage" ;
+    aw:wmoTerm "2.1" ;
+    aw:eggCode "S 1" ;
+    aw:sigrid3Code "SA 81" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#NewIce> ;
+    skos:exactMatch obo:ENVO_03000063 .
+
+aw:FrazilIce a owl:Class ;
+    rdfs:label "Frazil ice" ;
+    rdfs:subClassOf aw:NewIce ;
+    rdfs:comment "Fine spicules or plates of ice, suspended in water." ;
+    aw:color "#f0d2fa" ; aw:order 1 ;
+    aw:wmoTerm "2.1.1" ;
+    aw:eggCode "S 1" ;
+    aw:sigrid3Code "SA 81" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#FrazilIce> ;
+    skos:exactMatch obo:ENVO_03000046 .
+
+aw:GreaseIce a owl:Class ;
+    rdfs:label "Grease ice" ;
+    rdfs:subClassOf aw:NewIce ;
+    rdfs:comment "A later stage of freezing than frazil ice when the crystals have coagulated to form a soupy layer on the surface. Grease ice reflects little light, giving the sea a matt appearance." ;
+    aw:color "#f0d2fa" ; aw:order 2 ;
+    aw:wmoTerm "2.1.2" ;
+    aw:eggCode "S 1" ;
+    aw:sigrid3Code "SA 81" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#GreaseIce> ;
+    skos:closeMatch obo:ENVO_03000074 .
+
+aw:Slush a owl:Class ;
+    rdfs:label "Slush" ;
+    rdfs:subClassOf aw:NewIce ;
+    rdfs:comment "Snow which is saturated and mixed with water on land or ice surfaces, or as a viscous floating mass in water after a heavy snowfall." ;
+    aw:color "#f0d2fa" ; aw:order 3 ;
+    aw:wmoTerm "2.1.3" ;
+    aw:eggCode "S 1" ;
+    aw:sigrid3Code "SA 81" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#Slush> ;
+    skos:closeMatch obo:ENVO_03000076 .
+
+aw:Shuga a owl:Class ;
+    rdfs:label "Shuga" ;
+    rdfs:subClassOf aw:NewIce ;
+    rdfs:comment "An accumulation of spongy white ice lumps, a few centimeters across; they are formed from grease ice or slush and sometimes from anchor ice rising to the surface." ;
+    aw:color "#f0d2fa" ; aw:order 4 ;
+    aw:wmoTerm "2.1.4" ;
+    aw:eggCode "S 1" ;
+    aw:sigrid3Code "SA 81; FA 01" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#Shuga> ;
+    skos:exactMatch obo:ENVO_03000075 .
+
+aw:Nilas a owl:Class ;
+    rdfs:label "Nilas" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "A thin elastic crust of ice, easily bending on waves and swell and under pressure, thrusting in a pattern of interlocking ’fingers’ (finger rafting). Has a matt surface and is up to 10 cm in thickness. May be subdivided into dark nilas and light nilas." ;
+    aw:color "#ff87ff" ; aw:order 2 ;
+    aw:heading "stage" ;
+    aw:wmoTerm "2.2" ;
+    aw:eggCode "S 2" ;
+    aw:sigrid3Code "SA 82" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#Nilas> ;
+    skos:closeMatch obo:ENVO_03000068 .
+
+aw:DarkNilas a owl:Class ;
+    rdfs:label "Dark nilas" ;
+    rdfs:subClassOf aw:Nilas ;
+    rdfs:comment "Nilas which is under 5 cm in thickness and is very dark in color" ;
+    aw:color "#ff87ff" ; aw:order 1 ;
+    aw:wmoTerm "2.2.1" ;
+    aw:eggCode "S 2" ;
+    aw:sigrid3Code "SA 82" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#DarkNilas> .
+
+aw:LightNilas a owl:Class ;
+    rdfs:label "Light nilas" ;
+    rdfs:subClassOf aw:Nilas ;
+    rdfs:comment "Nilas which is more than 5 cm in thickness and rather lighter in colour than dark nilas" ;
+    aw:color "#ff87ff" ; aw:order 2 ;
+    aw:wmoTerm "2.2.2" ;
+    aw:eggCode "S 2" ;
+    aw:sigrid3Code "SA 82" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#LightNilas> .
+
+aw:IceRind a owl:Class ;
+    rdfs:label "Ice rind" ;
+    rdfs:subClassOf aw:Nilas ;
+    rdfs:comment "A brittle shiny crust of ice formed on a calm surface by direct freezing, or from grease ice, usually in water of low salinity. Thickness to about 5 cm. Easily broken by wind or swell, commonly breaking in rectangular pieces." ;
+    aw:color "#ff87ff" ; aw:order 3 ;
+    aw:wmoTerm "2.2.3" ;
+    aw:eggCode "S 2" ;
+    aw:sigrid3Code "SA 82" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#IceRind> ;
+    skos:scopeNote "ASPeCt and IceWatch have no code for ice rind; IceWatch type 20 (nilas) is the nearest." .
+
+aw:YoungIce a owl:Class ;
+    rdfs:label "Young ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice in the transition stage between nilas and first-year ice, 10-30 cm in thickness. May be subdivided into grey ice and grey-white ice." ;
+    aw:color "#aa28f0" ; aw:order 3 ;
+    aw:heading "stage" ;
+    aw:wmoTerm "2.4" ;
+    aw:eggCode "S 3" ;
+    aw:sigrid3Code "SA 83" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#YoungIce> ;
+    skos:closeMatch obo:ENVO_03000069 .
+
+aw:GreyIce a owl:Class ;
+    rdfs:label "Grey ice" ;
+    rdfs:subClassOf aw:YoungIce ;
+    rdfs:comment "Young ice 10-15 cm thick. Less elastic than nilas and breaks in swell. Usually rafts under pressure." ;
+    aw:color "#873cd7" ; aw:order 1 ;
+    aw:wmoTerm "2.4.1" ;
+    aw:eggCode "S 4" ;
+    aw:sigrid3Code "SA 84" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#GrayIce> .
+
+aw:GreyWhiteIce a owl:Class ;
+    rdfs:label "Grey-white ice" ;
+    rdfs:subClassOf aw:YoungIce ;
+    rdfs:comment "Young ice 15-30 cm thick. Under pressure it is more likely to ridge than to raft." ;
+    aw:color "#dc50eb" ; aw:order 2 ;
+    aw:wmoTerm "2.4.2" ;
+    aw:eggCode "S 5" ;
+    aw:sigrid3Code "SA 85" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#GrayWhiteIce> .
+
+aw:FirstYearIce a owl:Class ;
+    rdfs:label "First-year ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice of not more than one winter's growth, developing from young ice; 30 cm to 2 m thick." ;
+    aw:color "#ffff00" ; aw:order 4 ;
+    aw:heading "stage" ;
+    aw:wmoTerm "2.5" ;
+    aw:eggCode "S 6" ;
+    aw:sigrid3Code "SA 86" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#FirstYearIce> ;
+    skos:exactMatch obo:ENVO_03000071 .
+
+aw:ThinFirstYearIce a owl:Class ;
+    rdfs:label "Thin first-year ice" ;
+    rdfs:subClassOf aw:FirstYearIce ;
+    rdfs:comment "First-year ice 30-70 cm thick. May be subdivided into thin first-year ice of the first stage 30 to 50 cm thick and thin first-year ice of the second stage 50 to 70 cm." ;
+    aw:color "#9bd200" ; aw:order 1 ;
+    aw:wmoTerm "2.5.1" ;
+    aw:eggCode "S 7" ;
+    aw:sigrid3Code "SA 87" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#ThinFirstYearIce> .
+
+aw:ThinFirstYearIceFirstStage a owl:Class ;
+    rdfs:label "Thin first-year ice, first stage" ;
+    rdfs:subClassOf aw:ThinFirstYearIce ;
+    rdfs:comment "Thin first-year ice 30 to 50 cm thick." ;
+    aw:color "#9bd200" ; aw:order 1 ;
+    aw:wmoTerm "2.5.1.1" ;
+    aw:eggCode "S 8" ;
+    aw:sigrid3Code "SA 88" ;
+    skos:exactMatch <http://purl.org/nsidc/jcomm/egg#FirstStageThinFirstYearIce> .
+
+aw:ThinFirstYearIceSecondStage a owl:Class ;
+    rdfs:label "Thin first-year ice, second stage" ;
+    rdfs:subClassOf aw:ThinFirstYearIce ;
+    rdfs:comment "Thin first-year ice 50 to 70 cm thick." ;
+    aw:color "#9bd200" ; aw:order 2 ;
+    aw:wmoTerm "2.5.1.2" ;
+    aw:eggCode "S 9" ;
+    aw:sigrid3Code "SA 89" ;
+    skos:exactMatch <http://purl.org/nsidc/jcomm/egg#SecondStageThinFirstYearIce> .
+
+aw:MediumFirstYearIce a owl:Class ;
+    rdfs:label "Medium first-year ice" ;
+    rdfs:subClassOf aw:FirstYearIce ;
+    rdfs:comment "First-year ice 70-120 cm thick." ;
+    aw:color "#007800" ; aw:order 2 ;
+    aw:wmoTerm "2.5.2" ;
+    aw:eggCode "S 1·" ;
+    aw:sigrid3Code "SA 91" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#MediumFirstYearIce> .
+
+aw:ThickFirstYearIce a owl:Class ;
+    rdfs:label "Thick first-year ice" ;
+    rdfs:subClassOf aw:FirstYearIce ;
+    rdfs:comment "First-year ice over 120 cm thick." ;
+    aw:color "#005a00" ; aw:order 3 ;
+    aw:wmoTerm "2.5.3" ;
+    aw:eggCode "S 4·" ;
+    aw:sigrid3Code "SA 93" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#ThickFirstYearIce> ;
+    skos:scopeNote "SSIII's SIGRID-3 module gives code 92; the Canadian Ice Service and later charts use 93." .
+
+aw:OldIce a owl:Class ;
+    rdfs:label "Old ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice which has survived at least one summer’s melt; typical thickness up to 3m or more. It is subdivided into residual first-year ice, second-year ice and multi-year ice." ;
+    aw:color "#b46432" ; aw:order 5 ;
+    aw:heading "stage" ;
+    aw:wmoTerm "2.6" ;
+    aw:eggCode "S 7·" ;
+    aw:sigrid3Code "SA 95" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#OldIce> .
+
+aw:ResidualIce a owl:Class ;
+    rdfs:label "Residual ice" ;
+    rdfs:subClassOf aw:OldIce ;
+    rdfs:comment "First-year ice that has survived the summer's melt and is now in the new cycle of growth. It is 30 to 180 cm thick depending on the region where it was in summer. After 1 January (in the Southern hemisphere after 1 July), this ice is called second-year ice." ;
+    aw:color "#c88c50" ; aw:order 1 ;
+    aw:wmoTerm "2.6.1" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#ResidualFirstYearIce> ;
+    skos:scopeNote "No code of its own in the egg code, SIGRID-3 or IceWatch; old ice (7·, 95) is the nearest." .
+
+aw:SecondYearIce a owl:Class ;
+    rdfs:label "Second-year ice" ;
+    rdfs:subClassOf aw:OldIce ;
+    rdfs:comment "Old ice which has survived only one summer’s melt; typical thickness up to 2.5 m and sometimes more. Because it is thicker than first-year ice, it stands higher out of the water. Ridged features as a result of melting during the preceding summer attain a smoothed rounded shape. In summer, numerous puddles of extended irregular shape form on its surface. Bare ice patches and puddles аrе usually greenish-blue." ;
+    aw:color "#ff780a" ; aw:order 2 ;
+    aw:wmoTerm "2.6.2" ;
+    aw:eggCode "S 8·" ;
+    aw:sigrid3Code "SA 96" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#SecondYearIce> ;
+    skos:exactMatch obo:ENVO_03000072 .
+
+aw:MultiYearIce a owl:Class ;
+    rdfs:label "Multi-year ice" ;
+    rdfs:subClassOf aw:OldIce ;
+    rdfs:comment "Old ice up to 3 m or more thick that has survived at least two summers’ melt. Hummocks are even smoother than in second-year ice and attain a look of mounds and hills. The surface of multiyear ice fields in places not subject to deformations is also hillocky due to non-uniform multiple melting. The ice is almost salt-free. Its color, where bare, is usually blue. As a result of melting, round puddles appear at its surface in summer and a well-developed drainage system is formed." ;
+    aw:color "#c80000" ; aw:order 3 ;
+    aw:wmoTerm "2.6.3" ;
+    aw:eggCode "S 9·" ;
+    aw:sigrid3Code "SA 97" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/development#MultiYearIce> ;
+    skos:exactMatch obo:ENVO_03000073 .
+
+# Sea ice, by form
+aw:PancakeIce a owl:Class ;
+    rdfs:label "Pancake ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Predominantly circular plates of ice from 30 cm to 3 m in diameter, and up to about 10 cm in thickness, with raised rims due to the pieces striking against one another. It may be formed on a slight swell from grease ice, shuga or slush or as a result of the breaking of ice rind, nilas or, under heavy swell, of grey ice." ;
+    aw:color "#ffe08a" ; aw:order 6 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.1", "2.3" ;
+    aw:eggCode "F 0" ;
+    aw:sigrid3Code "FA 22 (00 in the 2006 CIS table)" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#PancakeIce> ;
+    skos:closeMatch obo:ENVO_03000067 .
+
+aw:BrashIce a owl:Class ;
+    rdfs:label "Brash ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Accumulations of floating ice made up of fragments not more than 2 m across, the wreckage of other forms of ice." ;
+    aw:color "#b5a642" ; aw:order 7 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.6" ;
+    aw:eggCode "F 1; S \"–\"" ;
+    aw:sigrid3Code "FA 01 (CIS 2006: SA 86)" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#BrashIce> ;
+    skos:scopeNote "ASPeCt and IceWatch floe size 300 is \"brash/broken ice\"." .
+
+aw:IceCake a owl:Class ;
+    rdfs:label "Ice cake" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Any relatively flat piece of sea ice less than 20 m across" ;
+    aw:color "#f2d16b" ; aw:order 8 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.2.6" ;
+    aw:eggCode "F 2" ;
+    aw:sigrid3Code "FA 02" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#IceCake> .
+
+aw:SmallIceCake a owl:Class ;
+    rdfs:label "Small ice cake" ;
+    rdfs:subClassOf aw:IceCake ;
+    rdfs:comment "An ice cake less than 2 m across" ;
+    aw:color "#f7e3a1" ; aw:order 1 ;
+    aw:wmoTerm "4.3.2.7" ;
+    aw:eggCode "F 1" ;
+    aw:sigrid3Code "FA 01" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#SmallIceCake> .
+
+aw:Floe a owl:Class ;
+    rdfs:label "Floe" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Any contiguous piece of sea ice. A region labelled Floe is one floe; its size class is measured from its outline in the rectified image." ;
+    aw:color "#d4813a" ; aw:order 9 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.2" ;
+    aw:eggCode "F 3–7, from its size" ;
+    aw:sigrid3Code "FA 03–07, from its size" ;
+    skos:closeMatch <http://purl.org/wmo/seaice/form#Floe> ;
+    skos:closeMatch obo:ENVO_03000066 .
+
+aw:SmallFloe a owl:Class ;
+    rdfs:label "Small floe" ;
+    rdfs:subClassOf aw:Floe ;
+    rdfs:comment "A floe 20–100 m across." ;
+    aw:color "#f6c28b" ; aw:order 1 ;
+    aw:wmoTerm "4.3.2.5" ;
+    aw:eggCode "F 3" ;
+    aw:sigrid3Code "FA 03" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#SmallFloe> .
+
+aw:MediumFloe a owl:Class ;
+    rdfs:label "Medium floe" ;
+    rdfs:subClassOf aw:Floe ;
+    rdfs:comment "A floe 100–500 m across." ;
+    aw:color "#e69a4c" ; aw:order 2 ;
+    aw:wmoTerm "4.3.2.4" ;
+    aw:eggCode "F 4" ;
+    aw:sigrid3Code "FA 04" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#MediumFloe> .
+
+aw:BigFloe a owl:Class ;
+    rdfs:label "Big floe" ;
+    rdfs:subClassOf aw:Floe ;
+    rdfs:comment "A floe 500–2000 m across." ;
+    aw:color "#c9702a" ; aw:order 3 ;
+    aw:wmoTerm "4.3.2.3" ;
+    aw:eggCode "F 5" ;
+    aw:sigrid3Code "FA 05" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#BigFloe> .
+
+aw:VastFloe a owl:Class ;
+    rdfs:label "Vast floe" ;
+    rdfs:subClassOf aw:Floe ;
+    rdfs:comment "A floe 2–10 km across." ;
+    aw:color "#a0521d" ; aw:order 4 ;
+    aw:wmoTerm "4.3.2.2" ;
+    aw:eggCode "F 6" ;
+    aw:sigrid3Code "FA 06" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#VastFloe> .
+
+aw:GiantFloe a owl:Class ;
+    rdfs:label "Giant floe" ;
+    rdfs:subClassOf aw:Floe ;
+    rdfs:comment "A floe over 10 km across." ;
+    aw:color "#7a3b12" ; aw:order 5 ;
+    aw:wmoTerm "4.3.2.1" ;
+    aw:eggCode "F 7" ;
+    aw:sigrid3Code "FA 07" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#GiantFloe> .
+
+aw:NewSheetIce a owl:Class ;
+    rdfs:label "New sheet ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "An unbroken sheet of new ice or nilas, such as a refrozen lead or polynya. ASPeCt and IceWatch record it as a floe size (200)." ;
+    aw:color "#f3e5ab" ; aw:order 10 ;
+    aw:heading "form" ;
+    aw:sigrid3Code "FA 21, as IceWatch exports it" .
+
+aw:IceBreccia a owl:Class ;
+    rdfs:label "Ice breccia" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice of different stages of development frozen together" ;
+    aw:color "#8d7b4a" ; aw:order 11 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.5" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#IceBreccia> .
+
+aw:Floeberg a owl:Class ;
+    rdfs:label "Floeberg" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "A massive piece of sea ice composed of a hummock, or a group of hummocks frozen together, presenting a separate floating ice fragment in ice-free water or among separate ice fragments. It may protrude up to 5 m above sea-level" ;
+    aw:color "#6d5d3b" ; aw:order 12 ;
+    aw:heading "form" ;
+    aw:wmoTerm "4.3.4", "4.3.4.1" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 09" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#Floeberg> ;
+    skos:exactMatch obo:ENVO_01001535 ;
+    skos:scopeNote "Sea ice, as in WMO and ENVO; SSIII's egg module files floebergs under icebergs. IceWatch floe size 900 (bergy floes) is the nearest code." .
+
+aw:FastIce a owl:Class ;
+    rdfs:label "Fast ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Consolidated solid ice attached to the shore, to an ice wall or to an ice front. It forms by freezing to the shore of the ice cover forming in the coastal zone or as a result of freezing of drifting ice of any age category to the shore or fast ice. Vertical movement may be observed during tidal oscillations. It can be preserved without fracturing for two or more years transforming from first-year ice to multiyear ice and even shelf ice. The fast ice width can vary from several hundreds of meters to several hundreds of kilometers. That part of fast ice presenting a narrow fringe of ice directly attached to the coast with a shallow bottom and unresponsive to tidal oscillations that remains after the fast ice has moved away is called the Ice foot. Fast ice at the initial stage of formation consisting of nilas and young ice with a width up to 100-200 m is called young coastal ice. When coding and depicting fast ice on ice charts, total concentration is not indicated as this is always equal to 10/10 in accordance with the definition" ;
+    aw:color "#969696" ; aw:order 13 ;
+    aw:heading "form" ;
+    aw:wmoTerm "1.1.1", "3.1" ;
+    aw:eggCode "F 8" ;
+    aw:sigrid3Code "FA 08" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#FastIce> ;
+    skos:exactMatch obo:ENVO_01001522 .
+
+# Sea ice, surface
+aw:LevelIce a owl:Class ;
+    rdfs:label "Level ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice that has not been deformed." ;
+    aw:color "#c5e1a5" ; aw:order 14 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.1" ;
+    aw:sigrid3Code "FA 21" ;
+    aw:icewatchField "Top 100" ;
+    skos:exactMatch <http://purl.org/nsidc/jcomm/sigrid3#LevelIce> .
+
+aw:DeformedIce a owl:Class ;
+    rdfs:label "Deformed ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice squeezed together and in places forced upwards or downwards: rafted, ridged or hummocked." ;
+    aw:color "#8d6e63" ; aw:order 15 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.2" ;
+    aw:icewatchField "Top 200, 400 or 500" .
+
+aw:RaftedIce a owl:Class ;
+    rdfs:label "Rafted ice" ;
+    rdfs:subClassOf aw:DeformedIce ;
+    rdfs:comment "Deformed ice in which one piece of ice overrides another." ;
+    aw:color "#a1887f" ; aw:order 1 ;
+    aw:wmoTerm "8.2.1" ;
+    aw:icewatchField "Top 400" ;
+    skos:scopeNote "ASPeCt's topography code 400 is finger rafting only." .
+
+aw:FingerRaftedIce a owl:Class ;
+    rdfs:label "Finger rafted ice" ;
+    rdfs:subClassOf aw:RaftedIce ;
+    rdfs:comment "Rafted ice in which interlocking thrusts form a pattern of fingers, typical of nilas and grey ice." ;
+    aw:color "#bcaaa4" ; aw:order 1 ;
+    aw:wmoTerm "8.2.1.2" ;
+    aw:icewatchField "Top 400" .
+
+aw:RaftedPancakes a owl:Class ;
+    rdfs:label "Rafted pancakes" ;
+    rdfs:subClassOf aw:RaftedIce ;
+    rdfs:comment "Pancakes pushed over one another (ASPeCt topography 200)." ;
+    aw:color "#d7ccc8" ; aw:order 2 ;
+    aw:icewatchField "Top 200" .
+
+aw:RidgedIce a owl:Class ;
+    rdfs:label "Ridged ice" ;
+    rdfs:subClassOf aw:DeformedIce ;
+    rdfs:comment "Ice piled into ridges." ;
+    aw:color "#6d4c41" ; aw:order 2 ;
+    aw:wmoTerm "8.2.2.6", "8.2.2" ;
+    aw:icewatchField "Top 500; its area gives TopC" .
+
+aw:NewRidge a owl:Class ;
+    rdfs:label "New ridge" ;
+    rdfs:subClassOf aw:RidgedIce ;
+    rdfs:comment "A ridge with sharp peaks and fresh blocks." ;
+    aw:color "#795548" ; aw:order 1 ;
+    aw:wmoTerm "8.2.2.1" ;
+    aw:icewatchField "Top 500, Old: no" ;
+    skos:scopeNote "ASPeCt topography 5xy and 6xy (without and with snow)." .
+
+aw:WeatheredRidge a owl:Class ;
+    rdfs:label "Weathered ridge" ;
+    rdfs:subClassOf aw:RidgedIce ;
+    rdfs:comment "A ridge whose peaks are rounded by weathering." ;
+    aw:color "#5d4037" ; aw:order 2 ;
+    aw:wmoTerm "8.2.2.2", "8.2.2.3", "8.2.2.4" ;
+    aw:icewatchField "Top 500, Old: yes" ;
+    skos:scopeNote "ASPeCt topography 8xy." .
+
+aw:ConsolidatedRidge a owl:Class ;
+    rdfs:label "Consolidated ridge" ;
+    rdfs:subClassOf aw:RidgedIce ;
+    rdfs:comment "A ridge whose base has frozen together." ;
+    aw:color "#4e342e" ; aw:order 3 ;
+    aw:wmoTerm "8.2.2.5" ;
+    aw:icewatchField "Top 500, Cs: yes" ;
+    skos:scopeNote "ASPeCt topography 7xy." .
+
+aw:HummockedIce a owl:Class ;
+    rdfs:label "Hummocked ice" ;
+    rdfs:subClassOf aw:DeformedIce ;
+    rdfs:comment "Sea ice piled haphazardly into mounds or hillocks." ;
+    aw:color "#3e2723" ; aw:order 3 ;
+    aw:wmoTerm "8.2.3.2", "8.2.3" ;
+    aw:icewatchField "Top 500 (nearest)" ;
+    skos:closeMatch obo:ENVO_01001537 .
+
+aw:CementedPancakes a owl:Class ;
+    rdfs:label "Cemented pancakes" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Pancakes frozen together into a sheet (ASPeCt topography 300)." ;
+    aw:color "#ffd54f" ; aw:order 16 ;
+    aw:heading "surface" ;
+    aw:icewatchField "Top 300" .
+
+aw:BareIce a owl:Class ;
+    rdfs:label "Bare ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice without snow cover." ;
+    aw:color "#e0f7fa" ; aw:order 17 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.5" ;
+    aw:icewatchField "SY 1" .
+
+aw:SnowCoveredIce a owl:Class ;
+    rdfs:label "Snow-covered ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice covered with snow." ;
+    aw:color "#fafafa" ; aw:order 18 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.6" ;
+    aw:icewatchField "SY 2–7; on ridges SC: yes" ;
+    skos:closeMatch obo:ENVO_03400003 .
+
+aw:Sastrugi a owl:Class ;
+    rdfs:label "Sastrugi" ;
+    rdfs:subClassOf aw:SnowCoveredIce ;
+    rdfs:comment "Sharp, irregular ridges formed on a snow surface by wind erosion and deposition." ;
+    aw:color "#eceff1" ; aw:order 1 ;
+    aw:wmoTerm "8.6.2" ;
+    aw:icewatchField "SY 11" .
+
+aw:DirtyIce a owl:Class ;
+    rdfs:label "Dirty ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice with mineral or organic material on its surface or within it." ;
+    aw:color "#a1887f" ; aw:order 19 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.7" ;
+    aw:icewatchField "A or SD" .
+
+aw:BrownIce a owl:Class ;
+    rdfs:label "Brown ice (algae)" ;
+    rdfs:subClassOf aw:DirtyIce ;
+    rdfs:comment "Ice coloured by ice algae." ;
+    aw:color "#8b5a2b" ; aw:order 1 ;
+    aw:icewatchField "A (cover); AD and AL by the observer" ;
+    skos:exactMatch obo:ENVO_01001190 .
+
+aw:SedimentLadenIce a owl:Class ;
+    rdfs:label "Sediment-laden ice" ;
+    rdfs:subClassOf aw:DirtyIce ;
+    rdfs:comment "Ice carrying sediment." ;
+    aw:color "#6d5c4b" ; aw:order 2 ;
+    aw:icewatchField "SD" .
+
+aw:FrostFlowers a owl:Class ;
+    rdfs:label "Frost flowers" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Ice crystals growing on the surface of new ice or nilas." ;
+    aw:color "#f8bbd0" ; aw:order 20 ;
+    aw:heading "surface" ;
+    aw:wmoTerm "8.8" .
+
+# Sea ice, melt
+aw:MeltPond a owl:Class ;
+    rdfs:label "Melt pond" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Water collected on the ice from melting snow or ice. It counts as part of the ice it lies on." ;
+    aw:color "#26c6da" ; aw:order 21 ;
+    aw:heading "melt" ;
+    aw:wmoTerm "9.1" ;
+    aw:icewatchField "MPC (cover)" ;
+    skos:exactMatch obo:ENVO_03000040 ;
+    skos:scopeNote "WMO calls it a puddle; ASPeCt snow type 9 is \"melt puddles\"." .
+
+aw:OpenMeltPond a owl:Class ;
+    rdfs:label "Open melt pond" ;
+    rdfs:subClassOf aw:MeltPond ;
+    rdfs:comment "A melt pond with an open water surface." ;
+    aw:color "#00acc1" ; aw:order 1 ;
+    aw:icewatchField "MPT 2" ;
+    skos:exactMatch obo:ENVO_03000050 .
+
+aw:FrozenMeltPond a owl:Class ;
+    rdfs:label "Frozen melt pond" ;
+    rdfs:subClassOf aw:MeltPond ;
+    rdfs:comment "A melt pond with a frozen surface." ;
+    aw:color "#80deea" ; aw:order 2 ;
+    aw:icewatchField "MPT 1" ;
+    skos:exactMatch obo:ENVO_03000051 .
+
+aw:ThawHole a owl:Class ;
+    rdfs:label "Thaw hole" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "A vertical hole in sea ice formed when a surface puddle melts through to the water below." ;
+    aw:color "#006064" ; aw:order 22 ;
+    aw:heading "melt" ;
+    aw:wmoTerm "9.2" ;
+    aw:icewatchField "MBT 2 or 3 (thaw holes in pond bottoms)" ;
+    skos:exactMatch obo:ENVO_03000048 .
+
+aw:DriedIce a owl:Class ;
+    rdfs:label "Dried ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice from whose surface the melt water has drained away through cracks and thaw holes." ;
+    aw:color "#cfd8dc" ; aw:order 23 ;
+    aw:heading "melt" ;
+    aw:wmoTerm "9.3" ;
+    aw:icewatchField "MDI" .
+
+aw:RottenIce a owl:Class ;
+    rdfs:label "Rotten ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice that has become honeycombed and is disintegrating." ;
+    aw:color "#90a4ae" ; aw:order 24 ;
+    aw:heading "melt" ;
+    aw:wmoTerm "9.4" ;
+    aw:icewatchField "MRI" .
+
+aw:FloodedIce a owl:Class ;
+    rdfs:label "Flooded ice" ;
+    rdfs:subClassOf aw:SeaIce ;
+    rdfs:comment "Sea ice flooded by melt water or river water and heavily loaded with water and wet snow." ;
+    aw:color "#4dd0e1" ; aw:order 25 ;
+    aw:heading "melt" ;
+    aw:wmoTerm "9.5" ;
+    aw:icewatchField "SY 10 (saturated snow), nearest" .
+
+# Lake or river ice, and ice of land origin
+aw:LakeOrRiverIce a owl:Class ;
+    rdfs:label "Lake or river ice" ;
+    rdfs:subClassOf aw:Ice ;
+    rdfs:comment "Ice formed on a lake or a river, which may be carried out to sea." ;
+    aw:color "#9fb8c8" ; aw:order 2 ;
+    aw:wmoTerm "1.3", "1.4" ;
+    aw:eggCode "lake-ice stage table" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/form#RiverOrLakeIce> ;
+    skos:closeMatch obo:ENVO_01001511 .
+
+aw:IceOfLandOrigin a owl:Class ;
+    rdfs:label "Ice of land origin" ;
+    rdfs:subClassOf aw:Ice ;
+    rdfs:comment "Ice formed on land or in an ice shelf, found floating in water." ;
+    aw:color "#4fc3f7" ; aw:order 3 ;
+    aw:wmoTerm "1.2", "10.4" ;
+    aw:eggCode "▲ in the stage row, from 1/10" ;
+    aw:sigrid3Code "SA 98" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#IceOfLandOrigin> ;
+    skos:closeMatch obo:ENVO_01001547 ;
+    skos:scopeNote "IceWatch has no field for it; observers write it in the notes." .
+
+aw:Iceberg a owl:Class ;
+    rdfs:label "Iceberg" ;
+    rdfs:subClassOf aw:IceOfLandOrigin ;
+    rdfs:comment "A massive piece of ice of varying shape, protruding more than 5 m above sea-level, which has broken away from a glacier or an ice shelf, and which may be afloat or aground. Icebergs by their external look may be subdivided into tabular, dome-shaped, sloping and rounded bergs." ;
+    aw:color "#0288d1" ; aw:order 1 ;
+    aw:wmoTerm "4.3.7", "10.4.2" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 10" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#Iceberg> ;
+    skos:exactMatch obo:ENVO_01001546 .
+
+aw:TabularBerg a owl:Class ;
+    rdfs:label "Tabular berg" ;
+    rdfs:subClassOf aw:Iceberg ;
+    rdfs:comment "Most flat-topped icebergs form by calving from an ice shelf and show horizontal banding (cf. ice island)." ;
+    aw:color "#0277bd" ; aw:order 1 ;
+    aw:wmoTerm "4.3.7.2", "10.4.2.2" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 10" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#TabularBerg> ;
+    skos:exactMatch obo:ENVO_01001534 .
+
+aw:GlacierBerg a owl:Class ;
+    rdfs:label "Glacier berg" ;
+    rdfs:subClassOf aw:Iceberg ;
+    rdfs:comment "An irregularly shaped iceberg" ;
+    aw:color "#01579b" ; aw:order 2 ;
+    aw:wmoTerm "4.3.7.1", "10.4.2.1" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 10" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#GlacierBerg> .
+
+aw:BergyBit a owl:Class ;
+    rdfs:label "Bergy bit" ;
+    rdfs:subClassOf aw:IceOfLandOrigin ;
+    rdfs:comment "A large piece of floating ice of land origin, showing less than 5 m above sea-level and 100-300 m2 in area (10.4.4 Ed.)" ;
+    aw:color "#29b6f6" ; aw:order 2 ;
+    aw:wmoTerm "4.3.7.15", "10.4.4" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 09 or 10 (not checked)" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#BergyBit> .
+
+aw:Growler a owl:Class ;
+    rdfs:label "Growler" ;
+    rdfs:subClassOf aw:IceOfLandOrigin ;
+    rdfs:comment "A smaller piece of ice of land origin than a bergy bit. The color is usually white, but sometimes transparent or blue-green or nearly black, normally occupying an area of about 20 m2. Growlers are distinguished with difficulty when they are surrounded by ice and also in heavy swell." ;
+    aw:color "#81d4fa" ; aw:order 3 ;
+    aw:wmoTerm "4.3.7.16", "10.4.5" ;
+    aw:eggCode "F 9" ;
+    aw:sigrid3Code "FA 09" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#Growler> .
+
+aw:IceIsland a owl:Class ;
+    rdfs:label "Ice island" ;
+    rdfs:subClassOf aw:IceOfLandOrigin ;
+    rdfs:comment "A large piece of floating ice protruding about 5 m above sea-level, which has broken away from an Arctic ice shelf, having a thickness of 15-30 m and an area of from a few thousand square meters to 500 km2 or more, and usually characterized by a regularly undulating surface which gives it a ribbed appearance from the air. (10.4.3)" ;
+    aw:color "#03a9f4" ; aw:order 4 ;
+    aw:wmoTerm "4.3.7.9", "10.4.3" ;
+    skos:exactMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#IceIsland> .
+
+# Water: counted as water
+aw:Water a owl:Class ;
+    rdfs:label "Water" ;
+    rdfs:comment "Open water seen between or beyond the ice." ;
+    aw:color "#1f4e9a" ; aw:order 2 ;
+    aw:counts "water" ;
+    aw:sigrid3Code "POLY_TYPE W" ;
+    skos:closeMatch obo:ENVO_00002149 ;
+    skos:scopeNote "WMO \"open water\" (4.2.6) is an area with less than 1/10 ice, not a region of an image." .
+
+aw:Crack a owl:Class ;
+    rdfs:label "Crack" ;
+    rdfs:subClassOf aw:Water ;
+    rdfs:comment "A fracture that has not parted more than 1 m." ;
+    aw:color "#3b6fb6" ; aw:order 1 ;
+    aw:wmoTerm "7.1.1" .
+
+aw:Fracture a owl:Class ;
+    rdfs:label "Fracture" ;
+    rdfs:subClassOf aw:Water ;
+    rdfs:comment "A break through the ice, wider than a crack. IceWatch records its width as very narrow (under 50 m), narrow (50–200 m), wide (200–500 m) or very wide (over 500 m)." ;
+    aw:color "#2d5fa8" ; aw:order 2 ;
+    aw:wmoTerm "7.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5" .
+
+aw:Lead a owl:Class ;
+    rdfs:label "Lead" ;
+    rdfs:subClassOf aw:Water ;
+    rdfs:comment "A fracture or passage through sea ice that a ship can navigate." ;
+    aw:color "#16407a" ; aw:order 3 ;
+    aw:wmoTerm "7.3" ;
+    skos:exactMatch obo:ENVO_01001550 .
+
+aw:Polynya a owl:Class ;
+    rdfs:label "Polynya" ;
+    rdfs:subClassOf aw:Water ;
+    rdfs:comment "A non-linear opening enclosed in ice." ;
+    aw:color "#0f2f5c" ; aw:order 4 ;
+    aw:wmoTerm "7.4" ;
+    skos:exactMatch obo:ENVO_00000484 .
+
+# Ice and water: not counted; the observer estimates it
+aw:IceAndWater a owl:Class ;
+    rdfs:label "Ice and water" ;
+    rdfs:comment "A region where ice and water are too finely mixed to draw apart, such as ice far from the ship. It is not counted in the concentration; the observer estimates it." ;
+    aw:color "#9db4c0" ; aw:order 3 ;
+    aw:counts "mixed" .
+
+aw:StripsAndPatches a owl:Class ;
+    rdfs:label "Strips and patches" ;
+    rdfs:subClassOf aw:IceAndWater ;
+    rdfs:comment "Ice arranged in long narrow strips and small patches separated by water." ;
+    aw:color "#7fa7c0" ; aw:order 1 ;
+    aw:wmoTerm "4.4.5" ;
+    aw:eggCode "symbol in the form row" ;
+    aw:sigrid3Code "11–20, with the concentration in the strips" ;
+    skos:exactMatch <http://purl.org/nsidc/jcomm/sigrid3#StripsAndPatches> .
+
+# Other: not counted
+aw:Other a owl:Class ;
+    rdfs:label "Other" ;
+    rdfs:comment "Anything in the image that is not ice or water. It is not counted in the concentration." ;
+    aw:color "#5f6368" ; aw:order 4 ;
+    aw:counts "none" .
+
+aw:Sky a owl:Class ;
+    rdfs:label "Sky" ;
+    rdfs:subClassOf aw:Other ;
+    rdfs:comment "The sky above the horizon." ;
+    aw:color "#87ceeb" ; aw:order 1 .
+
+aw:ShipStructure a owl:Class ;
+    rdfs:label "Ship or structure" ;
+    rdfs:subClassOf aw:Other ;
+    rdfs:comment "The ship, its equipment or other man-made structures in view." ;
+    aw:color "#111111" ; aw:order 2 .
+
+aw:Land a owl:Class ;
+    rdfs:label "Land" ;
+    rdfs:subClassOf aw:Other ;
+    rdfs:comment "Land or coast." ;
+    aw:color "#6b4f2a" ; aw:order 3 ;
+    aw:sigrid3Code "POLY_TYPE L" ;
+    skos:exactMatch obo:ENVO_01001785 .
+
+aw:GlacierOrIceShelf a owl:Class ;
+    rdfs:label "Glacier or ice shelf" ;
+    rdfs:subClassOf aw:Other ;
+    rdfs:comment "A glacier, ice shelf or ice front attached to land. Like land, it is not counted." ;
+    aw:color "#b0e0e6" ; aw:order 4 ;
+    aw:wmoTerm "10.2.1", "10.3" ;
+    aw:sigrid3Code "POLY_TYPE S" ;
+    skos:narrowMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#Glacier> ;
+    skos:narrowMatch <http://purl.org/wmo/seaice/iceOfLandOrigin#IceShelf> ;
+    skos:narrowMatch obo:ENVO_00000133 ;
+    skos:narrowMatch obo:ENVO_00000380 .
+
+aw:Unknown a owl:Class ;
+    rdfs:label "Unknown" ;
+    rdfs:subClassOf aw:Other ;
+    rdfs:comment "A region that cannot be classified, for example because of glare, fog or droplets on the lens." ;
+    aw:color "#00e5ff" ; aw:order 5 ;
+    aw:sigrid3Code "POLY_TYPE N (no data)" .

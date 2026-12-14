@@ -1,0 +1,12 @@
+project:
+  output-dir: _docs
+website:
+  title: AIceWatch
+  site-url: https://panchinabil.github.io/AIceWatch
+  description: A human-in-the-loop AI system for ship-based in-situ sea ice observations.
+  repo-branch: main
+  repo-url: https://github.com/panchinabil/AIceWatch
+format-links:
+- html
+- format: commonmark
+  text: Markdown
